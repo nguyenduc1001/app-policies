@@ -23,14 +23,14 @@
 
 <section id="ja" lang="ja">
 <h1>お薬手帳 PHR プライバシーポリシー</h1>
-<p class="meta">施行日: 2026年11月25日</p>
+<p class="meta">施行日: 2026年11月25日 (改定: 2026年11月30日)</p>
 <p>お薬手帳 PHR は、お薬の記録と健康記録をひとつにまとめるアプリです。記録は利用者の端末の中に保存することを基本に設計しています。</p>
 <h2>端末に保存する情報</h2>
 <p>お薬の記録 (処方・調剤の内容、市販薬)、健康記録 (血圧・体重・歩数など)、通院の予定、医療の記録、プロフィール、家族の記録、リマインダーの設定は、アプリ (Web 版ではブラウザ) の保存領域にだけ保存します。アカウントはなく、これらの記録を私たちのサーバーに送ることはありません。服薬などのリマインダーは、端末の通知として端末が予約します。</p>
 <h2>カメラ・写真</h2>
-<p>カメラと写真は、処方箋・お薬の説明書・お薬手帳の QR コードの読み取りや、処方箋の撮影をするときにだけ使います。QR コード (JAHIS 形式) の読み取りは端末の中だけで行い、画像は送信しません。</p>
-<h2>AI 機能 (処方箋の読み取り・お薬の説明・飲み合わせ)</h2>
-<p>AI 機能は、設定で AI サーバーを指定した場合にだけ使えます。使ったときは、撮影した画像またはお薬の名前を、その AI サーバーに送ります。AI サーバーは Anthropic 社の AI (Claude) で処理し、画像や結果を保存しません。氏名などの記録は送りません。</p>
+<p>カメラと写真は、処方箋・お薬の説明書・お薬手帳の QR コードや、シール・説明書の文字を読み取るとき、健康診断の結果票を撮影するときにだけ使います。読み取りはすべて端末の中だけで行い、画像は送信しません。</p>
+<h2>写真の文字の読み取り</h2>
+<p>お薬手帳のシールや説明書の写真の文字は、端末の機能 (Android: ML Kit、iPhone・iPad: Vision、Web 版: ブラウザの中で動く tesseract.js) で読み取ります。読み取ったお薬の名前は、アプリに入っている医療用医薬品の名前の一覧 (厚生労働省「薬価基準収載品目リスト」をもとに作成) と端末の中で照らし合わせます。写真も読み取った文字も、どこにも送信しません。以前の版にあった AI 機能 (外部のサーバーでの読み取り・説明) は 2026年11月30日に取り除きました。</p>
 <h2>Health Connect (Android)</h2>
 <p>Health Connect と連携すると、利用者が許可した項目 (歩数・体重・血圧・心拍数・体温・血糖値・睡眠) を読み取り、端末内の健康記録に取り込みます。読み取るだけで書き込みはせず、読み取ったデータを端末の外に送ったり、広告に使ったり、第三者に提供したりすることはありません。許可は Health Connect の設定からいつでも取り消せます。Health Connect から受け取った情報の利用は、<a href="https://support.google.com/googleplay/android-developer/answer/12991134">Health Connect の権限に関するポリシー</a> (制限付き使用の要件を含む) に従います。</p>
 <h2>広告と応援</h2>
@@ -53,14 +53,14 @@
 
 <section id="en" lang="en">
 <h1>Medication Notebook PHR Privacy Policy</h1>
-<p class="meta">Effective: November 25, 2026</p>
+<p class="meta">Effective: November 25, 2026 (revised November 30, 2026)</p>
 <p>Medication Notebook PHR keeps your medication records and health records in one place. It is designed to keep your information on your device.</p>
 <h2>Information stored on your device</h2>
 <p>Medication records (prescriptions, dispensing details, over-the-counter medicines), health records (blood pressure, weight, steps and more), appointments, medical records, your profile, family members' records and reminder settings are stored only in the app's storage (in the web version, the browser's storage). There are no accounts, and we do not send these records to our servers. Reminders are scheduled as local notifications by your device.</p>
 <h2>Camera and photos</h2>
-<p>The camera and photos are used only when you read the QR code on a prescription, drug information sheet or medication notebook, or take a photo of a prescription. QR codes (JAHIS format) are read on your device only; the image is not sent anywhere.</p>
-<h2>AI features (prescription reading, plain explanations, interaction checks)</h2>
-<p>AI features work only if you set an AI server in Settings. When you use them, the photo you took or the medicine names are sent to that AI server, which processes them with Anthropic's AI (Claude) and does not store the images or results. Your name and other records are not sent.</p>
+<p>The camera and photos are used only when you read the QR code on a prescription, drug information sheet or medication notebook, read the text on a sticker or information sheet, or photograph a health checkup result sheet. All reading happens on your device only; the image is not sent anywhere.</p>
+<h2>Reading text in photos</h2>
+<p>Text in photos of stickers and drug information sheets is read with your device's own features (ML Kit on Android, Vision on iPhone and iPad, tesseract.js running in the browser on the web). Medicine names that are read are checked on your device against the list of prescription drug names built into the app (made from the Ministry of Health, Labour and Welfare NHI drug price list). Neither the photo nor the text is sent anywhere. The AI features of earlier versions (reading and explanations on an outside server) were removed on November 30, 2026.</p>
 <h2>Health Connect (Android)</h2>
 <p>If you connect Health Connect, the app reads the data types you allow (steps, weight, blood pressure, heart rate, body temperature, blood glucose, sleep) and adds them to the health records on your device. It only reads; it never writes to Health Connect. The data is not sent off your device, not used for advertising and not shared with third parties. You can revoke access at any time in Health Connect settings. Use of information received from Health Connect adheres to the <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Health Connect Permissions policy</a>, including the Limited Use requirements.</p>
 <h2>Ads and support</h2>
@@ -83,14 +83,14 @@
 
 <section id="vi" lang="vi">
 <h1>Chính sách quyền riêng tư của Sổ thuốc PHR</h1>
-<p class="meta">Có hiệu lực từ: 25/11/2026</p>
+<p class="meta">Có hiệu lực từ: 25/11/2026 (sửa đổi: 30/11/2026)</p>
 <p>Sổ thuốc PHR gom hồ sơ thuốc và hồ sơ sức khỏe vào một nơi. Ứng dụng được thiết kế để giữ thông tin của bạn ngay trên thiết bị.</p>
 <h2>Thông tin lưu trên thiết bị</h2>
 <p>Hồ sơ thuốc (đơn thuốc, thuốc đã cấp, thuốc mua ngoài), hồ sơ sức khỏe (huyết áp, cân nặng, số bước…), lịch khám, hồ sơ y tế, thông tin cá nhân, hồ sơ của người trong gia đình và cài đặt nhắc nhở chỉ được lưu trong bộ nhớ của ứng dụng (bản web: bộ nhớ của trình duyệt). Không có hệ thống tài khoản và chúng tôi không gửi các hồ sơ này lên máy chủ. Lời nhắc được thiết bị lên lịch dưới dạng thông báo cục bộ.</p>
 <h2>Camera và ảnh</h2>
-<p>Camera và ảnh chỉ được dùng khi bạn quét mã QR trên đơn thuốc, tờ hướng dẫn thuốc hoặc sổ thuốc, hoặc chụp đơn thuốc. Việc đọc mã QR (định dạng JAHIS) diễn ra hoàn toàn trên thiết bị, ảnh không được gửi đi.</p>
-<h2>Tính năng AI (đọc đơn thuốc, giải thích thuốc, kiểm tra tương tác)</h2>
-<p>Tính năng AI chỉ hoạt động khi bạn cài AI server trong phần Cài đặt. Khi dùng, ảnh bạn chụp hoặc tên thuốc được gửi tới AI server đó; máy chủ xử lý bằng AI của Anthropic (Claude) và không lưu ảnh hay kết quả. Tên của bạn và các hồ sơ khác không được gửi đi.</p>
+<p>Camera và ảnh chỉ được dùng khi bạn quét mã QR trên đơn thuốc, tờ hướng dẫn thuốc hoặc sổ thuốc, đọc chữ trên tem thuốc, tờ hướng dẫn, hoặc chụp phiếu kết quả khám sức khoẻ. Mọi việc đọc đều diễn ra hoàn toàn trên thiết bị, ảnh không được gửi đi.</p>
+<h2>Đọc chữ trong ảnh</h2>
+<p>Chữ trong ảnh tem thuốc và tờ hướng dẫn được đọc bằng chức năng có sẵn của thiết bị (ML Kit trên Android, Vision trên iPhone và iPad, tesseract.js chạy trong trình duyệt ở bản web). Tên thuốc đọc được sẽ được đối chiếu ngay trên thiết bị với danh mục tên thuốc kê đơn có sẵn trong ứng dụng (lập từ "Danh mục giá thuốc bảo hiểm" của Bộ Y tế, Lao động và Phúc lợi Nhật Bản). Ảnh và chữ đọc được không được gửi đi đâu. Tính năng AI của các phiên bản trước (đọc và giải thích trên máy chủ bên ngoài) đã được gỡ bỏ ngày 30/11/2026.</p>
 <h2>Health Connect (Android)</h2>
 <p>Khi liên kết Health Connect, ứng dụng đọc các mục bạn cho phép (số bước, cân nặng, huyết áp, nhịp tim, nhiệt độ, đường huyết, giấc ngủ) và nhập vào hồ sơ sức khỏe trên thiết bị. Ứng dụng chỉ đọc, không ghi vào Health Connect. Dữ liệu không được gửi ra khỏi thiết bị, không dùng cho quảng cáo và không chia sẻ cho bên thứ ba. Bạn có thể thu hồi quyền bất cứ lúc nào trong cài đặt Health Connect. Việc sử dụng thông tin nhận từ Health Connect tuân theo <a href="https://support.google.com/googleplay/android-developer/answer/12991134">chính sách quyền của Health Connect</a>, bao gồm các yêu cầu về sử dụng giới hạn (Limited Use).</p>
 <h2>Quảng cáo và ủng hộ</h2>
