@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearly-Đ — Hướng dẫn sử dụng</title>
+<meta name="description" content="Nearly-Đ giúp gia đình và bạn bè thấy nhau trên bản đồ, trong các nhóm riêng tư, chỉ khi mỗi người đồng ý chia sẻ. App còn báo thức trước ga cần xuống và báo cho nhóm khi ai đó về nhà hay đến trường. Bạn luôn thấy ai đang xem vị trí của mình và có thể tạm dừng bất cứ lúc nào.">
+<link rel="alternate" hreflang="en" href="https://nguyenduc1001.github.io/app-policies/nearly/guide/">
+<link rel="alternate" hreflang="vi" href="https://nguyenduc1001.github.io/app-policies/nearly/guide/vi/">
+<link rel="alternate" hreflang="ja" href="https://nguyenduc1001.github.io/app-policies/nearly/guide/ja/">
+<style>
+  :root { --text: #0f172a; --muted: #64748b; --accent: #16a34a; --soft: #dcfce7; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) { :root { --text: #e2e8f0; --muted: #94a3b8; --accent: #4ade80; --soft: #1e293b; --bg: #0f172a; --card: #111827; --line: #1e293b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--accent); }
+  .langs { display: flex; gap: 14px; justify-content: flex-end; font-size: 14px; }
+  .langs span { font-weight: 700; }
+  header { display: flex; gap: 16px; align-items: center; margin: 16px 0 8px; }
+  header img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; }
+  .intro { font-size: 17px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; margin: 20px 0 8px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--muted); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+  nav.toc li { break-inside: avoid; padding: 2px 0; }
+  nav.toc a { text-decoration: none; }
+  section { border-top: 1px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 12px; }
+  section.has-img { display: grid; grid-template-columns: 1fr 270px; gap: 32px; align-items: start; }
+  h2 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 800; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
+  ul.tips li::before { content: "💡 "; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 680px) {
+    section.has-img { grid-template-columns: 1fr; gap: 12px; }
+    figure { max-width: 300px; margin: 4px auto 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="langs"><a href=".././" hreflang="en" lang="en">English</a><span aria-current="page">Tiếng Việt</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></div>
+<header><img src="../img/icon.png" alt="" width="64" height="64"><div><h1>Nearly-Đ</h1><p class="sub">Hướng dẫn sử dụng</p></div></header>
+<p class="intro">Nearly-Đ giúp gia đình và bạn bè thấy nhau trên bản đồ, trong các nhóm riêng tư, chỉ khi mỗi người đồng ý chia sẻ. App còn báo thức trước ga cần xuống và báo cho nhóm khi ai đó về nhà hay đến trường. Bạn luôn thấy ai đang xem vị trí của mình và có thể tạm dừng bất cứ lúc nào.</p>
+<nav class="toc" aria-label="Mục lục"><h2>Mục lục</h2><ol><li><a href="#map">1. Bản đồ</a></li><li><a href="#timer">2. Hẹn giờ an toàn</a></li><li><a href="#trip">3. Chuyến đi và gặp ở giữa</a></li><li><a href="#link">4. Link xem vị trí</a></li><li><a href="#station">5. Báo thức xuống ga</a></li><li><a href="#chat">6. Chat nhóm</a></li><li><a href="#groups">7. Nhóm và lời mời</a></li><li><a href="#join">8. Tạo nhóm hoặc vào nhóm</a></li><li><a href="#sharing">9. Tạm dừng và trạng thái</a></li><li><a href="#visibility">10. Ai đang xem vị trí của bạn</a></li><li><a href="#places">11. Địa điểm và báo đến/rời</a></li><li><a href="#updates">12. Cập nhật vị trí và pin</a></li></ol></nav>
+<section id="map" class="has-img">
+<div class="text"><h2><span class="num">1</span>Bản đồ</h2>
+<p>Tab <strong>Bản đồ</strong> hiện các thành viên trong nhóm, lời nhắn mới nhất và các lần đến/rời gần đây. Đổi nhóm bằng các bong bóng ở trên cùng.</p>
+<ol><li><strong>Đã đến nơi</strong>: báo cho nhóm là bạn đã tới.</li><li><strong>SOS</strong>: gửi vị trí của bạn cho mọi người trong nhóm, kể cả khi đang tạm dừng chia sẻ.</li><li>Chạm vào một người trên bản đồ để xem đường đi hoặc mức pin.</li></ol><ul class="tips"><li>Chạm lại vào tab đang mở để thu gọn hoặc mở bảng, xem bản đồ rộng hơn.</li></ul></div>
+<figure><img src="../img/vi/map.webp" alt="Bản đồ" width="540" height="1093" loading="eager"></figure>
+</section>
+<section id="timer" class="has-img">
+<div class="text"><h2><span class="num">2</span>Hẹn giờ an toàn</h2>
+<p>Đi về khuya hay gặp người lạ? Bật hẹn giờ. Nếu bạn không bấm <strong>Tôi ổn</strong> trước khi hết giờ, nhóm sẽ được báo kèm vị trí của bạn.</p>
+</div>
+<figure><img src="../img/vi/timer.webp" alt="Hẹn giờ an toàn" width="540" height="1093" loading="eager"></figure>
+</section>
+<section id="trip" class="has-img">
+<div class="text"><h2><span class="num">3</span>Chuyến đi và gặp ở giữa</h2>
+<p><strong>Chuyến đi</strong>: chọn nơi đến và khoảng bao lâu nữa tới. Nhóm được báo khi bạn đến nơi, và nếu bạn trễ hơn 15 phút.</p>
+<p><strong>Gặp ở giữa</strong> gợi ý một điểm nằm giữa bạn và một thành viên khác.</p>
+</div>
+<figure><img src="../img/vi/trip.webp" alt="Chuyến đi và gặp ở giữa" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="link" class="has-img">
+<div class="text"><h2><span class="num">4</span>Link xem vị trí</h2>
+<p><strong>Gửi link</strong> tạo một đường link cho người không có app (shipper, người đón…). Họ xem được vị trí của bạn trong 1, 8 hoặc 24 giờ, đến khi link hết hạn.</p>
+</div>
+<figure><img src="../img/vi/link.webp" alt="Link xem vị trí" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="station" class="has-img">
+<div class="text"><h2><span class="num">5</span>Báo thức xuống ga</h2>
+<p>Tab <strong>Báo ga</strong> đánh thức bạn trước ga cần xuống, kể cả khi đang tắt màn hình.</p>
+<ol><li>Chọn quốc gia rồi tìm ga bằng kanji, romaji hoặc hiragana.</li><li>Chọn một hoặc nhiều khoảng cách (ví dụ 3 km, 1 km và 500 m).</li><li>Bấm <strong>Bắt đầu báo</strong>. Điện thoại rung và thông báo ở từng mốc, rồi tự tắt báo thức.</li></ol><ul class="tips"><li>Với trạm xe buýt hay điểm bất kỳ, dùng <strong>Chọn trên bản đồ (xe buýt, điểm bất kỳ)</strong>.</li></ul></div>
+<figure><img src="../img/vi/station.webp" alt="Báo thức xuống ga" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="chat" class="has-img">
+<div class="text"><h2><span class="num">6</span>Chat nhóm</h2>
+<p>Tab <strong>Chat</strong> có một cuộc trò chuyện cho mỗi nhóm. Gửi lời nhắn, ảnh, hoặc một điểm trên bản đồ: thành viên chạm vào để xem đường đi.</p>
+<ul class="tips"><li>Tin nhắn và ảnh được xóa sau 90 ngày.</li></ul></div>
+<figure><img src="../img/vi/chat.webp" alt="Chat nhóm" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="groups" class="has-img">
+<div class="text"><h2><span class="num">7</span>Nhóm và lời mời</h2>
+<p>Tab <strong>Nhóm</strong> hiện từng nhóm, các thành viên và quãng đường mọi người đi trong tuần.</p>
+<ol><li>Bấm <strong>Mời người vào nhóm</strong> rồi gửi lời mời qua app bạn muốn.</li><li>Người tạo nhóm có thể xóa thành viên; ai cũng có thể rời nhóm bất cứ lúc nào.</li></ol></div>
+<figure><img src="../img/vi/groups.webp" alt="Nhóm và lời mời" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="join" class="has-img">
+<div class="text"><h2><span class="num">8</span>Tạo nhóm hoặc vào nhóm</h2>
+
+<ol><li><strong>Tạo nhóm mới</strong>: nhập tên (Gia đình, Bạn bè, Công ty…), chọn biểu tượng rồi bấm <strong>Tạo nhóm</strong>.</li><li><strong>Vào nhóm bằng mã</strong>: nhập mã 6 số bạn nhận được rồi bấm <strong>Vào nhóm</strong>.</li></ol></div>
+<figure><img src="../img/vi/join.webp" alt="Tạo nhóm hoặc vào nhóm" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="sharing" class="has-img">
+<div class="text"><h2><span class="num">9</span>Tạm dừng và trạng thái</h2>
+<p>Ở đầu tab <strong>Chia sẻ</strong>, bạn có thể tạm dừng chia sẻ với mọi nhóm từ 15 phút đến “đến khi tôi bật lại”. Khi tạm dừng, mọi người thấy là bạn đang tạm dừng.</p>
+<p>Đặt <strong>Trạng thái</strong> (đang lái xe, đang làm, đang ngủ…) để nhóm biết mà không cần hỏi.</p>
+</div>
+<figure><img src="../img/vi/sharing.webp" alt="Tạm dừng và trạng thái" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="visibility" class="has-img">
+<div class="text"><h2><span class="num">10</span>Ai đang xem vị trí của bạn</h2>
+<p>Với từng nhóm, chọn nhóm đó có được thấy bạn không, và thấy chính xác đến đâu:</p>
+<ol><li><strong>Chính xác</strong>: đúng chỗ bạn đang đứng.</li><li><strong>Chỉ khu vực</strong>: chỉ biết bạn ở khu vực nào.</li><li>Tạm dừng riêng một nhóm, ví dụ trong giờ làm.</li></ol></div>
+<figure><img src="../img/vi/visibility.webp" alt="Ai đang xem vị trí của bạn" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="places" class="has-img">
+<div class="text"><h2><span class="num">11</span>Địa điểm và báo đến/rời</h2>
+<p>Thêm các địa điểm của nhóm như Nhà, Trường, Chỗ làm. Nhóm được báo khi có người đến hoặc rời, kể cả khi app đã đóng.</p>
+<ol><li>Bấm <strong>Thêm địa điểm tại vị trí hiện tại của bạn</strong>, hoặc <strong>Chọn trên bản đồ</strong>.</li><li>Đặt tên, chọn biểu tượng và bán kính (100 m đến 500 m).</li></ol></div>
+<figure><img src="../img/vi/places.webp" alt="Địa điểm và báo đến/rời" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="updates" class="has-img">
+<div class="text"><h2><span class="num">12</span>Cập nhật vị trí và pin</h2>
+<p>Chọn mức cập nhật vị trí: <strong>Trực tiếp</strong>, <strong>Cân bằng</strong>, <strong>Tiết kiệm pin</strong> hoặc <strong>Siêu tiết kiệm</strong>.</p>
+<p>Bật <strong>Chia sẻ cả khi đóng app</strong> để báo đến/rời chạy cả khi app đóng. Điện thoại sẽ hỏi quyền vị trí “Luôn cho phép”.</p>
+<ul class="tips"><li>Xóa tài khoản và toàn bộ dữ liệu: <strong>Chia sẻ → Tài khoản → Xoá tài khoản</strong>.</li></ul></div>
+<figure><img src="../img/vi/updates.webp" alt="Cập nhật vị trí và pin" width="540" height="1093" loading="lazy"></figure>
+</section>
+<footer>
+<p>Có câu hỏi hoặc gặp lỗi? Gửi thư tới <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
+<p><a href="../../privacy/">Chính sách quyền riêng tư</a> · <a href="../../terms/">Điều khoản sử dụng</a> · <a href="../../../apps/">Các ứng dụng của chúng tôi</a> · <a href="#">Lên đầu trang</a></p>
+</footer>
+</main>
+</body>
+</html>

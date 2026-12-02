@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お薬手帳 PHR — Hướng dẫn sử dụng</title>
+<meta name="description" content="PHR: Sổ tay thuốc gom thuốc từ mọi bệnh viện, nhà thuốc vào một sổ, cùng lịch khám, kết quả xét nghiệm, tiêm chủng và dị ứng. Không cần đăng nhập: dữ liệu nằm trên máy của bạn. Hướng dẫn này đi qua từng màn hình.">
+<link rel="alternate" hreflang="en" href="https://nguyenduc1001.github.io/app-policies/phr/guide/">
+<link rel="alternate" hreflang="vi" href="https://nguyenduc1001.github.io/app-policies/phr/guide/vi/">
+<link rel="alternate" hreflang="ja" href="https://nguyenduc1001.github.io/app-policies/phr/guide/ja/">
+<style>
+  :root { --text: #0f172a; --muted: #64748b; --accent: #16a34a; --soft: #dcfce7; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) { :root { --text: #e2e8f0; --muted: #94a3b8; --accent: #4ade80; --soft: #1e293b; --bg: #0f172a; --card: #111827; --line: #1e293b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--accent); }
+  .langs { display: flex; gap: 14px; justify-content: flex-end; font-size: 14px; }
+  .langs span { font-weight: 700; }
+  header { display: flex; gap: 16px; align-items: center; margin: 16px 0 8px; }
+  header img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; }
+  .intro { font-size: 17px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; margin: 20px 0 8px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--muted); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+  nav.toc li { break-inside: avoid; padding: 2px 0; }
+  nav.toc a { text-decoration: none; }
+  section { border-top: 1px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 12px; }
+  section.has-img { display: grid; grid-template-columns: 1fr 270px; gap: 32px; align-items: start; }
+  h2 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 800; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
+  ul.tips li::before { content: "💡 "; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 680px) {
+    section.has-img { grid-template-columns: 1fr; gap: 12px; }
+    figure { max-width: 300px; margin: 4px auto 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="langs"><a href=".././" hreflang="en" lang="en">English</a><span aria-current="page">Tiếng Việt</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></div>
+<header><img src="../img/icon.png" alt="" width="64" height="64"><div><h1>お薬手帳 PHR</h1><p class="sub">Hướng dẫn sử dụng</p></div></header>
+<p class="intro">PHR: Sổ tay thuốc gom thuốc từ mọi bệnh viện, nhà thuốc vào một sổ, cùng lịch khám, kết quả xét nghiệm, tiêm chủng và dị ứng. Không cần đăng nhập: dữ liệu nằm trên máy của bạn. Hướng dẫn này đi qua từng màn hình.</p>
+<nav class="toc" aria-label="Mục lục"><h2>Mục lục</h2><ol><li><a href="#start">1. Bắt đầu</a></li><li><a href="#medicines">2. Thêm thuốc</a></li><li><a href="#scan">3. Quét đơn thuốc</a></li><li><a href="#reminders">4. Nhắc uống thuốc</a></li><li><a href="#interactions">5. Kiểm tra tương tác</a></li><li><a href="#timeline">6. Dòng thời gian và hồ sơ y tế</a></li><li><a href="#health">7. Chỉ số sức khỏe</a></li><li><a href="#appointments">8. Lịch khám</a></li><li><a href="#emergency">9. Thông tin y tế khẩn cấp</a></li><li><a href="#family">10. Gia đình</a></li><li><a href="#expenses">11. Chi phí y tế</a></li><li><a href="#settings">12. Cài đặt, sao lưu và đồng bộ</a></li><li><a href="#install">13. Dùng bản web</a></li></ol></nav>
+<section id="start" class="has-img">
+<div class="text"><h2><span class="num">1</span>Bắt đầu</h2>
+<p>Mở app (app iPhone hoặc bản web okusuri-phr.com), nhập tên hoặc biệt danh rồi bấm <strong>Bắt đầu</strong>. Muốn xem thử trước thì bấm <strong>Dùng thử với dữ liệu mẫu</strong>.</p>
+<p><strong>Trang chủ</strong> hiện thuốc hôm nay, lịch khám sắp tới và những việc cần chú ý.</p>
+<ol><li>Uống xong thì bấm <strong>Đã uống</strong> cạnh lần uống đó.</li><li>Thanh phía dưới cho biết bạn đã uống bao nhiêu lần trong 7 ngày qua.</li></ol><ul class="tips"><li>Tên ở góc trên bên phải dùng để chuyển giữa các thành viên trong gia đình.</li></ul></div>
+<figure><img src="../img/vi/home.webp" alt="Bắt đầu" width="540" height="1140" loading="eager"></figure>
+</section>
+<section id="medicines" class="has-img">
+<div class="text"><h2><span class="num">2</span>Thêm thuốc</h2>
+<p>Mở tab <strong>Sổ thuốc</strong>. Thuốc đang dùng hiện trước, bên dưới là mọi đơn thuốc, chia theo bệnh viện và nhà thuốc.</p>
+<ol><li><strong>Chụp ảnh</strong>: chụp đơn thuốc, tờ hướng dẫn hoặc tem thuốc (xem mục sau).</li><li><strong>Nhập tay</strong>: gõ tên, liều, cách dùng và số ngày.</li><li><strong>Thuốc không kê đơn</strong>: ghi thuốc bạn tự mua.</li></ol><ul class="tips"><li>App ước tính thuốc nào bạn còn đang dùng dựa theo số ngày được kê.</li></ul></div>
+<figure><img src="../img/vi/okusuri.webp" alt="Thêm thuốc" width="540" height="1140" loading="eager"></figure>
+</section>
+<section id="scan" class="has-img">
+<div class="text"><h2><span class="num">3</span>Quét đơn thuốc</h2>
+<p>Phần lớn nhà thuốc ở Nhật in mã QR (JAHIS) trên tờ hướng dẫn thuốc. Quét mã này thì mọi thuốc được lưu chính xác.</p>
+<ol><li>Bấm <strong>Quét mã QR</strong> rồi đưa camera vào mã, hoặc chọn ảnh có sẵn.</li><li>Không có mã QR: dùng <strong>Đọc tem thuốc</strong>. Chữ được đọc ngay trên máy để điền tên, liều, cách dùng và số ngày.</li><li>So từng thuốc với ảnh, sửa chỗ sai rồi lưu.</li></ol><ul class="tips"><li>Chụp ở chỗ sáng, để giấy phẳng. Mỗi lần quét một tờ.</li></ul></div>
+<figure><img src="../img/vi/scan.webp" alt="Quét đơn thuốc" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="reminders" class="has-img">
+<div class="text"><h2><span class="num">4</span>Nhắc uống thuốc</h2>
+<p>Lời nhắc được tạo từ cách dùng, ví dụ “sau bữa sáng”. Có thể đổi giờ cho từng thuốc.</p>
+<ol><li>Cho phép thông báo khi app hỏi.</li><li>Khi có nhắc, bấm <strong>Đã uống</strong>. Lần quên uống hiện trong <strong>Thông báo</strong>.</li><li>Với thuốc uống khi cần (頓服), app hẹn giờ báo khi được uống lần tiếp theo.</li></ol></div>
+<figure><img src="../img/vi/notifications.webp" alt="Nhắc uống thuốc" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="interactions" class="has-img">
+<div class="text"><h2><span class="num">5</span>Kiểm tra tương tác</h2>
+<p>Với khoảng 50 hoạt chất thường gặp, app chỉ ra trùng hoạt chất, trùng nhóm thuốc, tương tác đã biết và tiền sử dị ứng.</p>
+<p>Bạn cũng kiểm tra được thuốc không kê đơn trước khi mua.</p>
+<ul class="tips"><li>Chỉ để tham khảo, không bao quát mọi trường hợp. Hãy hỏi bác sĩ, dược sĩ trước khi thay đổi cách dùng thuốc.</li></ul></div>
+<figure><img src="../img/vi/interactions.webp" alt="Kiểm tra tương tác" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="timeline" class="has-img">
+<div class="text"><h2><span class="num">6</span>Dòng thời gian và hồ sơ y tế</h2>
+<p>Tab <strong>Dòng thời gian</strong> hiện lần khám, bệnh, đơn thuốc, thay đổi thuốc, kết quả xét nghiệm và tiêm chủng theo từng năm.</p>
+<ol><li>Bấm <strong>Khám &amp; bệnh</strong>, <strong>Kết quả xét nghiệm</strong> hoặc <strong>Tiêm chủng</strong> ở trên cùng để thêm hồ sơ.</li><li>Dùng bộ lọc để chỉ xem một loại hồ sơ.</li></ol></div>
+<figure><img src="../img/vi/timeline.webp" alt="Dòng thời gian và hồ sơ y tế" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="health" class="has-img">
+<div class="text"><h2><span class="num">7</span>Chỉ số sức khỏe</h2>
+<p>Tab <strong>Sức khỏe</strong> lưu huyết áp, đường huyết, cân nặng, số bước và nhiều chỉ số khác. Chạm vào một thẻ để xem biểu đồ.</p>
+<ul class="tips"><li>Có thể nhập số đo từ máy đo huyết áp, cân qua Bluetooth hoặc file CSV.</li></ul></div>
+<figure><img src="../img/vi/vitals.webp" alt="Chỉ số sức khỏe" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="appointments" class="has-img">
+<div class="text"><h2><span class="num">8</span>Lịch khám</h2>
+<p>Trong <strong>Trang của tôi → Lịch khám</strong>, thêm lịch đi khám và ngày lấy thuốc. App nhắc trước một ngày.</p>
+<ol><li>Bấm <strong>Thêm lịch hẹn</strong>, chọn ngày, giờ và nơi khám.</li><li>Khám xong, bấm <strong>Đánh dấu đã xong</strong> để chuyển vào dòng thời gian.</li></ol></div>
+<figure><img src="../img/vi/appointments.webp" alt="Lịch khám" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="emergency" class="has-img">
+<div class="text"><h2><span class="num">9</span>Thông tin y tế khẩn cấp</h2>
+<p>Nhóm máu, dị ứng, tiền sử dị ứng thuốc, bệnh nền, thuốc đang dùng và người liên hệ khẩn cấp trên một màn hình, để đưa cho nhân viên cấp cứu hoặc bác sĩ.</p>
+<ul class="tips"><li>Hãy điền ngay khi còn khỏe, cho bạn và từng người trong nhà.</li></ul></div>
+<figure><img src="../img/vi/emergency.webp" alt="Thông tin y tế khẩn cấp" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="family" class="has-img">
+<div class="text"><h2><span class="num">10</span>Gia đình</h2>
+<p>Mỗi người trong nhà có sổ thuốc, hồ sơ sức khỏe và lời nhắc riêng. Chuyển người bằng tên ở đầu mỗi màn hình.</p>
+<ol><li>Mở <strong>Trang của tôi → Gia đình</strong>.</li><li>Nhập tên, chọn quan hệ rồi bấm <strong>Thêm và chuyển sang</strong>.</li></ol></div>
+<figure><img src="../img/vi/family.webp" alt="Gia đình" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="expenses" class="has-img">
+<div class="text"><h2><span class="num">11</span>Chi phí y tế</h2>
+<p>Ghi số tiền đã trả ở bệnh viện, nhà thuốc. Tổng theo năm giúp làm khấu trừ chi phí y tế (医療費控除), và có thể xuất file CSV theo mẫu bảng kê của cục thuế.</p>
+</div>
+<figure><img src="../img/vi/expenses.webp" alt="Chi phí y tế" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="settings" class="has-img">
+<div class="text"><h2><span class="num">12</span>Cài đặt, sao lưu và đồng bộ</h2>
+<p>Trong <strong>Cài đặt</strong> có thể đổi ngôn ngữ hiển thị (日本語, English, Tiếng Việt), cỡ chữ và giao diện sáng/tối.</p>
+<ol><li><strong>Sao lưu</strong>: xuất ra file và cất ở nơi an toàn (lưu trữ đám mây hoặc máy tính). Khôi phục file đó trên máy mới.</li><li><strong>Đồng bộ</strong>: bật đồng bộ iCloud hoặc Google Drive với một mật khẩu để dùng chung dữ liệu trên điện thoại, máy tính bảng và máy tính. Dữ liệu được mã hóa bằng mật khẩu đó.</li></ol><ul class="tips"><li>Dùng cùng một mật khẩu đồng bộ trên mọi máy. Nếu quên mật khẩu thì không đọc lại được bản đã đồng bộ.</li></ul></div>
+<figure><img src="../img/vi/settings.webp" alt="Cài đặt, sao lưu và đồng bộ" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="install" class="has-img">
+<div class="text"><h2><span class="num">13</span>Dùng bản web</h2>
+<p>Trên Android hoặc máy tính, mở okusuri-phr.com rồi thêm vào màn hình chính để dùng như app, kể cả khi không có mạng.</p>
+<ul class="tips"><li>Trên iPhone, hãy dùng app trên App Store. Với Safari, dữ liệu của trang web lâu ngày không mở có thể bị xóa; thêm vào màn hình chính sẽ tránh được việc này.</li></ul></div>
+<figure><img src="../img/vi/install.webp" alt="Dùng bản web" width="540" height="1140" loading="lazy"></figure>
+</section>
+<footer>
+<p>Có câu hỏi hoặc gặp lỗi? Gửi thư tới <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
+<p><a href="../../privacy/">Chính sách quyền riêng tư</a> · <a href="../../terms/">Điều khoản sử dụng</a> · <a href="../../../apps/">Các ứng dụng của chúng tôi</a> · <a href="#">Lên đầu trang</a></p>
+</footer>
+</main>
+</body>
+</html>

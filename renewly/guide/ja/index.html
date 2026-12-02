@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewly-Đ — 使い方ガイド</title>
+<meta name="description" content="Renewly-Đ は、ビザ・在留カード・パスポート・運転免許証・保険などの期限が来る前に、家族の分までまとめてお知らせするアプリです。日本での更新手続きのチェックリスト付き。アカウントは不要で、書類と写真はスマホの中だけに保存されます。">
+<link rel="alternate" hreflang="en" href="https://nguyenduc1001.github.io/app-policies/renewly/guide/">
+<link rel="alternate" hreflang="vi" href="https://nguyenduc1001.github.io/app-policies/renewly/guide/vi/">
+<link rel="alternate" hreflang="ja" href="https://nguyenduc1001.github.io/app-policies/renewly/guide/ja/">
+<style>
+  :root { --text: #0f172a; --muted: #64748b; --accent: #be185d; --soft: #fce7f3; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) { :root { --text: #e2e8f0; --muted: #94a3b8; --accent: #f472b6; --soft: #1e293b; --bg: #0f172a; --card: #111827; --line: #1e293b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--accent); }
+  .langs { display: flex; gap: 14px; justify-content: flex-end; font-size: 14px; }
+  .langs span { font-weight: 700; }
+  header { display: flex; gap: 16px; align-items: center; margin: 16px 0 8px; }
+  header img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; }
+  .intro { font-size: 17px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; margin: 20px 0 8px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--muted); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+  nav.toc li { break-inside: avoid; padding: 2px 0; }
+  nav.toc a { text-decoration: none; }
+  section { border-top: 1px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 12px; }
+  section.has-img { display: grid; grid-template-columns: 1fr 270px; gap: 32px; align-items: start; }
+  h2 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 800; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
+  ul.tips li::before { content: "💡 "; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 680px) {
+    section.has-img { grid-template-columns: 1fr; gap: 12px; }
+    figure { max-width: 300px; margin: 4px auto 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="langs"><a href=".././" hreflang="en" lang="en">English</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><span aria-current="page">日本語</span></div>
+<header><img src="../img/icon.png" alt="" width="64" height="64"><div><h1>Renewly-Đ</h1><p class="sub">使い方ガイド</p></div></header>
+<p class="intro">Renewly-Đ は、ビザ・在留カード・パスポート・運転免許証・保険などの期限が来る前に、家族の分までまとめてお知らせするアプリです。日本での更新手続きのチェックリスト付き。アカウントは不要で、書類と写真はスマホの中だけに保存されます。</p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#home">1. ホーム</a></li><li><a href="#upcoming">2. もうすぐ期限</a></li><li><a href="#add">3. 書類を登録する</a></li><li><a href="#detail">4. 更新の進み具合とチェックリスト</a></li><li><a href="#items">5. すべての書類</a></li><li><a href="#plan">6. 12 か月の予定</a></li><li><a href="#notifications">7. 期限のお知らせ</a></li><li><a href="#family">8. 家族</a></li><li><a href="#backup">9. バックアップと同期</a></li><li><a href="#settings">10. 国・言語・外観</a></li></ol></nav>
+<section id="home" class="has-img">
+<div class="text"><h2><span class="num">1</span>ホーム</h2>
+<p>「<strong>ホーム</strong>」には、期限切れ・30 日以内に期限が来るもの・管理中の件数と、今週の予定、ごみの日、為替レート、天気、今日のやることが表示されます。</p>
+<ul class="tips"><li>タイルを押すと、その一覧が開きます。</li></ul></div>
+<figure><img src="../img/ja/home.webp" alt="ホーム" width="540" height="1092" loading="eager"></figure>
+</section>
+<section id="upcoming" class="has-img">
+<div class="text"><h2><span class="num">2</span>もうすぐ期限</h2>
+<p>ホームを下にスクロールすると、90 日以内に期限が来るものが近い順に並びます。誰の書類か、あと何日かが一目でわかります。</p>
+<ol><li>右上の「<strong>家族全員</strong>」で、ひとりだけの表示に切り替えられます。</li><li>行を押すと詳細が開きます。</li></ol></div>
+<figure><img src="../img/ja/list.webp" alt="もうすぐ期限" width="540" height="1092" loading="eager"></figure>
+</section>
+<section id="add" class="has-img">
+<div class="text"><h2><span class="num">3</span>書類を登録する</h2>
+<p>下のバーの真ん中にある緑の「<strong>＋</strong>」を押し、管理したいものを選びます。在留カード、ビザ、パスポート、マイナンバーカード、運転免許証、保険、車検、賃貸契約、健康診断、ペットなど。</p>
+<ol><li>「<strong>カードを撮影して自動入力</strong>」: 在留カード・パスポート・免許証を撮影すると、種類と有効期限を端末内で読み取ります。画像はアップロードされません。</li><li>「<strong>毎年の期限をまとめて追加</strong>」: 税金や保険の支払いなど、毎年の期限を一度に追加します。</li><li>種類を選んで、期限を手で入力することもできます。</li></ol></div>
+<figure><img src="../img/ja/add.webp" alt="書類を登録する" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="detail" class="has-img">
+<div class="text"><h2><span class="num">4</span>更新の進み具合とチェックリスト</h2>
+<p>書類を開くと、残りの日数、対象者、繰り返し、通知のタイミングが確認できます。</p>
+<ol><li>進み具合を「<strong>未着手</strong>」「<strong>準備中</strong>」「<strong>申請済み</strong>」から選びます。</li><li>「<strong>手続きチェックリスト</strong>」の項目 (申請できる時期、必要な書類と写真、窓口など) を、済んだものからチェックします。</li></ol><ul class="tips"><li>チェックリストは日本の手続きにもとづく目安です。最新の内容は必ず担当の窓口でご確認ください。</li></ul></div>
+<figure><img src="../img/ja/detail.webp" alt="更新の進み具合とチェックリスト" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="items" class="has-img">
+<div class="text"><h2><span class="num">5</span>すべての書類</h2>
+<p>「<strong>一覧</strong>」タブでは、すべての書類を分類ごとに表示します。名前で検索したり、分類や「<strong>家族全員</strong>」で絞り込んだりできます。</p>
+</div>
+<figure><img src="../img/ja/all.webp" alt="すべての書類" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="plan" class="has-img">
+<div class="text"><h2><span class="num">6</span>12 か月の予定</h2>
+<p>「<strong>予定</strong>」タブでは、家族のこれから 12 か月をひと目で確認できます。「<strong>今すぐ始める</strong>」には、期限切れ、または 30 日以内でまだ手を付けていないものが並びます。</p>
+</div>
+<figure><img src="../img/ja/plan.webp" alt="12 か月の予定" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="notifications" class="has-img">
+<div class="text"><h2><span class="num">7</span>期限のお知らせ</h2>
+<p>書類ごとに、期限の前に何回かお知らせします (例: 90 日前・30 日前・7 日前)。書類の画面で変更できます。</p>
+<ol><li>「<strong>設定 → 通知</strong>」で通知をオンにし、通知時刻を選びます。</li><li>「<strong>毎朝のまとめ</strong>」と「<strong>月曜朝に今週のまとめ</strong>」で、予定を短く確認できます。</li><li>「<strong>カレンダーに追加</strong>」をオンにすると、期限をスマホのカレンダーに入れます。</li></ol></div>
+<figure><img src="../img/ja/notify.webp" alt="期限のお知らせ" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="family" class="has-img">
+<div class="text"><h2><span class="num">8</span>家族</h2>
+<p>配偶者・子ども・両親の書類も、同じアプリで管理できます。書類はそれぞれ 1 人に結びつきます。</p>
+<ol><li>「<strong>設定 → 家族</strong>」を開きます。</li><li>「<strong>家族を追加</strong>」を押し、名前と続柄を入力します。</li></ol></div>
+<figure><img src="../img/ja/family.webp" alt="家族" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="backup" class="has-img">
+<div class="text"><h2><span class="num">9</span>バックアップと同期</h2>
+<p>データはスマホの中にだけあります。機種変更の前に、必ずバックアップしてください。</p>
+<ol><li>「<strong>バックアップを書き出す</strong>」: すべての書類・家族・写真を 1 つのファイルに保存します。Google ドライブやパソコンに保管し、新しいスマホで「<strong>ファイルから復元</strong>」します。</li><li>「<strong>Google ドライブで同期</strong>」(iPhone では iCloud も): 同期のパスワードを入れてログインすると、スマホやタブレットで同じ一覧を使えます。データはそのパスワードで暗号化されます。</li></ol><ul class="tips"><li>同期のパスワードはすべての端末で同じものを使います。忘れるとドライブのデータは復元できません。</li></ul></div>
+<figure><img src="../img/ja/backup.webp" alt="バックアップと同期" width="540" height="1092" loading="lazy"></figure>
+</section>
+<section id="settings" class="has-img">
+<div class="text"><h2><span class="num">10</span>国・言語・外観</h2>
+<p>「<strong>設定</strong>」では、住んでいる国 (祝日や手続きに使います)、表示言語、ライト／ダーク、アプリの色、ホームに表示する内容を選べます。</p>
+<p>アプリは広告によって無料で提供しています。「<strong>設定 → 広告</strong>」から、月額プランで広告を非表示にできます。</p>
+</div>
+<figure><img src="../img/ja/settings.webp" alt="国・言語・外観" width="540" height="1092" loading="lazy"></figure>
+</section>
+<footer>
+<p>ご質問・不具合のご連絡は <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
+<p><a href="../../privacy/">プライバシーポリシー</a> · <a href="../../terms/">利用規約</a> · <a href="../../../apps/">ほかのアプリ</a> · <a href="#">ページの先頭へ</a></p>
+</footer>
+</main>
+</body>
+</html>

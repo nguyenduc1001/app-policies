@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearly-Đ — 使い方ガイド</title>
+<meta name="description" content="Nearly-Đ は、家族や友だちが、本人が共有に同意しているときだけ、プライベートなグループの中で地図上の居場所を確認できるアプリです。降りる駅の前に起こしてくれたり、家や学校に着いたことをグループに知らせたりもします。誰があなたの位置を見られるかはいつでも確認でき、すぐに一時停止できます。">
+<link rel="alternate" hreflang="en" href="https://nguyenduc1001.github.io/app-policies/nearly/guide/">
+<link rel="alternate" hreflang="vi" href="https://nguyenduc1001.github.io/app-policies/nearly/guide/vi/">
+<link rel="alternate" hreflang="ja" href="https://nguyenduc1001.github.io/app-policies/nearly/guide/ja/">
+<style>
+  :root { --text: #0f172a; --muted: #64748b; --accent: #16a34a; --soft: #dcfce7; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) { :root { --text: #e2e8f0; --muted: #94a3b8; --accent: #4ade80; --soft: #1e293b; --bg: #0f172a; --card: #111827; --line: #1e293b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--accent); }
+  .langs { display: flex; gap: 14px; justify-content: flex-end; font-size: 14px; }
+  .langs span { font-weight: 700; }
+  header { display: flex; gap: 16px; align-items: center; margin: 16px 0 8px; }
+  header img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; }
+  .intro { font-size: 17px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; margin: 20px 0 8px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--muted); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+  nav.toc li { break-inside: avoid; padding: 2px 0; }
+  nav.toc a { text-decoration: none; }
+  section { border-top: 1px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 12px; }
+  section.has-img { display: grid; grid-template-columns: 1fr 270px; gap: 32px; align-items: start; }
+  h2 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 800; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
+  ul.tips li::before { content: "💡 "; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 680px) {
+    section.has-img { grid-template-columns: 1fr; gap: 12px; }
+    figure { max-width: 300px; margin: 4px auto 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="langs"><a href=".././" hreflang="en" lang="en">English</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><span aria-current="page">日本語</span></div>
+<header><img src="../img/icon.png" alt="" width="64" height="64"><div><h1>Nearly-Đ</h1><p class="sub">使い方ガイド</p></div></header>
+<p class="intro">Nearly-Đ は、家族や友だちが、本人が共有に同意しているときだけ、プライベートなグループの中で地図上の居場所を確認できるアプリです。降りる駅の前に起こしてくれたり、家や学校に着いたことをグループに知らせたりもします。誰があなたの位置を見られるかはいつでも確認でき、すぐに一時停止できます。</p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#map">1. 地図</a></li><li><a href="#timer">2. 安全タイマー</a></li><li><a href="#trip">3. 移動と中間地点</a></li><li><a href="#link">4. 位置情報リンク</a></li><li><a href="#station">5. 駅アラーム</a></li><li><a href="#chat">6. グループチャット</a></li><li><a href="#groups">7. グループと招待</a></li><li><a href="#join">8. グループを作る・参加する</a></li><li><a href="#sharing">9. 一時停止とステータス</a></li><li><a href="#visibility">10. あなたの位置が見える人</a></li><li><a href="#places">11. 場所と到着のお知らせ</a></li><li><a href="#updates">12. 位置情報の更新と電池</a></li></ol></nav>
+<section id="map" class="has-img">
+<div class="text"><h2><span class="num">1</span>地図</h2>
+<p>「<strong>マップ</strong>」タブには、グループのメンバー、最新のメッセージ、最近の到着・出発が表示されます。上の吹き出しでグループを切り替えます。</p>
+<ol><li>「<strong>着いたよ</strong>」: 到着したことをグループに知らせます。</li><li>「<strong>SOS</strong>」: 共有を一時停止していても、あなたの位置をグループ全員に送ります。</li><li>地図上の人を押すと、道順や電池残量を確認できます。</li></ol><ul class="tips"><li>表示中のタブをもう一度押すと、パネルを畳んだり開いたりできます。</li></ul></div>
+<figure><img src="../img/ja/map.webp" alt="地図" width="540" height="1093" loading="eager"></figure>
+</section>
+<section id="timer" class="has-img">
+<div class="text"><h2><span class="num">2</span>安全タイマー</h2>
+<p>夜道を帰るときや初めての人と会うときに。時間までに「<strong>大丈夫</strong>」を押さないと、あなたの位置がグループに通知されます。</p>
+</div>
+<figure><img src="../img/ja/timer.webp" alt="安全タイマー" width="540" height="1093" loading="eager"></figure>
+</section>
+<section id="trip" class="has-img">
+<div class="text"><h2><span class="num">3</span>移動と中間地点</h2>
+<p>「<strong>移動</strong>」: 行き先とだいたいの到着時間を選びます。到着したとき、15 分以上遅れたときにグループへ知らせます。</p>
+<p>「<strong>中間で会う</strong>」は、ほかのメンバーとの中間地点を提案します。</p>
+</div>
+<figure><img src="../img/ja/trip.webp" alt="移動と中間地点" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="link" class="has-img">
+<div class="text"><h2><span class="num">4</span>位置情報リンク</h2>
+<p>「<strong>リンク共有</strong>」で、アプリを持っていない人 (配達員、迎えの人など) 向けのリンクを作れます。1・8・24 時間、期限が来るまであなたの位置を見られます。</p>
+</div>
+<figure><img src="../img/ja/link.webp" alt="位置情報リンク" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="station" class="has-img">
+<div class="text"><h2><span class="num">5</span>駅アラーム</h2>
+<p>「<strong>駅アラーム</strong>」タブは、画面が消えていても、降りる駅の前に知らせます。</p>
+<ol><li>国・地域を選び、駅名を漢字・ローマ字・ひらがなで検索します。</li><li>知らせる距離を 1 つ以上選びます (例: 3 km・1 km・500 m)。</li><li>「<strong>アラームを開始</strong>」を押すと、それぞれの距離で振動と通知でお知らせし、最後に自動で止まります。</li></ol><ul class="tips"><li>バス停などは「<strong>地図で選ぶ（バス停・任意の場所）</strong>」から設定できます。</li></ul></div>
+<figure><img src="../img/ja/station.webp" alt="駅アラーム" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="chat" class="has-img">
+<div class="text"><h2><span class="num">6</span>グループチャット</h2>
+<p>「<strong>チャット</strong>」タブには、グループごとのチャットがあります。メッセージや写真、地図上の地点を送れます。地点を押すと道順を表示します。</p>
+<ul class="tips"><li>メッセージと写真は 90 日後に削除されます。</li></ul></div>
+<figure><img src="../img/ja/chat.webp" alt="グループチャット" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="groups" class="has-img">
+<div class="text"><h2><span class="num">7</span>グループと招待</h2>
+<p>「<strong>グループ</strong>」タブでは、グループごとのメンバーと、今週みんなが移動した距離を確認できます。</p>
+<ol><li>「<strong>メンバーを招待</strong>」を押し、好きなアプリで招待を送ります。</li><li>作成者はメンバーを外せます。誰でもいつでもグループを抜けられます。</li></ol></div>
+<figure><img src="../img/ja/groups.webp" alt="グループと招待" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="join" class="has-img">
+<div class="text"><h2><span class="num">8</span>グループを作る・参加する</h2>
+
+<ol><li>「<strong>新しいグループ</strong>」: 名前 (家族、友だち、職場など) を入れ、アイコンを選んで「<strong>グループを作る</strong>」を押します。</li><li>「<strong>コードで参加</strong>」: 受け取った 6 桁のコードを入れて「<strong>参加する</strong>」を押します。</li></ol></div>
+<figure><img src="../img/ja/join.webp" alt="グループを作る・参加する" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="sharing" class="has-img">
+<div class="text"><h2><span class="num">9</span>一時停止とステータス</h2>
+<p>「<strong>共有</strong>」タブの上部で、すべてのグループとの共有を 15 分から「自分でオンにするまで」一時停止できます。一時停止中であることはメンバーに表示されます。</p>
+<p>「<strong>ステータス</strong>」(運転中、仕事中、睡眠中など) を設定すると、聞かれなくても伝わります。</p>
+</div>
+<figure><img src="../img/ja/sharing.webp" alt="一時停止とステータス" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="visibility" class="has-img">
+<div class="text"><h2><span class="num">10</span>あなたの位置が見える人</h2>
+<p>グループごとに、見せるかどうかと、どのくらい正確に見せるかを選べます。</p>
+<ol><li>「<strong>正確な位置</strong>」: 地図上の正確な場所。</li><li>「<strong>エリアのみ</strong>」: だいたいの場所だけ。</li><li>勤務時間中など、このグループだけ一時停止することもできます。</li></ol></div>
+<figure><img src="../img/ja/visibility.webp" alt="あなたの位置が見える人" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="places" class="has-img">
+<div class="text"><h2><span class="num">11</span>場所と到着のお知らせ</h2>
+<p>自宅・学校・職場など、グループの場所を登録します。誰かが着いたり出発したりすると、アプリを閉じていてもグループに知らせます。</p>
+<ol><li>「<strong>今いる場所を追加</strong>」または「<strong>地図で選ぶ</strong>」を押します。</li><li>名前・アイコン・半径 (100 m〜500 m) を選びます。</li></ol></div>
+<figure><img src="../img/ja/places.webp" alt="場所と到着のお知らせ" width="540" height="1093" loading="lazy"></figure>
+</section>
+<section id="updates" class="has-img">
+<div class="text"><h2><span class="num">12</span>位置情報の更新と電池</h2>
+<p>位置を更新する頻度を「<strong>リアルタイム</strong>」「<strong>バランス</strong>」「<strong>省電力</strong>」「<strong>超省電力</strong>」から選びます。</p>
+<p>「<strong>アプリを閉じても共有</strong>」をオンにすると、アプリを閉じていても到着・出発をお知らせできます。位置情報の「常に許可」が必要です。</p>
+<ul class="tips"><li>アカウントとすべてのデータを削除するには「<strong>共有 → アカウント → アカウントを削除</strong>」。</li></ul></div>
+<figure><img src="../img/ja/updates.webp" alt="位置情報の更新と電池" width="540" height="1093" loading="lazy"></figure>
+</section>
+<footer>
+<p>ご質問・不具合のご連絡は <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
+<p><a href="../../privacy/">プライバシーポリシー</a> · <a href="../../terms/">利用規約</a> · <a href="../../../apps/">ほかのアプリ</a> · <a href="#">ページの先頭へ</a></p>
+</footer>
+</main>
+</body>
+</html>

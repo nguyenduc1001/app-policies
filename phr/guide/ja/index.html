@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お薬手帳 PHR — 使い方ガイド</title>
+<meta name="description" content="お薬手帳 PHR は、病院・薬局ごとに分かれたお薬を 1 冊にまとめ、通院の予定・検査結果・予防接種・アレルギーもいっしょに記録できるアプリです。ログインは不要で、記録は端末の中に保存されます。このページでは画面ごとの使い方をご紹介します。">
+<link rel="alternate" hreflang="en" href="https://nguyenduc1001.github.io/app-policies/phr/guide/">
+<link rel="alternate" hreflang="vi" href="https://nguyenduc1001.github.io/app-policies/phr/guide/vi/">
+<link rel="alternate" hreflang="ja" href="https://nguyenduc1001.github.io/app-policies/phr/guide/ja/">
+<style>
+  :root { --text: #0f172a; --muted: #64748b; --accent: #16a34a; --soft: #dcfce7; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) { :root { --text: #e2e8f0; --muted: #94a3b8; --accent: #4ade80; --soft: #1e293b; --bg: #0f172a; --card: #111827; --line: #1e293b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--accent); }
+  .langs { display: flex; gap: 14px; justify-content: flex-end; font-size: 14px; }
+  .langs span { font-weight: 700; }
+  header { display: flex; gap: 16px; align-items: center; margin: 16px 0 8px; }
+  header img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; }
+  .intro { font-size: 17px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; margin: 20px 0 8px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--muted); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+  nav.toc li { break-inside: avoid; padding: 2px 0; }
+  nav.toc a { text-decoration: none; }
+  section { border-top: 1px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 12px; }
+  section.has-img { display: grid; grid-template-columns: 1fr 270px; gap: 32px; align-items: start; }
+  h2 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 800; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
+  ul.tips li::before { content: "💡 "; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 680px) {
+    section.has-img { grid-template-columns: 1fr; gap: 12px; }
+    figure { max-width: 300px; margin: 4px auto 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="langs"><a href=".././" hreflang="en" lang="en">English</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><span aria-current="page">日本語</span></div>
+<header><img src="../img/icon.png" alt="" width="64" height="64"><div><h1>お薬手帳 PHR</h1><p class="sub">使い方ガイド</p></div></header>
+<p class="intro">お薬手帳 PHR は、病院・薬局ごとに分かれたお薬を 1 冊にまとめ、通院の予定・検査結果・予防接種・アレルギーもいっしょに記録できるアプリです。ログインは不要で、記録は端末の中に保存されます。このページでは画面ごとの使い方をご紹介します。</p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#start">1. はじめに</a></li><li><a href="#medicines">2. お薬を登録する</a></li><li><a href="#scan">3. 処方箋を読み取る</a></li><li><a href="#reminders">4. 飲む時間のお知らせ</a></li><li><a href="#interactions">5. 飲み合わせチェック</a></li><li><a href="#timeline">6. 経過と医療の記録</a></li><li><a href="#health">7. 健康記録</a></li><li><a href="#appointments">8. 通院の予定</a></li><li><a href="#emergency">9. 緊急時の医療情報</a></li><li><a href="#family">10. 家族の記録</a></li><li><a href="#expenses">11. 医療費の記録</a></li><li><a href="#settings">12. 設定・バックアップ・同期</a></li><li><a href="#install">13. Web 版を使う</a></li></ol></nav>
+<section id="start" class="has-img">
+<div class="text"><h2><span class="num">1</span>はじめに</h2>
+<p>アプリ (iPhone 版、または Web 版 okusuri-phr.com) を開き、お名前 (ニックネームでも可) を入れて「<strong>はじめる</strong>」を押します。先に試したいときは「<strong>サンプルデータで試す</strong>」を押してください。</p>
+<p>「<strong>ホーム</strong>」には、今日のお薬・これからの予定・確認が必要なことが表示されます。</p>
+<ol><li>お薬を飲んだら、その回の「<strong>飲んだ</strong>」を押します。</li><li>下のグラフで、この 7 日間に飲めた回数を確認できます。</li></ol><ul class="tips"><li>右上の名前で、家族の記録に切り替えられます。</li></ul></div>
+<figure><img src="../img/ja/home.webp" alt="はじめに" width="540" height="1140" loading="eager"></figure>
+</section>
+<section id="medicines" class="has-img">
+<div class="text"><h2><span class="num">2</span>お薬を登録する</h2>
+<p>「<strong>お薬手帳</strong>」タブを開きます。いま飲んでいるお薬が上に、その下に病院・薬局ごとの処方が並びます。</p>
+<ol><li>「<strong>撮影して登録</strong>」: 処方箋・お薬の説明書・薬袋を撮影します (次の項目)。</li><li>「<strong>手で入力</strong>」: 薬の名前・量・飲み方・日数を入力します。</li><li>「<strong>市販薬</strong>」: 処方箋なしで買ったお薬を記録します。</li></ol><ul class="tips"><li>処方された日数から、いま飲んでいるお薬を自動で判断します。</li></ul></div>
+<figure><img src="../img/ja/okusuri.webp" alt="お薬を登録する" width="540" height="1140" loading="eager"></figure>
+</section>
+<section id="scan" class="has-img">
+<div class="text"><h2><span class="num">3</span>処方箋を読み取る</h2>
+<p>多くの薬局では、お薬の説明書に QR コード (JAHIS) が印刷されています。読み取ると、すべてのお薬が正確に登録されます。</p>
+<ol><li>「<strong>QR コードを読み取る</strong>」を押してカメラを向けるか、写真を選びます。</li><li>QR コードがないときは「<strong>お薬のシールを読み取る</strong>」。文字は端末の中で読み取り、名前・量・飲み方・日数を入力します。</li><li>写真と見比べて、違うところを直してから保存します。</li></ol><ul class="tips"><li>明るい場所で、紙を平らにして撮影してください。1 枚ずつ読み取ります。</li></ul></div>
+<figure><img src="../img/ja/scan.webp" alt="処方箋を読み取る" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="reminders" class="has-img">
+<div class="text"><h2><span class="num">4</span>飲む時間のお知らせ</h2>
+<p>「朝食後」などの飲み方から、お知らせの時刻を自動で作ります。時刻はお薬ごとに変えられます。</p>
+<ol><li>アプリが通知の許可を求めたら「許可」を選びます。</li><li>お知らせが来たら「<strong>飲んだ</strong>」を押します。飲み忘れは「<strong>通知</strong>」に残ります。</li><li>頓服薬は、次に飲める時刻をタイマーでお知らせします。</li></ol></div>
+<figure><img src="../img/ja/notifications.webp" alt="飲む時間のお知らせ" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="interactions" class="has-img">
+<div class="text"><h2><span class="num">5</span>飲み合わせチェック</h2>
+<p>よく使われる約 50 成分について、同じ成分の重複・同じ種類の薬・飲み合わせ・過去のアレルギーをお知らせします。</p>
+<p>市販薬を買う前に確認することもできます。</p>
+<ul class="tips"><li>参考情報です。すべての組み合わせを確認できるわけではありません。飲み方を変える前に、医師・薬剤師にご相談ください。</li></ul></div>
+<figure><img src="../img/ja/interactions.webp" alt="飲み合わせチェック" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="timeline" class="has-img">
+<div class="text"><h2><span class="num">6</span>経過と医療の記録</h2>
+<p>「<strong>経過</strong>」タブでは、受診・病気・処方・お薬の変更・検査結果・予防接種を年ごとに確認できます。</p>
+<ol><li>上の「<strong>受診・病気</strong>」「<strong>検査結果</strong>」「<strong>予防接種</strong>」から記録を追加します。</li><li>絞り込みで、種類ごとに表示できます。</li></ol></div>
+<figure><img src="../img/ja/timeline.webp" alt="経過と医療の記録" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="health" class="has-img">
+<div class="text"><h2><span class="num">7</span>健康記録</h2>
+<p>「<strong>健康記録</strong>」タブには、血圧・血糖値・体重・歩数などを記録します。カードを押すとグラフで推移を見られます。</p>
+<ul class="tips"><li>血圧計・体重計の値を Bluetooth や CSV ファイルで取り込めます。</li></ul></div>
+<figure><img src="../img/ja/vitals.webp" alt="健康記録" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="appointments" class="has-img">
+<div class="text"><h2><span class="num">8</span>通院の予定</h2>
+<p>「<strong>マイページ → 通院の予定</strong>」で、受診日やお薬を受け取る日を登録します。前日にお知らせします。</p>
+<ol><li>「<strong>予定を追加</strong>」を押し、日時と病院を選びます。</li><li>受診後に「<strong>済みにする</strong>」を押すと、経過に記録されます。</li></ol></div>
+<figure><img src="../img/ja/appointments.webp" alt="通院の予定" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="emergency" class="has-img">
+<div class="text"><h2><span class="num">9</span>緊急時の医療情報</h2>
+<p>血液型・アレルギー・副作用歴・持病・飲んでいるお薬・緊急連絡先を 1 画面にまとめ、救急隊や医師に見せられます。</p>
+<ul class="tips"><li>元気なうちに、ご自身とご家族の分を入力しておきましょう。</li></ul></div>
+<figure><img src="../img/ja/emergency.webp" alt="緊急時の医療情報" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="family" class="has-img">
+<div class="text"><h2><span class="num">10</span>家族の記録</h2>
+<p>家族ひとりずつに、お薬手帳・健康記録・お知らせがあります。各画面の上の名前で切り替えます。</p>
+<ol><li>「<strong>マイページ → 家族</strong>」を開きます。</li><li>名前と続柄を入れて「<strong>追加して切り替える</strong>」を押します。</li></ol></div>
+<figure><img src="../img/ja/family.webp" alt="家族の記録" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="expenses" class="has-img">
+<div class="text"><h2><span class="num">11</span>医療費の記録</h2>
+<p>病院・薬局で支払った金額を記録します。年間の合計は医療費控除の目安になり、国税庁の「医療費控除の明細書」の形式で CSV に書き出せます。</p>
+</div>
+<figure><img src="../img/ja/expenses.webp" alt="医療費の記録" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="settings" class="has-img">
+<div class="text"><h2><span class="num">12</span>設定・バックアップ・同期</h2>
+<p>「<strong>設定</strong>」では、表示言語 (日本語・English・Tiếng Việt)、文字の大きさ、ライト／ダークを変更できます。</p>
+<ol><li><strong>バックアップ</strong>: ファイルに書き出して、安全な場所 (クラウドやパソコン) に保存します。新しいスマホで復元できます。</li><li><strong>同期</strong>: iCloud または Google ドライブとの同期をパスワード付きでオンにすると、スマホ・タブレット・パソコンで同じ記録を使えます。記録はそのパスワードで暗号化されます。</li></ol><ul class="tips"><li>同期のパスワードはすべての端末で同じものを使います。忘れると同期した記録は読み出せません。</li></ul></div>
+<figure><img src="../img/ja/settings.webp" alt="設定・バックアップ・同期" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="install" class="has-img">
+<div class="text"><h2><span class="num">13</span>Web 版を使う</h2>
+<p>Android やパソコンでは okusuri-phr.com を開き、ホーム画面に追加すると、アプリのように (オフラインでも) 使えます。</p>
+<ul class="tips"><li>iPhone では App Store のアプリをお使いください。Safari では、しばらく開かないサイトのデータが消えることがあります。ホーム画面に追加すると消えません。</li></ul></div>
+<figure><img src="../img/ja/install.webp" alt="Web 版を使う" width="540" height="1140" loading="lazy"></figure>
+</section>
+<footer>
+<p>ご質問・不具合のご連絡は <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
+<p><a href="../../privacy/">プライバシーポリシー</a> · <a href="../../terms/">利用規約</a> · <a href="../../../apps/">ほかのアプリ</a> · <a href="#">ページの先頭へ</a></p>
+</footer>
+</main>
+</body>
+</html>
