@@ -38,6 +38,14 @@
   .copy:active { opacity: .6; }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
   .actions .copy { margin-top: 0; }
+  /* Hướng dẫn sử dụng: thẻ của chính app đang mở (ở đầu trang nhúng) và link nhỏ dưới mỗi app khác */
+  .guide { display: flex; align-items: center; gap: 14px; margin: 0 16px 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); text-decoration: none; }
+  .guide .gi { font-size: 26px; line-height: 1; }
+  .guide .gt { flex: 1; min-width: 0; }
+  .guide strong { display: block; font-size: 15px; }
+  .guide small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .guide .go { color: var(--accent); font-weight: 700; }
+  .guideLink { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -63,6 +71,9 @@
     share: { vi: "Chia sẻ", en: "Share", ja: "シェア" },
     soon: { vi: "Sắp có", en: "Coming soon", ja: "近日公開" },
     web: { vi: "Trang web", en: "Website", ja: "ウェブサイト" },
+    guide: { vi: "Hướng dẫn sử dụng", en: "User guide", ja: "使い方ガイド" },
+    guideSub: { vi: "Cách dùng từng màn hình, có ảnh minh họa", en: "How to use each screen, with pictures", ja: "画面ごとの使い方を画像つきで紹介" },
+    guideShort: { vi: "📖 Hướng dẫn", en: "📖 User guide", ja: "📖 使い方" },
   };
   var APPS = [
     {
@@ -79,7 +90,7 @@
       ],
     },
     {
-      id: "nearly", icon: "img/nearly.png", name: "Nearly-Đ",
+      id: "nearly", guide: true, icon: "img/nearly.png", name: "Nearly-Đ",
       tagline: {
         vi: "Chia sẻ vị trí với gia đình và bạn bè, hai bên cùng đồng ý.",
         en: "Share your location with family and friends, with consent on both sides.",
@@ -91,7 +102,7 @@
       ],
     },
     {
-      id: "phr", icon: "img/phr.png", name: "お薬手帳 PHR",
+      id: "phr", guide: true, icon: "img/phr.png", name: "お薬手帳 PHR",
       tagline: {
         vi: "Sổ tay thuốc cá nhân: quản lý đơn thuốc, lịch uống thuốc và sức khỏe.",
         en: "Personal medication notebook: prescriptions, dose schedule and health records.",
@@ -103,7 +114,7 @@
       ],
     },
     {
-      id: "renewly", icon: "img/renewly.png", name: "Renewly-Đ",
+      id: "renewly", guide: true, icon: "img/renewly.png", name: "Renewly-Đ",
       tagline: {
         vi: "Nhắc hạn visa, thẻ cư trú, bằng lái, shaken và các việc định kỳ tại Nhật.",
         en: "Reminders for visa, residence card, licence and other renewal deadlines in Japan.",
@@ -161,6 +172,19 @@
   // ?hide=<id>: trang nhúng trong app nào thì giấu chính app đó đi
   var hide = (qs.get("hide") || "").split(",");
   var list = document.getElementById("list");
+
+  // Trang hướng dẫn: app-policies/<id>/guide/ (tiếng Anh), /vi/, /ja/. Thêm ở đây thì mọi app thấy ngay, không cần build lại
+  function guideUrl(id) {
+    return "https://nguyenduc1001.github.io/app-policies/" + id + "/guide/" + (lang === "vi" || lang === "ja" ? lang + "/" : "");
+  }
+  APPS.filter(function (app) { return app.guide && hide.indexOf(app.id) >= 0; }).forEach(function (app) {
+    var g = document.createElement("a");
+    g.className = "guide"; g.href = guideUrl(app.id); g.target = "_blank"; g.rel = "noreferrer";
+    g.innerHTML = '<span class="gi" aria-hidden="true">📖</span><span class="gt"><strong>' + UI.guide[lang] + " · " + app.name +
+      "</strong><small>" + UI.guideSub[lang] + '</small></span><span class="go" aria-hidden="true">↗</span>';
+    wireOpen(g, g.href);
+    list.appendChild(g);
+  });
   APPS.filter(function (app) { return hide.indexOf(app.id) < 0; }).forEach(function (app) {
     var card = document.createElement("section");
     card.className = "app";
@@ -169,6 +193,13 @@
     head.innerHTML = '<img src="' + app.icon + '" alt="" width="64" height="64">' +
       '<div><h2>' + app.name + '</h2><p class="tagline">' + app.tagline[lang] + "</p></div>";
     card.appendChild(head);
+    if (app.guide) {
+      var gl = document.createElement("a");
+      gl.className = "guideLink"; gl.href = guideUrl(app.id); gl.target = "_blank"; gl.rel = "noreferrer";
+      gl.textContent = UI.guideShort[lang] + " ↗";
+      wireOpen(gl, gl.href);
+      head.querySelector("div").appendChild(gl);
+    }
     var stores = document.createElement("div");
     stores.className = "stores";
     app.stores.forEach(function (st) {
