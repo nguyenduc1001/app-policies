@@ -169,6 +169,16 @@
     copyText(message, btn);
   }
 
+  // Trên iPhone / iPad (kể cả iPad báo là Mac) không nhắc tới Google Play: App Review 2.3.10 không cho app iOS
+  // hiện nền tảng khác. ?os=ios|android ép kiểu khi cần thử.
+  var osParam = qs.get("os");
+  var apple = osParam ? osParam === "ios" : (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  if (apple) {
+    APPS.forEach(function (app) { app.stores = app.stores.filter(function (st) { return st.key !== "play"; }); });
+    var meta = document.querySelector(".meta");
+    if (meta) meta.innerHTML = meta.innerHTML.replace("iOS · Android · ", "");
+  }
+
   // ?hide=<id>: trang nhúng trong app nào thì giấu chính app đó đi
   var hide = (qs.get("hide") || "").split(",");
   var list = document.getElementById("list");
