@@ -76,7 +76,7 @@ module.exports = {
         },
         {
           id: 'install', title: 'Using the web version', img: 'install',
-          body: ['On Android or a computer, open okusuri-phr.com and add it to your home screen to use it like an app, also offline.'],
+          body: ['In a web browser on a computer, tablet or phone, open okusuri-phr.com and add it to your home screen to use it like an app, also offline.'],
           tips: ['On iPhone, use the App Store app. In Safari, data of a website that is not opened for a while can be erased; adding it to the Home Screen prevents this.'],
         },
       ],
@@ -150,7 +150,7 @@ module.exports = {
         },
         {
           id: 'install', title: 'Dùng bản web', img: 'install',
-          body: ['Trên Android hoặc máy tính, mở okusuri-phr.com rồi thêm vào màn hình chính để dùng như app, kể cả khi không có mạng.'],
+          body: ['Trên trình duyệt của máy tính, máy tính bảng hay điện thoại, mở okusuri-phr.com rồi thêm vào màn hình chính để dùng như app, kể cả khi không có mạng.'],
           tips: ['Trên iPhone, hãy dùng app trên App Store. Với Safari, dữ liệu của trang web lâu ngày không mở có thể bị xóa; thêm vào màn hình chính sẽ tránh được việc này.'],
         },
       ],
@@ -224,7 +224,7 @@ module.exports = {
         },
         {
           id: 'install', title: 'Web 版を使う', img: 'install',
-          body: ['Android やパソコンでは okusuri-phr.com を開き、ホーム画面に追加すると、アプリのように (オフラインでも) 使えます。'],
+          body: ['パソコン・タブレット・スマホのブラウザで okusuri-phr.com を開き、ホーム画面に追加すると、アプリのように (オフラインでも) 使えます。'],
           tips: ['iPhone では App Store のアプリをお使いください。Safari では、しばらく開かないサイトのデータが消えることがあります。ホーム画面に追加すると消えません。'],
         },
       ],
