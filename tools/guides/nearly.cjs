@@ -68,7 +68,7 @@ module.exports = {
         {
           id: 'updates', title: 'Location updates and battery', img: 'updates',
           body: ['Choose how often your location is updated: **Live**, **Balanced**, **Battery saver** or **Ultra saver**.', 'Turn on **Share while the app is closed** so arrivals and departures work in the background. The phone asks for location access “Allow all the time”.'],
-          tips: ['To delete your account and all its data: **Sharing → Account → Delete account**.'],
+          tips: ['**Sharing → Security → App lock**: ask for your fingerprint, face or screen lock when Nearly-Đ opens. Sharing, station alarms and SOS keep working while it is locked.', 'To delete your account and all its data: **Sharing → Account → Delete account**.'],
         },
       ],
     },
@@ -131,7 +131,7 @@ module.exports = {
         {
           id: 'updates', title: 'Cập nhật vị trí và pin', img: 'updates',
           body: ['Chọn mức cập nhật vị trí: **Trực tiếp**, **Cân bằng**, **Tiết kiệm pin** hoặc **Siêu tiết kiệm**.', 'Bật **Chia sẻ cả khi đóng app** để báo đến/rời chạy cả khi app đóng. Điện thoại sẽ hỏi quyền vị trí “Luôn cho phép”.'],
-          tips: ['Xóa tài khoản và toàn bộ dữ liệu: **Chia sẻ → Tài khoản → Xoá tài khoản**.'],
+          tips: ['**Chia sẻ → Bảo mật → Khóa ứng dụng**: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Nearly-Đ. Chia sẻ vị trí, báo ga và SOS vẫn chạy khi khóa.', 'Xóa tài khoản và toàn bộ dữ liệu: **Chia sẻ → Tài khoản → Xoá tài khoản**.'],
         },
       ],
     },
@@ -194,7 +194,7 @@ module.exports = {
         {
           id: 'updates', title: '位置情報の更新と電池', img: 'updates',
           body: ['位置を更新する頻度を「**リアルタイム**」「**バランス**」「**省電力**」「**超省電力**」から選びます。', '「**アプリを閉じても共有**」をオンにすると、アプリを閉じていても到着・出発をお知らせできます。位置情報の「常に許可」が必要です。'],
-          tips: ['アカウントとすべてのデータを削除するには「**共有 → アカウント → アカウントを削除**」。'],
+          tips: ['「**共有 → セキュリティ → アプリのロック**」をオンにすると、Nearly-Đ を開くときに指紋・顔認証・画面ロックを求めます。ロック中も位置情報の共有・駅アラーム・SOS は動きます。', 'アカウントとすべてのデータを削除するには「**共有 → アカウント → アカウントを削除**」。'],
         },
       ],
     },
