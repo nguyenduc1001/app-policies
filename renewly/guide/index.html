@@ -35,6 +35,12 @@
   li { margin: 4px 0; }
   ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
   ul.tips li::before { content: "💡 "; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+  section.feature { margin: 12px -16px 0; padding: 24px 16px 16px; border: 2px solid var(--accent); border-radius: 20px; background: var(--soft); }
+  section.feature + section { border-top: 0; }
+  section.has-img.wide { grid-template-columns: 1fr; gap: 16px; }
+  section.has-img.wide figure img { border-radius: 12px; }
+  html.apple [data-os="android"] { display: none; }
   figure { margin: 0; }
   figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
   footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
@@ -44,73 +50,77 @@
     figure { max-width: 300px; margin: 4px auto 0; }
   }
 </style>
+<script>
+  // iPhone / iPad (iPad も Mac と名乗る) のアプリの中では、ほかのプラットフォーム (Android) の説明を出さない (App Review 2.3.10)。?os=ios|android で切り替えて確認できる
+  (function () { var o = new URLSearchParams(location.search).get("os"); var apple = o ? o === "ios" : /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); if (apple) document.documentElement.classList.add("apple"); })();
+</script>
 </head>
 <body>
 <main>
 <div class="langs"><span aria-current="page">English</span><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="ja/" hreflang="ja" lang="ja">日本語</a></div>
 <header><img src="img/icon.png" alt="" width="64" height="64"><div><h1>Renewly-Đ</h1><p class="sub">User guide</p></div></header>
 <p class="intro">Renewly-Đ reminds you before your visa, residence card, passport, driver’s license, insurance and other documents expire, for the whole family, with a checklist for each renewal in Japan. No account is needed: your documents and photos stay on your phone.</p>
-<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#home">1. Home</a></li><li><a href="#upcoming">2. Coming up</a></li><li><a href="#add">3. Adding an item</a></li><li><a href="#detail">4. Renewal progress and checklist</a></li><li><a href="#items">5. All items</a></li><li><a href="#plan">6. Plan</a></li><li><a href="#notifications">7. Reminders and notifications</a></li><li><a href="#family">8. Family members</a></li><li><a href="#backup">9. Backup and sync</a></li><li><a href="#settings">10. Country, language and appearance</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#home">1. Home</a></li><li><a href="#upcoming">2. Coming up</a></li><li><a href="#add">3. Adding an item</a></li><li><a href="#detail">4. Renewal progress and checklist</a></li><li><a href="#items">5. All items</a></li><li><a href="#plan">6. Plan</a></li><li><a href="#notifications">7. Reminders, notifications and app lock</a></li><li><a href="#family">8. Family members</a></li><li><a href="#backup">9. Backup and sync</a></li><li><a href="#settings">10. Country, language and appearance</a></li></ol></nav>
 <section id="home" class="has-img">
-<div class="text"><h2><span class="num">1</span>Home</h2>
+<div class="text"><h2><span class="num">1</span><span>Home</span></h2>
 <p><strong>Home</strong> shows what needs attention: expired items, items due within 30 days and everything you track, plus this week, bin days, the exchange rate, weather and today’s to-do list.</p>
 <ul class="tips"><li>Tap a tile to open the matching list.</li></ul></div>
-<figure><img src="img/en/home.webp" alt="Home" width="540" height="1092" loading="eager"></figure>
+<figure><img src="img/en/home.webp" alt="Home" width="540" height="1093" loading="eager"></figure>
 </section>
 <section id="upcoming" class="has-img">
-<div class="text"><h2><span class="num">2</span>Coming up</h2>
+<div class="text"><h2><span class="num">2</span><span>Coming up</span></h2>
 <p>Scroll down on Home to see everything due in the next 90 days, soonest first. Each row shows whose item it is and how many days are left.</p>
 <ol><li>Use <strong>Everyone</strong> at the top right to show one family member only.</li><li>Tap a row to open the item.</li></ol></div>
-<figure><img src="img/en/list.webp" alt="Coming up" width="540" height="1092" loading="eager"></figure>
+<figure><img src="img/en/list.webp" alt="Coming up" width="540" height="1093" loading="eager"></figure>
 </section>
 <section id="add" class="has-img">
-<div class="text"><h2><span class="num">3</span>Adding an item</h2>
+<div class="text"><h2><span class="num">3</span><span>Adding an item</span></h2>
 <p>Tap the green <strong>+</strong> in the middle of the bottom bar and choose what to track: residence card, visa, passport, My Number card, driver’s license, insurance, car inspection (shaken), lease, health check-up, pets and more.</p>
 <ol><li><strong>Scan a card to fill in</strong>: photograph a residence card, passport or license. The type and expiry date are read on your phone; nothing is uploaded.</li><li><strong>Add yearly deadlines in one tap</strong>: add recurring dates such as tax and insurance payments at once.</li><li>Or pick a type and enter the expiry date yourself.</li></ol></div>
-<figure><img src="img/en/add.webp" alt="Adding an item" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/add.webp" alt="Adding an item" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="detail" class="has-img">
-<div class="text"><h2><span class="num">4</span>Renewal progress and checklist</h2>
+<div class="text"><h2><span class="num">4</span><span>Renewal progress and checklist</span></h2>
 <p>Open an item to see the days left, who it belongs to, how often it repeats and when you will be reminded.</p>
 <ol><li>Set the progress: <strong>Not started</strong>, <strong>Preparing</strong> or <strong>Submitted</strong>.</li><li>Tick the steps of the <strong>Renewal checklist</strong> as you go: when you can apply, which forms and photos you need, where to go.</li></ol><ul class="tips"><li>The checklist follows the procedures in Japan. Always confirm the latest rules with the office in charge.</li></ul></div>
-<figure><img src="img/en/detail.webp" alt="Renewal progress and checklist" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/detail.webp" alt="Renewal progress and checklist" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="items" class="has-img">
-<div class="text"><h2><span class="num">5</span>All items</h2>
+<div class="text"><h2><span class="num">5</span><span>All items</span></h2>
 <p>The <strong>Items</strong> tab lists every document by category. Search by name, filter by category, or show one family member with <strong>Everyone</strong>.</p>
 </div>
-<figure><img src="img/en/all.webp" alt="All items" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/all.webp" alt="All items" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="plan" class="has-img">
-<div class="text"><h2><span class="num">6</span>Plan</h2>
+<div class="text"><h2><span class="num">6</span><span>Plan</span></h2>
 <p>The <strong>Plan</strong> tab shows the next 12 months for the whole family. <strong>Start now</strong> lists items that are overdue, or due within 30 days and not started yet.</p>
 </div>
-<figure><img src="img/en/plan.webp" alt="Plan" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/plan.webp" alt="Plan" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="notifications" class="has-img">
-<div class="text"><h2><span class="num">7</span>Reminders and notifications</h2>
+<div class="text"><h2><span class="num">7</span><span>Reminders, notifications and app lock</span></h2>
 <p>Each item reminds you several times before it expires (for example 90, 30 and 7 days before). Change this in the item.</p>
-<ol><li>In <strong>Settings → Notifications</strong>, turn on notifications and choose the reminder time.</li><li><strong>Morning summary every day</strong> and <strong>Weekly summary on Monday mornings</strong> give a short overview.</li><li><strong>Add to my calendar</strong> puts expiry dates into your phone’s calendar.</li></ol></div>
-<figure><img src="img/en/notify.webp" alt="Reminders and notifications" width="540" height="1092" loading="lazy"></figure>
+<ol><li>In <strong>Settings → Notifications</strong>, turn on notifications and choose the reminder time.</li><li><strong>Morning summary every day</strong> and <strong>Weekly summary on Monday mornings</strong> give a short overview.</li><li><strong>Add to my calendar</strong> puts expiry dates into your phone’s calendar.</li><li><strong>Security → App lock</strong>: ask for your fingerprint, face or screen lock when Renewly-Đ opens, to keep passport and residence card photos private.</li></ol></div>
+<figure><img src="img/en/notify.webp" alt="Reminders, notifications and app lock" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="family" class="has-img">
-<div class="text"><h2><span class="num">8</span>Family members</h2>
+<div class="text"><h2><span class="num">8</span><span>Family members</span></h2>
 <p>Keep documents for your partner, children and parents in the same app. Every item can belong to one person.</p>
 <ol><li>Open <strong>Settings → Family members</strong>.</li><li>Tap <strong>Add member</strong>, enter a name and choose the relationship.</li></ol></div>
-<figure><img src="img/en/family.webp" alt="Family members" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/family.webp" alt="Family members" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="backup" class="has-img">
-<div class="text"><h2><span class="num">9</span>Backup and sync</h2>
+<div class="text"><h2><span class="num">9</span><span>Backup and sync</span></h2>
 <p>Your data is only on your phone, so make a backup before you change phones.</p>
 <ol><li><strong>Export backup file</strong>: saves all items, family members and photos in one file. Keep it in Google Drive or on a computer and open it on the new phone with <strong>Restore from file</strong>.</li><li><strong>Sync with Google Drive</strong> (and iCloud on iPhone): enter a sync password and sign in. Your phones and tablets then share the same list, encrypted with that password.</li></ol><ul class="tips"><li>Use the same sync password on every device. If you forget it, the data on Drive cannot be recovered.</li></ul></div>
-<figure><img src="img/en/backup.webp" alt="Backup and sync" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/backup.webp" alt="Backup and sync" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="settings" class="has-img">
-<div class="text"><h2><span class="num">10</span>Country, language and appearance</h2>
+<div class="text"><h2><span class="num">10</span><span>Country, language and appearance</span></h2>
 <p>In <strong>Settings</strong> choose the country you live in (for holidays and procedures), the app language, light or dark mode, the app color and what Home shows.</p>
 <p>The app is free thanks to ads. In <strong>Settings → Ads</strong> you can remove them with a monthly subscription.</p>
 </div>
-<figure><img src="img/en/settings.webp" alt="Country, language and appearance" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="img/en/settings.webp" alt="Country, language and appearance" width="540" height="1093" loading="lazy"></figure>
 </section>
 <footer>
 <p>Questions or problems? Write to <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>

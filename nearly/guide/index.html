@@ -35,6 +35,12 @@
   li { margin: 4px 0; }
   ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
   ul.tips li::before { content: "💡 "; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+  section.feature { margin: 12px -16px 0; padding: 24px 16px 16px; border: 2px solid var(--accent); border-radius: 20px; background: var(--soft); }
+  section.feature + section { border-top: 0; }
+  section.has-img.wide { grid-template-columns: 1fr; gap: 16px; }
+  section.has-img.wide figure img { border-radius: 12px; }
+  html.apple [data-os="android"] { display: none; }
   figure { margin: 0; }
   figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
   footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
@@ -44,6 +50,10 @@
     figure { max-width: 300px; margin: 4px auto 0; }
   }
 </style>
+<script>
+  // iPhone / iPad (iPad も Mac と名乗る) のアプリの中では、ほかのプラットフォーム (Android) の説明を出さない (App Review 2.3.10)。?os=ios|android で切り替えて確認できる
+  (function () { var o = new URLSearchParams(location.search).get("os"); var apple = o ? o === "ios" : /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); if (apple) document.documentElement.classList.add("apple"); })();
+</script>
 </head>
 <body>
 <main>
@@ -52,75 +62,75 @@
 <p class="intro">Nearly-Đ lets family and friends see each other on a map, inside private groups, only when each person agrees to share. It also wakes you before your train station and tells the group when someone arrives home or at school. You always see who can see you, and you can pause at any time.</p>
 <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#map">1. The map</a></li><li><a href="#timer">2. Safety timer</a></li><li><a href="#trip">3. Trip and meeting halfway</a></li><li><a href="#link">4. Location link</a></li><li><a href="#station">5. Station alarm</a></li><li><a href="#chat">6. Group chat</a></li><li><a href="#groups">7. Groups and invitations</a></li><li><a href="#join">8. Creating or joining a group</a></li><li><a href="#sharing">9. Pausing and your status</a></li><li><a href="#visibility">10. Who can see your location</a></li><li><a href="#places">11. Places and arrival alerts</a></li><li><a href="#updates">12. Location updates and battery</a></li></ol></nav>
 <section id="map" class="has-img">
-<div class="text"><h2><span class="num">1</span>The map</h2>
+<div class="text"><h2><span class="num">1</span><span>The map</span></h2>
 <p>The <strong>Map</strong> tab shows the members of your group, their latest messages and recent arrivals and departures. Switch groups with the bubbles at the top.</p>
 <ol><li><strong>I’m here</strong>: tell the group you arrived.</li><li><strong>SOS</strong>: send your location to everyone in the group, even while sharing is paused.</li><li>Tap a person on the map for directions or their battery level.</li></ol><ul class="tips"><li>Tap the tab you are on to fold or unfold the panel and see more of the map.</li></ul></div>
 <figure><img src="img/en/map.webp" alt="The map" width="540" height="1093" loading="eager"></figure>
 </section>
 <section id="timer" class="has-img">
-<div class="text"><h2><span class="num">2</span>Safety timer</h2>
+<div class="text"><h2><span class="num">2</span><span>Safety timer</span></h2>
 <p>Walking home late or meeting someone new? Start a timer. If you do not tap <strong>I’m OK</strong> before it runs out, the group is alerted with your location.</p>
 </div>
 <figure><img src="img/en/timer.webp" alt="Safety timer" width="540" height="1093" loading="eager"></figure>
 </section>
 <section id="trip" class="has-img">
-<div class="text"><h2><span class="num">3</span>Trip and meeting halfway</h2>
+<div class="text"><h2><span class="num">3</span><span>Trip and meeting halfway</span></h2>
 <p><strong>Trip</strong>: choose where you are going and roughly when you will arrive. The group hears when you arrive, and if you are more than 15 minutes late.</p>
 <p><strong>Meet halfway</strong> suggests a point between you and another member.</p>
 </div>
 <figure><img src="img/en/trip.webp" alt="Trip and meeting halfway" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="link" class="has-img">
-<div class="text"><h2><span class="num">4</span>Location link</h2>
+<div class="text"><h2><span class="num">4</span><span>Location link</span></h2>
 <p><strong>Share link</strong> creates a link for someone without the app (a courier, whoever picks you up). They see where you are for 1, 8 or 24 hours, until the link expires.</p>
 </div>
 <figure><img src="img/en/link.webp" alt="Location link" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="station" class="has-img">
-<div class="text"><h2><span class="num">5</span>Station alarm</h2>
+<div class="text"><h2><span class="num">5</span><span>Station alarm</span></h2>
 <p>The <strong>Station</strong> tab wakes you before your stop, even with the screen off.</p>
 <ol><li>Choose the country and search the station in kanji, romaji or hiragana.</li><li>Pick one or more distances (for example 3 km, 1 km and 500 m).</li><li>Tap <strong>Start alarm</strong>. The phone vibrates and notifies you at each distance, then the alarm turns itself off.</li></ol><ul class="tips"><li>For a bus stop or any other place, use <strong>Pick on the map (bus stop, any place)</strong>.</li></ul></div>
 <figure><img src="img/en/station.webp" alt="Station alarm" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="chat" class="has-img">
-<div class="text"><h2><span class="num">6</span>Group chat</h2>
+<div class="text"><h2><span class="num">6</span><span>Group chat</span></h2>
 <p>The <strong>Chat</strong> tab has one chat per group. Send messages and photos, or a point on the map: members can tap it for directions.</p>
 <ul class="tips"><li>Messages and photos are deleted after 90 days.</li></ul></div>
 <figure><img src="img/en/chat.webp" alt="Group chat" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="groups" class="has-img">
-<div class="text"><h2><span class="num">7</span>Groups and invitations</h2>
+<div class="text"><h2><span class="num">7</span><span>Groups and invitations</span></h2>
 <p>The <strong>Groups</strong> tab shows each group, its members and how far everyone moved this week.</p>
 <ol><li>Tap <strong>Invite someone</strong> and send the invitation with the app you like.</li><li>The group owner can remove members; anyone can leave a group at any time.</li></ol></div>
 <figure><img src="img/en/groups.webp" alt="Groups and invitations" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="join" class="has-img">
-<div class="text"><h2><span class="num">8</span>Creating or joining a group</h2>
+<div class="text"><h2><span class="num">8</span><span>Creating or joining a group</span></h2>
 
 <ol><li><strong>New group</strong>: enter a name (Family, Friends, Work…), choose an icon and tap <strong>Create group</strong>.</li><li><strong>Join with a code</strong>: enter the 6-digit code you received and tap <strong>Join</strong>.</li></ol></div>
 <figure><img src="img/en/join.webp" alt="Creating or joining a group" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="sharing" class="has-img">
-<div class="text"><h2><span class="num">9</span>Pausing and your status</h2>
+<div class="text"><h2><span class="num">9</span><span>Pausing and your status</span></h2>
 <p>At the top of the <strong>Sharing</strong> tab you can pause sharing with every group for 15 minutes up to “until I turn it back on”. While paused, people see that you paused.</p>
 <p>Set a <strong>Status</strong> (driving, at work, sleeping…) so the group knows without asking.</p>
 </div>
 <figure><img src="img/en/sharing.webp" alt="Pausing and your status" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="visibility" class="has-img">
-<div class="text"><h2><span class="num">10</span>Who can see your location</h2>
+<div class="text"><h2><span class="num">10</span><span>Who can see your location</span></h2>
 <p>For each group, choose whether it may see you and how precisely:</p>
 <ol><li><strong>Exact</strong>: your exact spot on the map.</li><li><strong>Area only</strong>: only roughly where you are.</li><li>Pause one group only, for example during work hours.</li></ol></div>
 <figure><img src="img/en/visibility.webp" alt="Who can see your location" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="places" class="has-img">
-<div class="text"><h2><span class="num">11</span>Places and arrival alerts</h2>
+<div class="text"><h2><span class="num">11</span><span>Places and arrival alerts</span></h2>
 <p>Add the group’s places, such as Home, School or Work. The group is told when someone arrives or leaves, even when the app is closed.</p>
 <ol><li>Tap <strong>Add a place where you are now</strong>, or <strong>Pick on the map</strong>.</li><li>Choose a name, an icon and a radius (100 m to 500 m).</li></ol></div>
 <figure><img src="img/en/places.webp" alt="Places and arrival alerts" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="updates" class="has-img">
-<div class="text"><h2><span class="num">12</span>Location updates and battery</h2>
+<div class="text"><h2><span class="num">12</span><span>Location updates and battery</span></h2>
 <p>Choose how often your location is updated: <strong>Live</strong>, <strong>Balanced</strong>, <strong>Battery saver</strong> or <strong>Ultra saver</strong>.</p>
 <p>Turn on <strong>Share while the app is closed</strong> so arrivals and departures work in the background. The phone asks for location access “Allow all the time”.</p>
 <ul class="tips"><li>To delete your account and all its data: <strong>Sharing → Account → Delete account</strong>.</li></ul></div>

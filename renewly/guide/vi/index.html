@@ -35,6 +35,12 @@
   li { margin: 4px 0; }
   ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
   ul.tips li::before { content: "💡 "; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+  section.feature { margin: 12px -16px 0; padding: 24px 16px 16px; border: 2px solid var(--accent); border-radius: 20px; background: var(--soft); }
+  section.feature + section { border-top: 0; }
+  section.has-img.wide { grid-template-columns: 1fr; gap: 16px; }
+  section.has-img.wide figure img { border-radius: 12px; }
+  html.apple [data-os="android"] { display: none; }
   figure { margin: 0; }
   figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
   footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
@@ -44,73 +50,77 @@
     figure { max-width: 300px; margin: 4px auto 0; }
   }
 </style>
+<script>
+  // iPhone / iPad (iPad も Mac と名乗る) のアプリの中では、ほかのプラットフォーム (Android) の説明を出さない (App Review 2.3.10)。?os=ios|android で切り替えて確認できる
+  (function () { var o = new URLSearchParams(location.search).get("os"); var apple = o ? o === "ios" : /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); if (apple) document.documentElement.classList.add("apple"); })();
+</script>
 </head>
 <body>
 <main>
 <div class="langs"><a href=".././" hreflang="en" lang="en">English</a><span aria-current="page">Tiếng Việt</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></div>
 <header><img src="../img/icon.png" alt="" width="64" height="64"><div><h1>Renewly-Đ</h1><p class="sub">Hướng dẫn sử dụng</p></div></header>
 <p class="intro">Renewly-Đ nhắc bạn trước khi visa, thẻ cư trú, hộ chiếu, bằng lái, bảo hiểm và các giấy tờ khác hết hạn, cho cả gia đình, kèm checklist thủ tục gia hạn ở Nhật. Không cần tài khoản: giấy tờ và hình ảnh nằm trên điện thoại của bạn.</p>
-<nav class="toc" aria-label="Mục lục"><h2>Mục lục</h2><ol><li><a href="#home">1. Trang chủ</a></li><li><a href="#upcoming">2. Sắp đến hạn</a></li><li><a href="#add">3. Thêm giấy tờ</a></li><li><a href="#detail">4. Tiến độ và checklist thủ tục</a></li><li><a href="#items">5. Tất cả giấy tờ</a></li><li><a href="#plan">6. Lịch 12 tháng</a></li><li><a href="#notifications">7. Nhắc hạn và thông báo</a></li><li><a href="#family">8. Thành viên gia đình</a></li><li><a href="#backup">9. Sao lưu và đồng bộ</a></li><li><a href="#settings">10. Quốc gia, ngôn ngữ và giao diện</a></li></ol></nav>
+<nav class="toc" aria-label="Mục lục"><h2>Mục lục</h2><ol><li><a href="#home">1. Trang chủ</a></li><li><a href="#upcoming">2. Sắp đến hạn</a></li><li><a href="#add">3. Thêm giấy tờ</a></li><li><a href="#detail">4. Tiến độ và checklist thủ tục</a></li><li><a href="#items">5. Tất cả giấy tờ</a></li><li><a href="#plan">6. Lịch 12 tháng</a></li><li><a href="#notifications">7. Nhắc hạn, thông báo và khóa ứng dụng</a></li><li><a href="#family">8. Thành viên gia đình</a></li><li><a href="#backup">9. Sao lưu và đồng bộ</a></li><li><a href="#settings">10. Quốc gia, ngôn ngữ và giao diện</a></li></ol></nav>
 <section id="home" class="has-img">
-<div class="text"><h2><span class="num">1</span>Trang chủ</h2>
+<div class="text"><h2><span class="num">1</span><span>Trang chủ</span></h2>
 <p><strong>Trang chủ</strong> cho thấy việc cần chú ý: giấy tờ đã hết hạn, sắp hết hạn trong 30 ngày, số mục đang theo dõi, cùng tuần này, lịch đổ rác, tỷ giá, thời tiết và việc hôm nay.</p>
 <ul class="tips"><li>Chạm vào một ô để mở danh sách tương ứng.</li></ul></div>
-<figure><img src="../img/vi/home.webp" alt="Trang chủ" width="540" height="1092" loading="eager"></figure>
+<figure><img src="../img/vi/home.webp" alt="Trang chủ" width="540" height="1093" loading="eager"></figure>
 </section>
 <section id="upcoming" class="has-img">
-<div class="text"><h2><span class="num">2</span>Sắp đến hạn</h2>
+<div class="text"><h2><span class="num">2</span><span>Sắp đến hạn</span></h2>
 <p>Kéo xuống ở Trang chủ để xem mọi mục đến hạn trong 90 ngày tới, gần nhất ở trên. Mỗi dòng cho biết của ai và còn bao nhiêu ngày.</p>
 <ol><li>Dùng <strong>Cả nhà</strong> ở góc phải để chỉ xem của một người.</li><li>Chạm vào một dòng để mở chi tiết.</li></ol></div>
-<figure><img src="../img/vi/list.webp" alt="Sắp đến hạn" width="540" height="1092" loading="eager"></figure>
+<figure><img src="../img/vi/list.webp" alt="Sắp đến hạn" width="540" height="1093" loading="eager"></figure>
 </section>
 <section id="add" class="has-img">
-<div class="text"><h2><span class="num">3</span>Thêm giấy tờ</h2>
+<div class="text"><h2><span class="num">3</span><span>Thêm giấy tờ</span></h2>
 <p>Bấm nút <strong>+</strong> màu xanh ở giữa thanh dưới rồi chọn loại cần theo dõi: thẻ cư trú, visa, hộ chiếu, thẻ My Number, bằng lái, bảo hiểm, đăng kiểm xe (shaken), hợp đồng thuê nhà, khám sức khỏe, thú cưng…</p>
 <ol><li><strong>Chụp thẻ để tự điền</strong>: chụp thẻ cư trú, hộ chiếu hoặc bằng lái. Loại giấy tờ và ngày hết hạn được đọc ngay trên máy, không tải ảnh lên đâu cả.</li><li><strong>Thêm nhanh các hạn hằng năm</strong>: thêm một lần các hạn lặp lại như đóng thuế, bảo hiểm.</li><li>Hoặc chọn loại giấy tờ và tự nhập ngày hết hạn.</li></ol></div>
-<figure><img src="../img/vi/add.webp" alt="Thêm giấy tờ" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/add.webp" alt="Thêm giấy tờ" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="detail" class="has-img">
-<div class="text"><h2><span class="num">4</span>Tiến độ và checklist thủ tục</h2>
+<div class="text"><h2><span class="num">4</span><span>Tiến độ và checklist thủ tục</span></h2>
 <p>Mở một mục để xem số ngày còn lại, của ai, lặp lại bao lâu một lần và khi nào được nhắc.</p>
 <ol><li>Chọn tiến độ: <strong>Chưa làm</strong>, <strong>Đang chuẩn bị</strong> hoặc <strong>Đã nộp hồ sơ</strong>.</li><li>Đánh dấu từng bước trong <strong>Checklist thủ tục</strong>: khi nào được nộp, cần giấy tờ và ảnh gì, nộp ở đâu.</li></ol><ul class="tips"><li>Checklist theo thủ tục ở Nhật. Hãy luôn xác nhận quy định mới nhất với cơ quan phụ trách.</li></ul></div>
-<figure><img src="../img/vi/detail.webp" alt="Tiến độ và checklist thủ tục" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/detail.webp" alt="Tiến độ và checklist thủ tục" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="items" class="has-img">
-<div class="text"><h2><span class="num">5</span>Tất cả giấy tờ</h2>
+<div class="text"><h2><span class="num">5</span><span>Tất cả giấy tờ</span></h2>
 <p>Tab <strong>Tất cả</strong> liệt kê mọi giấy tờ theo nhóm. Tìm theo tên, lọc theo nhóm, hoặc chỉ xem của một người bằng <strong>Cả nhà</strong>.</p>
 </div>
-<figure><img src="../img/vi/all.webp" alt="Tất cả giấy tờ" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/all.webp" alt="Tất cả giấy tờ" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="plan" class="has-img">
-<div class="text"><h2><span class="num">6</span>Lịch 12 tháng</h2>
+<div class="text"><h2><span class="num">6</span><span>Lịch 12 tháng</span></h2>
 <p>Tab <strong>Lịch</strong> cho thấy 12 tháng tới của cả gia đình. Mục <strong>Bắt đầu ngay</strong> gom những giấy tờ đã quá hạn, hoặc còn dưới 30 ngày mà chưa bắt đầu làm.</p>
 </div>
-<figure><img src="../img/vi/plan.webp" alt="Lịch 12 tháng" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/plan.webp" alt="Lịch 12 tháng" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="notifications" class="has-img">
-<div class="text"><h2><span class="num">7</span>Nhắc hạn và thông báo</h2>
+<div class="text"><h2><span class="num">7</span><span>Nhắc hạn, thông báo và khóa ứng dụng</span></h2>
 <p>Mỗi mục nhắc nhiều lần trước khi hết hạn (ví dụ trước 90, 30 và 7 ngày). Có thể đổi trong từng mục.</p>
-<ol><li>Trong <strong>Cài đặt → Thông báo</strong>, bật thông báo và chọn giờ nhắc.</li><li><strong>Tóm tắt buổi sáng mỗi ngày</strong> và <strong>Tóm tắt tuần vào sáng thứ Hai</strong> cho bạn cái nhìn nhanh.</li><li><strong>Đồng bộ vào lịch</strong> thêm ngày hết hạn vào lịch của điện thoại.</li></ol></div>
-<figure><img src="../img/vi/notify.webp" alt="Nhắc hạn và thông báo" width="540" height="1092" loading="lazy"></figure>
+<ol><li>Trong <strong>Cài đặt → Thông báo</strong>, bật thông báo và chọn giờ nhắc.</li><li><strong>Tóm tắt buổi sáng mỗi ngày</strong> và <strong>Tóm tắt tuần vào sáng thứ Hai</strong> cho bạn cái nhìn nhanh.</li><li><strong>Đồng bộ vào lịch</strong> thêm ngày hết hạn vào lịch của điện thoại.</li><li><strong>Bảo mật → Khóa ứng dụng</strong>: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Renewly-Đ, để giữ riêng tư ảnh hộ chiếu và thẻ cư trú.</li></ol></div>
+<figure><img src="../img/vi/notify.webp" alt="Nhắc hạn, thông báo và khóa ứng dụng" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="family" class="has-img">
-<div class="text"><h2><span class="num">8</span>Thành viên gia đình</h2>
+<div class="text"><h2><span class="num">8</span><span>Thành viên gia đình</span></h2>
 <p>Lưu giấy tờ của vợ/chồng, con, bố mẹ trong cùng một app. Mỗi mục thuộc về một người.</p>
 <ol><li>Mở <strong>Cài đặt → Thành viên gia đình</strong>.</li><li>Bấm <strong>Thêm thành viên</strong>, nhập tên và chọn quan hệ.</li></ol></div>
-<figure><img src="../img/vi/family.webp" alt="Thành viên gia đình" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/family.webp" alt="Thành viên gia đình" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="backup" class="has-img">
-<div class="text"><h2><span class="num">9</span>Sao lưu và đồng bộ</h2>
+<div class="text"><h2><span class="num">9</span><span>Sao lưu và đồng bộ</span></h2>
 <p>Dữ liệu chỉ nằm trên điện thoại, nên hãy sao lưu trước khi đổi máy.</p>
 <ol><li><strong>Xuất file sao lưu</strong>: lưu mọi giấy tờ, thành viên và hình ảnh vào một file. Cất file vào Google Drive hoặc máy tính, rồi mở trên máy mới bằng <strong>Khôi phục từ file</strong>.</li><li><strong>Đồng bộ Google Drive</strong> (và iCloud trên iPhone): nhập mật khẩu đồng bộ rồi đăng nhập. Các điện thoại, máy tính bảng sẽ dùng chung một danh sách, được mã hóa bằng mật khẩu đó.</li></ol><ul class="tips"><li>Dùng cùng một mật khẩu đồng bộ trên mọi máy. Nếu quên mật khẩu thì không khôi phục được dữ liệu trên Drive.</li></ul></div>
-<figure><img src="../img/vi/backup.webp" alt="Sao lưu và đồng bộ" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/backup.webp" alt="Sao lưu và đồng bộ" width="540" height="1093" loading="lazy"></figure>
 </section>
 <section id="settings" class="has-img">
-<div class="text"><h2><span class="num">10</span>Quốc gia, ngôn ngữ và giao diện</h2>
+<div class="text"><h2><span class="num">10</span><span>Quốc gia, ngôn ngữ và giao diện</span></h2>
 <p>Trong <strong>Cài đặt</strong>, chọn quốc gia đang sống (để có ngày lễ và thủ tục phù hợp), ngôn ngữ, giao diện sáng/tối, màu app và những gì hiện ở Trang chủ.</p>
 <p>App miễn phí nhờ quảng cáo. Trong <strong>Cài đặt → Quảng cáo</strong> có thể bỏ quảng cáo bằng gói đăng ký hằng tháng.</p>
 </div>
-<figure><img src="../img/vi/settings.webp" alt="Quốc gia, ngôn ngữ và giao diện" width="540" height="1092" loading="lazy"></figure>
+<figure><img src="../img/vi/settings.webp" alt="Quốc gia, ngôn ngữ và giao diện" width="540" height="1093" loading="lazy"></figure>
 </section>
 <footer>
 <p>Có câu hỏi hoặc gặp lỗi? Gửi thư tới <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>

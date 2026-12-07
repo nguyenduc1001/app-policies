@@ -43,9 +43,9 @@ module.exports = {
           body: ['The **Plan** tab shows the next 12 months for the whole family. **Start now** lists items that are overdue, or due within 30 days and not started yet.'],
         },
         {
-          id: 'notifications', title: 'Reminders and notifications', img: 'notify',
+          id: 'notifications', title: 'Reminders, notifications and app lock', img: 'notify',
           body: ['Each item reminds you several times before it expires (for example 90, 30 and 7 days before). Change this in the item.'],
-          steps: ['In **Settings → Notifications**, turn on notifications and choose the reminder time.', '**Morning summary every day** and **Weekly summary on Monday mornings** give a short overview.', '**Add to my calendar** puts expiry dates into your phone’s calendar.'],
+          steps: ['In **Settings → Notifications**, turn on notifications and choose the reminder time.', '**Morning summary every day** and **Weekly summary on Monday mornings** give a short overview.', '**Add to my calendar** puts expiry dates into your phone’s calendar.', '**Security → App lock**: ask for your fingerprint, face or screen lock when Renewly-Đ opens, to keep passport and residence card photos private.'],
         },
         {
           id: 'family', title: 'Family members', img: 'family',
@@ -98,9 +98,9 @@ module.exports = {
           body: ['Tab **Lịch** cho thấy 12 tháng tới của cả gia đình. Mục **Bắt đầu ngay** gom những giấy tờ đã quá hạn, hoặc còn dưới 30 ngày mà chưa bắt đầu làm.'],
         },
         {
-          id: 'notifications', title: 'Nhắc hạn và thông báo', img: 'notify',
+          id: 'notifications', title: 'Nhắc hạn, thông báo và khóa ứng dụng', img: 'notify',
           body: ['Mỗi mục nhắc nhiều lần trước khi hết hạn (ví dụ trước 90, 30 và 7 ngày). Có thể đổi trong từng mục.'],
-          steps: ['Trong **Cài đặt → Thông báo**, bật thông báo và chọn giờ nhắc.', '**Tóm tắt buổi sáng mỗi ngày** và **Tóm tắt tuần vào sáng thứ Hai** cho bạn cái nhìn nhanh.', '**Đồng bộ vào lịch** thêm ngày hết hạn vào lịch của điện thoại.'],
+          steps: ['Trong **Cài đặt → Thông báo**, bật thông báo và chọn giờ nhắc.', '**Tóm tắt buổi sáng mỗi ngày** và **Tóm tắt tuần vào sáng thứ Hai** cho bạn cái nhìn nhanh.', '**Đồng bộ vào lịch** thêm ngày hết hạn vào lịch của điện thoại.', '**Bảo mật → Khóa ứng dụng**: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Renewly-Đ, để giữ riêng tư ảnh hộ chiếu và thẻ cư trú.'],
         },
         {
           id: 'family', title: 'Thành viên gia đình', img: 'family',
@@ -153,9 +153,9 @@ module.exports = {
           body: ['「**予定**」タブでは、家族のこれから 12 か月をひと目で確認できます。「**今すぐ始める**」には、期限切れ、または 30 日以内でまだ手を付けていないものが並びます。'],
         },
         {
-          id: 'notifications', title: '期限のお知らせ', img: 'notify',
+          id: 'notifications', title: '期限のお知らせ・アプリのロック', img: 'notify',
           body: ['書類ごとに、期限の前に何回かお知らせします (例: 90 日前・30 日前・7 日前)。書類の画面で変更できます。'],
-          steps: ['「**設定 → 通知**」で通知をオンにし、通知時刻を選びます。', '「**毎朝のまとめ**」と「**月曜朝に今週のまとめ**」で、予定を短く確認できます。', '「**カレンダーに追加**」をオンにすると、期限をスマホのカレンダーに入れます。'],
+          steps: ['「**設定 → 通知**」で通知をオンにし、通知時刻を選びます。', '「**毎朝のまとめ**」と「**月曜朝に今週のまとめ**」で、予定を短く確認できます。', '「**カレンダーに追加**」をオンにすると、期限をスマホのカレンダーに入れます。', '「**セキュリティ → アプリのロック**」をオンにすると、Renewly-Đ を開くときに指紋・顔認証・画面ロックを求め、パスポートや在留カードの写真を守ります。'],
         },
         {
           id: 'family', title: '家族', img: 'family',
