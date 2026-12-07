@@ -35,6 +35,12 @@
   li { margin: 4px 0; }
   ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
   ul.tips li::before { content: "💡 "; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+  section.feature { margin: 12px -16px 0; padding: 24px 16px 16px; border: 2px solid var(--accent); border-radius: 20px; background: var(--soft); }
+  section.feature + section { border-top: 0; }
+  section.has-img.wide { grid-template-columns: 1fr; gap: 16px; }
+  section.has-img.wide figure img { border-radius: 12px; }
+  html.apple [data-os="android"] { display: none; }
   figure { margin: 0; }
   figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
   footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
@@ -44,92 +50,120 @@
     figure { max-width: 300px; margin: 4px auto 0; }
   }
 </style>
+<script>
+  // iPhone / iPad (iPad も Mac と名乗る) のアプリの中では、ほかのプラットフォーム (Android) の説明を出さない (App Review 2.3.10)。?os=ios|android で切り替えて確認できる
+  (function () { var o = new URLSearchParams(location.search).get("os"); var apple = o ? o === "ios" : /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); if (apple) document.documentElement.classList.add("apple"); })();
+</script>
 </head>
 <body>
 <main>
 <div class="langs"><span aria-current="page">English</span><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="ja/" hreflang="ja" lang="ja">日本語</a></div>
 <header><img src="img/icon.png" alt="" width="64" height="64"><div><h1>お薬手帳 PHR</h1><p class="sub">User guide</p></div></header>
 <p class="intro">お薬手帳 PHR keeps the medicines from every clinic and pharmacy in one notebook, together with your appointments, test results, vaccinations and allergies. No account is needed: your records stay on your device. This guide walks through each screen.</p>
-<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#start">1. Getting started</a></li><li><a href="#medicines">2. Adding medicines</a></li><li><a href="#scan">3. Scanning a prescription</a></li><li><a href="#reminders">4. Dose reminders</a></li><li><a href="#interactions">5. Interaction check</a></li><li><a href="#timeline">6. Timeline and medical records</a></li><li><a href="#health">7. Health records</a></li><li><a href="#appointments">8. Appointments</a></li><li><a href="#emergency">9. Emergency medical info</a></li><li><a href="#family">10. Family</a></li><li><a href="#expenses">11. Medical expenses</a></li><li><a href="#settings">12. Settings, backup and sync</a></li><li><a href="#install">13. Using the web version</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#start">1. Getting started</a></li><li><a href="#applock">2. App lock (Face ID / fingerprint)</a> <span class="badge">NEW</span></li><li><a href="#medicines">3. Adding medicines</a></li><li><a href="#scan">4. Scanning a prescription</a></li><li><a href="#otc">5. Photograph an OTC medicine box</a> <span class="badge">NEW</span></li><li><a href="#reminders">6. Dose reminders</a></li><li><a href="#interactions">7. Interaction check</a></li><li><a href="#timeline">8. Timeline and medical records</a></li><li><a href="#health">9. Health records</a></li><li><a href="#appointments">10. Appointments</a></li><li><a href="#emergency">11. Emergency medical info</a></li><li><a href="#family">12. Family</a></li><li><a href="#expenses">13. Medical expenses</a></li><li><a href="#settings">14. Settings, backup and sync</a></li><li><a href="#install">15. Using the web version</a></li><li><a href="#desktop">16. App on a Windows or Mac computer</a> <span class="badge">NEW</span></li><li data-os="android"><a href="#android">17. Android phones</a> <span class="badge">NEW</span></li></ol></nav>
 <section id="start" class="has-img">
-<div class="text"><h2><span class="num">1</span>Getting started</h2>
+<div class="text"><h2><span class="num">1</span><span>Getting started</span></h2>
 <p>Open the app (iPhone app or the web version at okusuri-phr.com), enter your name or a nickname and tap <strong>Get started</strong>. To look around first, tap <strong>Try with sample data</strong>.</p>
 <p><strong>Home</strong> shows today’s medicines, upcoming visits and anything that needs your attention.</p>
 <ol><li>Tap <strong>Taken</strong> next to a dose when you take it.</li><li>The bar at the bottom shows how many doses you took in the last 7 days.</li></ol><ul class="tips"><li>The name at the top right switches between family members.</li></ul></div>
 <figure><img src="img/en/home.webp" alt="Getting started" width="540" height="1140" loading="eager"></figure>
 </section>
+<section id="applock" class="has-img feature">
+<div class="text"><h2><span class="num">2</span><span>App lock (Face ID / fingerprint) <span class="badge">NEW</span></span></h2>
+<p>Your medicines and health records are private. With <strong>App lock</strong> on, the app asks for <strong>Face ID, Touch ID or your fingerprint</strong> (or the device passcode / PIN) every time it opens, and again when you come back after more than 30 seconds in another app.</p>
+<ol><li>Open <strong>Settings → App lock</strong> and turn on the switch.</li><li>Confirm with your face or fingerprint. From then on the app opens only for you.</li><li>To turn it off, switch it off and confirm again.</li></ol><ul class="tips"><li>It also works in the web version and the installed web app: Windows Hello, Touch ID on a Mac, or the fingerprint / screen lock of your phone (the page must be opened with https://).</li><li>Face and fingerprint are checked by your device; the app never receives them.</li></ul></div>
+<figure><img src="img/en/applock.webp" alt="App lock (Face ID / fingerprint)" width="540" height="1140" loading="eager"></figure>
+</section>
 <section id="medicines" class="has-img">
-<div class="text"><h2><span class="num">2</span>Adding medicines</h2>
+<div class="text"><h2><span class="num">3</span><span>Adding medicines</span></h2>
 <p>Open the <strong>Medications</strong> tab. Medicines you are taking now are listed first, with every prescription below, grouped by clinic and pharmacy.</p>
 <ol><li><strong>Scan</strong>: photograph a prescription, drug information sheet or label (see the next section).</li><li><strong>Enter</strong>: type the name, dose, how to take it and the number of days.</li><li><strong>OTC</strong>: record medicines you bought without a prescription.</li></ol><ul class="tips"><li>The app estimates which medicines you are still taking from the number of days prescribed.</li></ul></div>
-<figure><img src="img/en/okusuri.webp" alt="Adding medicines" width="540" height="1140" loading="eager"></figure>
+<figure><img src="img/en/okusuri.webp" alt="Adding medicines" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="scan" class="has-img">
-<div class="text"><h2><span class="num">3</span>Scanning a prescription</h2>
+<div class="text"><h2><span class="num">4</span><span>Scanning a prescription</span></h2>
 <p>Most Japanese pharmacies print a QR code (JAHIS) on the drug information sheet. Scanning it records every medicine exactly.</p>
 <ol><li>Tap <strong>Scan QR code</strong> and point the camera at the code, or pick a photo.</li><li>No QR code? Use <strong>Read a medicine sticker</strong>: the text is read on your device to fill in the name, dose, directions and days.</li><li>Compare each medicine with the photo, correct anything that is wrong, then save.</li></ol><ul class="tips"><li>Use a bright place and hold the paper flat. Scan one sheet at a time.</li></ul></div>
 <figure><img src="img/en/scan.webp" alt="Scanning a prescription" width="540" height="1140" loading="lazy"></figure>
 </section>
+<section id="otc" class="has-img">
+<div class="text"><h2><span class="num">5</span><span>Photograph an OTC medicine box <span class="badge">NEW</span></span></h2>
+<p>When you record a medicine you bought at a drugstore (<strong>Medications → OTC</strong>), take a photo of the box: the app reads the <strong>product name, maker and category</strong> (e.g. 第1類医薬品) and fills them in.</p>
+<ol><li>Tap <strong>Camera</strong> (or <strong>From a photo</strong>) under “Read from a photo of the box”.</li><li>Check the name and maker. If the name is wrong, pick one of the other suggestions or edit it.</li><li>Choose the purchase date and save. The box photo is shown in the list.</li></ol><ul class="tips"><li>Fill the screen with the front of the box, with the product name large and straight. The text is read on your device; nothing is uploaded.</li></ul></div>
+<figure><img src="img/en/otc.webp" alt="Photograph an OTC medicine box" width="540" height="1140" loading="lazy"></figure>
+</section>
 <section id="reminders" class="has-img">
-<div class="text"><h2><span class="num">4</span>Dose reminders</h2>
+<div class="text"><h2><span class="num">6</span><span>Dose reminders</span></h2>
 <p>Reminders are made from the directions, such as “after breakfast”. Times can be changed for each medicine.</p>
 <ol><li>Allow notifications when the app asks.</li><li>When a reminder comes, tap <strong>Taken</strong>. Missed doses appear in <strong>Notifications</strong>.</li><li>For medicines taken only when needed (頓服), a timer reminds you when the next dose is allowed.</li></ol></div>
 <figure><img src="img/en/notifications.webp" alt="Dose reminders" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="interactions" class="has-img">
-<div class="text"><h2><span class="num">5</span>Interaction check</h2>
+<div class="text"><h2><span class="num">7</span><span>Interaction check</span></h2>
 <p>For about 50 common ingredients, the app points out duplicate ingredients, medicines of the same group, known interactions and past allergies.</p>
 <p>You can also check an over-the-counter medicine before you buy it.</p>
 <ul class="tips"><li>This is for reference only and does not cover every combination. Ask your doctor or pharmacist before changing how you take a medicine.</li></ul></div>
 <figure><img src="img/en/interactions.webp" alt="Interaction check" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="timeline" class="has-img">
-<div class="text"><h2><span class="num">6</span>Timeline and medical records</h2>
+<div class="text"><h2><span class="num">8</span><span>Timeline and medical records</span></h2>
 <p>The <strong>Timeline</strong> tab shows visits, illnesses, prescriptions, medicine changes, test results and vaccinations, year by year.</p>
 <ol><li>Tap <strong>Visits &amp; illness</strong>, <strong>Test results</strong> or <strong>Vaccinations</strong> at the top to add a record.</li><li>Use the filters to show only one kind of record.</li></ol></div>
 <figure><img src="img/en/timeline.webp" alt="Timeline and medical records" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="health" class="has-img">
-<div class="text"><h2><span class="num">7</span>Health records</h2>
+<div class="text"><h2><span class="num">9</span><span>Health records</span></h2>
 <p>The <strong>Health</strong> tab keeps blood pressure, blood sugar, weight, steps and more. Tap a card to see its history as a chart.</p>
 <ul class="tips"><li>You can import readings from a blood pressure monitor or scale through Bluetooth or a CSV file.</li></ul></div>
 <figure><img src="img/en/vitals.webp" alt="Health records" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="appointments" class="has-img">
-<div class="text"><h2><span class="num">8</span>Appointments</h2>
+<div class="text"><h2><span class="num">10</span><span>Appointments</span></h2>
 <p>Under <strong>My page → Appointments</strong>, add visits to the clinic and days to collect medicine. You get a reminder the day before.</p>
 <ol><li>Tap <strong>Add appointment</strong>, choose the date, time and clinic.</li><li>After the visit, tap <strong>Mark done</strong> to move it to the timeline.</li></ol></div>
 <figure><img src="img/en/appointments.webp" alt="Appointments" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="emergency" class="has-img">
-<div class="text"><h2><span class="num">9</span>Emergency medical info</h2>
+<div class="text"><h2><span class="num">11</span><span>Emergency medical info</span></h2>
 <p>Blood type, allergies, past adverse reactions, conditions, current medicines and emergency contacts on one screen, to show to paramedics or a doctor.</p>
 <ul class="tips"><li>Fill this in now, while you are well, for yourself and each family member.</li></ul></div>
 <figure><img src="img/en/emergency.webp" alt="Emergency medical info" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="family" class="has-img">
-<div class="text"><h2><span class="num">10</span>Family</h2>
+<div class="text"><h2><span class="num">12</span><span>Family</span></h2>
 <p>Each family member has their own notebook, health records and reminders. Switch between them with the name at the top of every screen.</p>
 <ol><li>Open <strong>My page → Family</strong>.</li><li>Enter a name, choose the relationship and tap <strong>Add and switch</strong>.</li></ol></div>
 <figure><img src="img/en/family.webp" alt="Family" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="expenses" class="has-img">
-<div class="text"><h2><span class="num">11</span>Medical expenses</h2>
+<div class="text"><h2><span class="num">13</span><span>Medical expenses</span></h2>
 <p>Record what you paid at clinics and pharmacies. The yearly total helps with Japan’s medical expense deduction (医療費控除), and you can export a CSV in the format of the tax office’s statement.</p>
 </div>
 <figure><img src="img/en/expenses.webp" alt="Medical expenses" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="settings" class="has-img">
-<div class="text"><h2><span class="num">12</span>Settings, backup and sync</h2>
+<div class="text"><h2><span class="num">14</span><span>Settings, backup and sync</span></h2>
 <p>In <strong>Settings</strong> you can change the display language (日本語, English, Tiếng Việt), text size and light or dark mode.</p>
-<ol><li><strong>Back up</strong>: export a file and keep it somewhere safe (cloud storage or a computer). Restore it on a new phone.</li><li><strong>Sync</strong>: turn on iCloud or Google Drive sync with a password to use the same records on your phone, tablet and computer. The data is encrypted with that password.</li></ol><ul class="tips"><li>Use the same sync password on every device. If you forget it, the synced copy cannot be read.</li></ul></div>
+<ol><li><strong>Backup</strong>: export a file and keep it somewhere safe (cloud storage or a computer). If sync is on, the app first brings in the records from iCloud / Google Drive, so the file always contains everything. Restore it on a new phone.</li><li><strong>Sync</strong>: turn on iCloud or Google Drive sync with a password to use the same records on your phone, tablet and computer. The data is encrypted with that password.</li></ol><ul class="tips"><li>Sync never overwrites the cloud: it always adds the records already there before saving. Restoring only adds records; nothing on the device is removed.</li><li>Use the same sync password on every device. If you forget it, set a new one: the old cloud file is kept, not deleted.</li></ul></div>
 <figure><img src="img/en/settings.webp" alt="Settings, backup and sync" width="540" height="1140" loading="lazy"></figure>
 </section>
 <section id="install" class="has-img">
-<div class="text"><h2><span class="num">13</span>Using the web version</h2>
+<div class="text"><h2><span class="num">15</span><span>Using the web version</span></h2>
 <p>In a web browser on a computer, tablet or phone, open okusuri-phr.com and add it to your home screen to use it like an app, also offline.</p>
 <ul class="tips"><li>On iPhone, use the App Store app. In Safari, data of a website that is not opened for a while can be erased; adding it to the Home Screen prevents this.</li></ul></div>
 <figure><img src="img/en/install.webp" alt="Using the web version" width="540" height="1140" loading="lazy"></figure>
+</section>
+<section id="desktop" class="has-img wide">
+<div class="text"><h2><span class="num">16</span><span>App on a Windows or Mac computer <span class="badge">NEW</span></span></h2>
+<p>On a computer, open okusuri-phr.com in <strong>Chrome or Edge</strong> and install it: click the install icon at the right of the address bar, or <strong>Settings → Use as an app → Install the app</strong>. It opens in its own window from the Start menu, taskbar or Dock, also offline.</p>
+<ol><li>The window has no browser bar: the app reaches the top edge, and the <strong>← back</strong> button sits at the top left, next to the window buttons.</li><li>Drag the top of the window (the header) to move it. On a narrow window the screen switches to the phone layout.</li><li>The left menu can be narrowed with <strong>Collapse menu</strong> at its bottom; <strong>↑ Top</strong> jumps back to the top of long pages.</li></ol><ul class="tips"><li>Use App lock with Windows Hello (face, fingerprint or PIN) so nobody else at the computer can open your records.</li></ul></div>
+<figure><img src="img/en/desktop.webp" alt="App on a Windows or Mac computer" width="920" height="575" loading="lazy"></figure>
+</section>
+<section id="android" data-os="android">
+<div class="text"><h2><span class="num">17</span><span>Android phones <span class="badge">NEW</span></span></h2>
+<p>On Android, open okusuri-phr.com in <strong>Chrome</strong> and tap <strong>Install app</strong> (or menu ⋮ → <strong>Add to Home screen</strong>). The app opens full screen from its icon and works offline.</p>
+<ol><li>Turn on <strong>App lock</strong> to unlock with your fingerprint or face (screen lock of the phone).</li><li>Dose reminders appear as notifications while the app is open; keep it installed for reminders and offline use.</li><li>Turn on <strong>Google Drive</strong> sync in Settings to use the same records on your computer and other devices.</li></ol><ul class="tips"><li>Back up regularly (Settings → Backup). Data of a web app stays in Chrome: clearing Chrome’s site data also erases the records.</li></ul></div>
+
 </section>
 <footer>
 <p>Questions or problems? Write to <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>

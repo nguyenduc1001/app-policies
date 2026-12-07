@@ -17,7 +17,12 @@ const UI = {
   vi: { guide: 'Hướng dẫn sử dụng', contents: 'Mục lục', privacy: 'Chính sách quyền riêng tư', terms: 'Điều khoản sử dụng', contact: 'Có câu hỏi hoặc gặp lỗi? Gửi thư tới', top: 'Lên đầu trang', apps: 'Các ứng dụng của chúng tôi' },
   ja: { guide: '使い方ガイド', contents: '目次', privacy: 'プライバシーポリシー', terms: '利用規約', contact: 'ご質問・不具合のご連絡は', top: 'ページの先頭へ', apps: 'ほかのアプリ' },
 };
-const EMAIL = 'nguyenduc1001@gmail.com';
+// Địa chỉ liên hệ ở chân trang: đặt bằng biến môi trường GUIDE_EMAIL khi chạy (không ghi trong mã)
+const EMAIL = process.env.GUIDE_EMAIL;
+if (!EMAIL) {
+  console.error('Set GUIDE_EMAIL to the contact address shown in the footer.');
+  process.exit(1);
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** **bold** and line breaks in content strings; everything else is escaped. */
@@ -34,18 +39,21 @@ function page(app, lang) {
     .map((s, i) => {
       const steps = s.steps ? `<ol>${s.steps.map((x) => `<li>${rich(x)}</li>`).join('')}</ol>` : '';
       const tips = s.tips ? `<ul class="tips">${s.tips.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>` : '';
+      const size = app.sizes[s.img] ?? { width: 540, height: app.imgHeight };
       const img = s.img
-        ? `<figure><img src="${up}img/${lang}/${s.img}.webp" alt="${esc(s.title)}" width="540" height="${app.imgHeight}" loading="${i < 2 ? 'eager' : 'lazy'}"></figure>`
+        ? `<figure><img src="${up}img/${lang}/${s.img}.webp" alt="${esc(s.title)}" width="${size.width}" height="${size.height}" loading="${i < 2 ? 'eager' : 'lazy'}"></figure>`
         : '';
-      return `<section id="${s.id}"${img ? ' class="has-img"' : ''}>
-<div class="text"><h2><span class="num">${i + 1}</span>${esc(s.title)}</h2>
+      const classes = [img && (s.wide ? 'has-img wide' : 'has-img'), s.highlight && 'feature'].filter(Boolean).join(' ');
+      const badge = s.badge ? ` <span class="badge">${esc(s.badge)}</span>` : '';
+      return `<section id="${s.id}"${classes ? ` class="${classes}"` : ''}${s.os ? ` data-os="${s.os}"` : ''}>
+<div class="text"><h2><span class="num">${i + 1}</span><span>${esc(s.title)}${badge}</span></h2>
 ${(s.body || []).map((p) => `<p>${rich(p)}</p>`).join('\n')}
 ${steps}${tips}</div>
 ${img}
 </section>`;
     })
     .join('\n');
-  const toc = t.sections.map((s, i) => `<li><a href="#${s.id}">${i + 1}. ${esc(s.title)}</a></li>`).join('');
+  const toc = t.sections.map((s, i) => `<li${s.os ? ` data-os="${s.os}"` : ''}><a href="#${s.id}">${i + 1}. ${esc(s.title)}</a>${s.badge ? ` <span class="badge">${esc(s.badge)}</span>` : ''}</li>`).join('');
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -81,6 +89,12 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="https://nguyendu
   li { margin: 4px 0; }
   ul.tips { list-style: none; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; }
   ul.tips li::before { content: "💡 "; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+  section.feature { margin: 12px -16px 0; padding: 24px 16px 16px; border: 2px solid var(--accent); border-radius: 20px; background: var(--soft); }
+  section.feature + section { border-top: 0; }
+  section.has-img.wide { grid-template-columns: 1fr; gap: 16px; }
+  section.has-img.wide figure img { border-radius: 12px; }
+  html.apple [data-os="android"] { display: none; }
   figure { margin: 0; }
   figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
   footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 14px; }
@@ -90,6 +104,10 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="https://nguyendu
     figure { max-width: 300px; margin: 4px auto 0; }
   }
 </style>
+<script>
+  // iPhone / iPad (iPad も Mac と名乗る) のアプリの中では、ほかのプラットフォーム (Android) の説明を出さない (App Review 2.3.10)。?os=ios|android で切り替えて確認できる
+  (function () { var o = new URLSearchParams(location.search).get("os"); var apple = o ? o === "ios" : /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); if (apple) document.documentElement.classList.add("apple"); })();
+</script>
 </head>
 <body>
 <main>
@@ -117,6 +135,12 @@ async function build(id) {
   const meta = await sharp(path.join(RAW, id, 'en', `${first}.png`)).metadata();
   const cropOf = (m) => Math.round(m.height * (app.cropTopRatio || 0));
   app.imgHeight = Math.round(((meta.height - cropOf(meta)) * 540) / meta.width);
+  // 大きさの違う画像 (パソコンの画面など、wide の節) は 1 枚ずつ
+  app.sizes = {};
+  for (const s of app.text.en.sections.filter((x) => x.img && x.wide)) {
+    const m = await sharp(path.join(RAW, id, 'en', `${s.img}.png`)).metadata();
+    app.sizes[s.img] = { width: 920, height: Math.round((m.height * 920) / m.width) };
+  }
   fs.mkdirSync(path.join(out, 'img'), { recursive: true });
   await sharp(app.icon).resize(128, 128).png().toFile(path.join(out, 'img', 'icon.png'));
   for (const lang of LANGS) {
@@ -127,7 +151,8 @@ async function build(id) {
       const src = path.join(RAW, id, lang, `${s.img}.png`);
       if (!fs.existsSync(src)) throw new Error(`Missing screenshot ${src}`);
       const m = await sharp(src).metadata();
-      await sharp(src).extract({ left: 0, top: cropOf(m), width: m.width, height: m.height - cropOf(m) }).resize(540).webp({ quality: 80 }).toFile(path.join(out, 'img', lang, `${s.img}.webp`));
+      const pipeline = s.wide ? sharp(src).resize(920) : sharp(src).extract({ left: 0, top: cropOf(m), width: m.width, height: m.height - cropOf(m) }).resize(540);
+      await pipeline.webp({ quality: 80 }).toFile(path.join(out, 'img', lang, `${s.img}.webp`));
     }
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page(app, lang));
