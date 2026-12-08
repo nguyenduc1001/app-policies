@@ -12,6 +12,8 @@
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
   body.embed main { padding: 0 0 8px; max-width: none; }
+  /* Nhúng: khung tự cao theo nội dung, không bao giờ hiện thanh cuộn đứng */
+  html.embed, body.embed { overflow: hidden; }
   body.embed h1, body.embed .meta { display: none; }
   body.embed .app:first-child { margin-top: 0; }
   /* Card đầu tiên không có đường kẻ phía trên (chỉ dùng đường kẻ để ngăn cách các app với nhau) */
@@ -57,7 +59,7 @@
 <script>
 (function () {
   var qs = new URLSearchParams(location.search);
-  if (qs.get("embed") === "1") document.body.classList.add("embed");
+  if (qs.get("embed") === "1") { document.body.classList.add("embed"); document.documentElement.classList.add("embed"); }
   var theme = qs.get("theme");
   if (theme === "dark" || theme === "light") document.documentElement.setAttribute("data-theme", theme);
   var lang = qs.get("lang") || (navigator.language || "en").slice(0, 2);
@@ -256,7 +258,8 @@
       // Chiều cao của chính nội dung (main), không đo cả trang: trang không bao giờ thấp hơn khung chứa nó,
       // nên đo trang thì khung chỉ có thể dài thêm (mỗi lần +8px), không co lại, để thừa khoảng trống dưới app cuối
       var box = document.querySelector("main") || document.body;
-      var h = Math.ceil(box.getBoundingClientRect().height);
+      // Tính tới mép dưới của main (gồm cả khoảng cách phía trên main), nếu không khung thấp hơn nội dung vài px và hiện thanh cuộn
+      var h = Math.ceil(box.getBoundingClientRect().bottom + window.scrollY + (parseFloat(getComputedStyle(document.body).paddingBottom) || 0));
       if (h === lastH) return;
       lastH = h;
       if (window.parent !== window) window.parent.postMessage({ hometasteApps: h }, "*");
