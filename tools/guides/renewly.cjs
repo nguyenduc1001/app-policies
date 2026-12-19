@@ -19,6 +19,12 @@ module.exports = {
           tips: ['Tap a tile to open the matching list.'],
         },
         {
+          id: 'companion', title: 'Your companion', img: 'companion',
+          body: ['A companion walks with you on every screen. It tells you the most useful thing right now: a deadline coming close, a bill due tomorrow, a trip with a document that expires too soon, or a tip for the page you are on.'],
+          steps: ['Tap the character to hear it, and the arrows in the bubble for the next or previous message. The number shows how many messages are waiting.', 'Drag it to the left or right edge, or let it stand on the bar at the bottom.', 'Choose between Mika, Fumi, Ren and Hana, or turn it off, in **Settings → Companion**.'],
+          tips: ['The same character also appears in your phone’s notifications.'],
+        },
+        {
           id: 'upcoming', title: 'Coming up', img: 'list',
           body: ['Scroll down on Home to see everything due in the next 90 days, soonest first. Each row shows whose item it is and how many days are left.'],
           steps: ['Use **Everyone** at the top right to show one family member only.', 'Tap a row to open the item.'],
@@ -56,7 +62,7 @@ module.exports = {
           id: 'backup', title: 'Backup and sync', img: 'backup',
           body: ['Your data is only on your phone, so make a backup before you change phones.'],
           steps: ['**Export backup file**: saves all items, family members and photos in one file. Keep it in Google Drive or on a computer and open it on the new phone with **Restore from file**.', '**Sync with Google Drive** (and iCloud on iPhone): enter a sync password and sign in. Your phones and tablets then share the same list, encrypted with that password.'],
-          tips: ['Use the same sync password on every device. If you forget it, the data on Drive cannot be recovered.'],
+          tips: ['Use the same sync password on every device. If you forget it, the data on Drive cannot be recovered.', 'To remove your synced copies, use **Delete data on Google Drive** (or **iCloud**) in Settings. The records on this device stay.'],
         },
         {
           id: 'settings', title: 'Country, language and appearance', img: 'settings',
@@ -72,6 +78,12 @@ module.exports = {
           id: 'home', title: 'Trang chủ', img: 'home',
           body: ['**Trang chủ** cho thấy việc cần chú ý: giấy tờ đã hết hạn, sắp hết hạn trong 30 ngày, số mục đang theo dõi, cùng tuần này, lịch đổ rác, tỷ giá, thời tiết và việc hôm nay.'],
           tips: ['Chạm vào một ô để mở danh sách tương ứng.'],
+        },
+        {
+          id: 'companion', title: 'Bạn đồng hành', img: 'companion',
+          body: ['Nhân vật đồng hành đi cùng bạn ở mọi trang và nói điều hữu ích nhất lúc đó: giấy tờ sắp hết hạn, khoản phải trả ngày mai, chuyến đi có giấy tờ hết hạn quá sớm, hoặc mẹo cho trang đang mở.'],
+          steps: ['Chạm vào nhân vật để nghe, bấm mũi tên trong bong bóng để xem câu tiếp hoặc câu trước. Con số cho biết còn bao nhiêu lời nhắn.', 'Kéo nhân vật sang mép trái, mép phải, hoặc cho đứng trên thanh ở đáy màn hình.', 'Chọn Mika, Fumi, Ren hay Hana, hoặc tắt đi, trong **Cài đặt → Bạn đồng hành**.'],
+          tips: ['Nhân vật này cũng xuất hiện trong thông báo của điện thoại.'],
         },
         {
           id: 'upcoming', title: 'Sắp đến hạn', img: 'list',
@@ -111,7 +123,7 @@ module.exports = {
           id: 'backup', title: 'Sao lưu và đồng bộ', img: 'backup',
           body: ['Dữ liệu chỉ nằm trên điện thoại, nên hãy sao lưu trước khi đổi máy.'],
           steps: ['**Xuất file sao lưu**: lưu mọi giấy tờ, thành viên và hình ảnh vào một file. Cất file vào Google Drive hoặc máy tính, rồi mở trên máy mới bằng **Khôi phục từ file**.', '**Đồng bộ Google Drive** (và iCloud trên iPhone): nhập mật khẩu đồng bộ rồi đăng nhập. Các điện thoại, máy tính bảng sẽ dùng chung một danh sách, được mã hóa bằng mật khẩu đó.'],
-          tips: ['Dùng cùng một mật khẩu đồng bộ trên mọi máy. Nếu quên mật khẩu thì không khôi phục được dữ liệu trên Drive.'],
+          tips: ['Dùng cùng một mật khẩu đồng bộ trên mọi máy. Nếu quên mật khẩu thì không khôi phục được dữ liệu trên Drive.', 'Muốn xoá bản đã đồng bộ, dùng **Xoá dữ liệu trên Google Drive** (hoặc **iCloud**) trong Cài đặt. Giấy tờ trên máy này vẫn còn.'],
         },
         {
           id: 'settings', title: 'Quốc gia, ngôn ngữ và giao diện', img: 'settings',
@@ -127,6 +139,12 @@ module.exports = {
           id: 'home', title: 'ホーム', img: 'home',
           body: ['「**ホーム**」には、期限切れ・30 日以内に期限が来るもの・管理中の件数と、今週の予定、ごみの日、為替レート、天気、今日のやることが表示されます。'],
           tips: ['タイルを押すと、その一覧が開きます。'],
+        },
+        {
+          id: 'companion', title: 'パートナー', img: 'companion',
+          body: ['パートナーがどの画面でもいっしょにいて、いま一番役に立つことを教えてくれます。近づいた期限、明日の支払い、期限が早すぎる書類のある旅行、開いている画面のヒントなどです。'],
+          steps: ['キャラをタップすると話します。吹き出しの矢印で前後のひとことへ。数字は残っているお知らせの数です。', 'ドラッグで左右の端や、画面下のバーの上に移動できます。', '**設定 → パートナー** で、Mika・Fumi・Ren・Hana から選べます。オフにもできます。'],
+          tips: ['スマホの通知にも同じキャラが登場します。'],
         },
         {
           id: 'upcoming', title: 'もうすぐ期限', img: 'list',
@@ -166,7 +184,7 @@ module.exports = {
           id: 'backup', title: 'バックアップと同期', img: 'backup',
           body: ['データはスマホの中にだけあります。機種変更の前に、必ずバックアップしてください。'],
           steps: ['「**バックアップを書き出す**」: すべての書類・家族・写真を 1 つのファイルに保存します。Google ドライブやパソコンに保管し、新しいスマホで「**ファイルから復元**」します。', '「**Google ドライブで同期**」(iPhone では iCloud も): 同期のパスワードを入れてログインすると、スマホやタブレットで同じ一覧を使えます。データはそのパスワードで暗号化されます。'],
-          tips: ['同期のパスワードはすべての端末で同じものを使います。忘れるとドライブのデータは復元できません。'],
+          tips: ['同期のパスワードはすべての端末で同じものを使います。忘れるとドライブのデータは復元できません。', '同期したデータを消すには、設定の「**Google Drive のデータを削除**」(または **iCloud**) を使います。この端末の記録は残ります。'],
         },
         {
           id: 'settings', title: '国・言語・外観', img: 'settings',

@@ -8,3 +8,7 @@ Public pages for Nearly-Đ, Renewly-Đ, Medication Notebook PHR and HomeTaste Ja
 - `hometaste/privacy/`, `hometaste/delete-data/`
 
 The apps' code lives in their own private repositories; `renewly/privacy/` is copied from `renewly-d/store/privacy-policy.html`, `phr/privacy/` from `phr-medicine-notebook/public/privacy/`, and `nearly/live.html` from `nearly-d/web/live.html`. Change them there and copy them here.
+
+## transit
+
+`transit/kanto-1.bin` is the timetable Nearly-Đ's route finder reads, rebuilt every Monday by `.github/workflows/transit.yml` (`tools/transit/update.sh`). Sources: Kantō rail from [Mini Tokyo 3D](https://github.com/nagix/mini-tokyo-3d) (MIT, © Akihiko Kusanagi) as GTFS by [Mikołaj Kuranowski](https://github.com/MKuranowski/TokyoGTFS); Toei Bus from the [Public Transportation Open Data Center](https://www.odpt.org/) (CC BY 4.0); station exits © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
