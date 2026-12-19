@@ -20,4 +20,5 @@ kanto() {
 }
 # In a shell of its own, so that a source that is down does not keep the other regions from being renewed
 (kanto) & wait $! || echo "::warning::kanto: not renewed"
-node tools/transit/regions.mjs
+# Areas named on the command line are renewed now, whatever their age
+node tools/transit/regions.mjs "$@"

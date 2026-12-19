@@ -1,4 +1,4 @@
-// Fetches and packs the regions of regions.json whose file is three weeks old, and writes transit/index.json, the list the
+// Fetches and packs the regions of regions.json whose file is not from this week, and writes transit/index.json, the list the
 // app reads. One source that fails only leaves its own region as it was.
 //
 //   node tools/transit/regions.mjs [region id …]      (named: those, however new)
@@ -25,7 +25,7 @@ function madeOf(file) {
 let failed = 0;
 for (const r of regions) {
   const file = path.join(out, `${r.id}-1.bin`);
-  if (r.feeds && (only.length ? only.includes(r.id) : !fs.existsSync(file) || Date.now() - Date.parse(madeOf(file)) > 20 * DAY)) {
+  if (r.feeds && (only.length ? only.includes(r.id) : !fs.existsSync(file) || Date.now() - Date.parse(madeOf(file)) > 5 * DAY)) {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'transit-'));
     try {
       for (const f of r.feeds) {

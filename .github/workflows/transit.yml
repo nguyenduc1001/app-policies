@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '20 18 * * 0' # Mondays 03:20 in Japan
   workflow_dispatch:
+    inputs:
+      areas:
+        description: Areas to renew now, with spaces between (empty = those that are due)
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -13,7 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: bash tools/transit/update.sh
+      - run: bash tools/transit/update.sh $AREAS
+        env:
+          AREAS: ${{ inputs.areas }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
