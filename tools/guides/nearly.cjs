@@ -32,8 +32,14 @@ module.exports = {
           body: ['**Share link** creates a link for someone without the app (a courier, whoever picks you up). They see where you are for 1, 8 or 24 hours, until the link expires.'],
         },
         {
+          id: 'route', title: 'Trains and buses: finding the way', img: 'route',
+          body: ['The **Go by train** part of the **Station** tab finds the way by train and bus around Tokyo (Tokyo, Kanagawa, Saitama, Chiba and the rest of Kanto, plus Toei buses), then leads you along it until you arrive.'],
+          steps: ['Tap **Where to?** and type a station in any spelling, or pick a place on the map. It starts from where you are.', 'The card marked **Best for you** weighs the arrival time, the changes and the walking, and learns from the journeys you choose.', 'Open a card to see where to get on, which way the train goes, when to stay on as it becomes another line, and where to get off.', 'Tap **Start**: Nearly-Đ says when to leave, then vibrates before every stop where you change or get off, even with the screen off.'],
+          tips: ['**Last train** shows the latest way home. Trains with a surcharge are left out until you turn on **Extra-fee trains**.', '**Find a fair place to meet** picks the station where nobody in the group travels much longer than the others.', 'Times come from the timetable and do not include delays. The journeys it remembers stay on your phone; **Forget remembered journeys** clears them.'],
+        },
+        {
           id: 'station', title: 'Station alarm', img: 'station',
-          body: ['The **Station** tab wakes you before your stop, even with the screen off.'],
+          body: ['**Stop alarm** in the **Station** tab wakes you before your stop in any country, even with the screen off.'],
           steps: ['Choose the country and search the station in kanji, romaji or hiragana.', 'Pick one or more distances (for example 3 km, 1 km and 500 m).', 'Tap **Start alarm**. The phone vibrates and notifies you at each distance, then the alarm turns itself off.'],
           tips: ['For a bus stop or any other place, use **Pick on the map (bus stop, any place)**.'],
         },
@@ -53,7 +59,7 @@ module.exports = {
         },
         {
           id: 'sharing', title: 'Pausing and your status', img: 'sharing',
-          body: ['At the top of the **Sharing** tab you can pause sharing with every group for 15 minutes up to “until I turn it back on”. While paused, people see that you paused.', 'Set a **Status** (driving, at work, sleeping…) so the group knows without asking.'],
+          body: ['At the top of the **Settings** tab you can pause sharing with every group for 15 minutes up to “until I turn it back on”. While paused, people see that you paused.', 'Set a **Status** (driving, at work, sleeping…) so the group knows without asking.'],
         },
         {
           id: 'visibility', title: 'Who can see your location', img: 'visibility',
@@ -68,7 +74,7 @@ module.exports = {
         {
           id: 'updates', title: 'Location updates and battery', img: 'updates',
           body: ['Choose how often your location is updated: **Live**, **Balanced**, **Battery saver** or **Ultra saver**.', 'Turn on **Share while the app is closed** so arrivals and departures work in the background. The phone asks for location access “Allow all the time”.'],
-          tips: ['**Sharing → Security → App lock**: ask for your fingerprint, face or screen lock when Nearly-Đ opens. Sharing, station alarms and SOS keep working while it is locked.', 'To delete your account and all its data: **Sharing → Account → Delete account**.'],
+          tips: ['**Settings → App → Security → App lock**: ask for your fingerprint, face or screen lock when Nearly-Đ opens. Sharing, station alarms and SOS keep working while it is locked.', 'To delete your account and all its data: **Settings → App → Account → Delete account**.'],
         },
       ],
     },
@@ -95,8 +101,14 @@ module.exports = {
           body: ['**Gửi link** tạo một đường link cho người không có app (shipper, người đón…). Họ xem được vị trí của bạn trong 1, 8 hoặc 24 giờ, đến khi link hết hạn.'],
         },
         {
+          id: 'route', title: 'Tìm đường đi tàu, xe buýt', img: 'route',
+          body: ['Phần **Đi tàu** trong tab **Tàu xe** tìm đường đi bằng tàu và xe buýt quanh Tokyo (Tokyo, Kanagawa, Saitama, Chiba và cả vùng Kanto, cùng xe buýt Toei), rồi dẫn bạn từng bước cho tới nơi.'],
+          steps: ['Bấm ô điểm đến rồi gõ tên ga theo cách viết nào cũng được, hoặc chọn một điểm trên bản đồ. Điểm đi là chỗ bạn đang đứng.', 'Thẻ **Hợp với bạn nhất** cân nhắc giờ tới nơi, số lần đổi tàu và quãng đi bộ, và học dần từ những tuyến bạn hay chọn.', 'Mở thẻ để xem lên ở đâu, tàu chạy về hướng nào, lúc nào cứ ngồi yên vì tàu chạy tiếp sang tuyến khác, và xuống ở đâu.', 'Bấm **Bắt đầu đi**: Nearly-Đ nhắc giờ ra khỏi nhà, rồi rung trước mỗi ga bạn phải đổi tàu hoặc xuống, kể cả khi tắt màn hình.'],
+          tips: ['**Chuyến cuối** cho biết cách về nhà muộn nhất. Tàu phải trả thêm tiền chỉ hiện khi bạn bật **Tàu thu thêm phí**.', '**Tìm chỗ hẹn công bằng** chọn ga mà không ai trong nhóm phải đi lâu hơn hẳn người khác.', 'Giờ tàu lấy theo bảng giờ, chưa tính tàu trễ. Các tuyến đã nhớ chỉ nằm trên điện thoại của bạn; bấm **Xoá các tuyến đã nhớ** để xoá.'],
+        },
+        {
           id: 'station', title: 'Báo thức xuống ga', img: 'station',
-          body: ['Tab **Báo ga** đánh thức bạn trước ga cần xuống, kể cả khi đang tắt màn hình.'],
+          body: ['Phần **Báo ga** trong tab **Tàu xe** đánh thức bạn trước ga cần xuống, ở nước nào cũng được, kể cả khi đang tắt màn hình.'],
           steps: ['Chọn quốc gia rồi tìm ga bằng kanji, romaji hoặc hiragana.', 'Chọn một hoặc nhiều khoảng cách (ví dụ 3 km, 1 km và 500 m).', 'Bấm **Bắt đầu báo**. Điện thoại rung và thông báo ở từng mốc, rồi tự tắt báo thức.'],
           tips: ['Với trạm xe buýt hay điểm bất kỳ, dùng **Chọn trên bản đồ (xe buýt, điểm bất kỳ)**.'],
         },
@@ -116,7 +128,7 @@ module.exports = {
         },
         {
           id: 'sharing', title: 'Tạm dừng và trạng thái', img: 'sharing',
-          body: ['Ở đầu tab **Chia sẻ**, bạn có thể tạm dừng chia sẻ với mọi nhóm từ 15 phút đến “đến khi tôi bật lại”. Khi tạm dừng, mọi người thấy là bạn đang tạm dừng.', 'Đặt **Trạng thái** (đang lái xe, đang làm, đang ngủ…) để nhóm biết mà không cần hỏi.'],
+          body: ['Ở đầu tab **Cài đặt**, bạn có thể tạm dừng chia sẻ với mọi nhóm từ 15 phút đến “đến khi tôi bật lại”. Khi tạm dừng, mọi người thấy là bạn đang tạm dừng.', 'Đặt **Trạng thái** (đang lái xe, đang làm, đang ngủ…) để nhóm biết mà không cần hỏi.'],
         },
         {
           id: 'visibility', title: 'Ai đang xem vị trí của bạn', img: 'visibility',
@@ -131,7 +143,7 @@ module.exports = {
         {
           id: 'updates', title: 'Cập nhật vị trí và pin', img: 'updates',
           body: ['Chọn mức cập nhật vị trí: **Trực tiếp**, **Cân bằng**, **Tiết kiệm pin** hoặc **Siêu tiết kiệm**.', 'Bật **Chia sẻ cả khi đóng app** để báo đến/rời chạy cả khi app đóng. Điện thoại sẽ hỏi quyền vị trí “Luôn cho phép”.'],
-          tips: ['**Chia sẻ → Bảo mật → Khóa ứng dụng**: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Nearly-Đ. Chia sẻ vị trí, báo ga và SOS vẫn chạy khi khóa.', 'Xóa tài khoản và toàn bộ dữ liệu: **Chia sẻ → Tài khoản → Xoá tài khoản**.'],
+          tips: ['**Cài đặt → Ứng dụng → Bảo mật → Khóa ứng dụng**: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Nearly-Đ. Chia sẻ vị trí, báo ga và SOS vẫn chạy khi khóa.', 'Xóa tài khoản và toàn bộ dữ liệu: **Cài đặt → Ứng dụng → Tài khoản → Xoá tài khoản**.'],
         },
       ],
     },
@@ -158,8 +170,14 @@ module.exports = {
           body: ['「**リンク共有**」で、アプリを持っていない人 (配達員、迎えの人など) 向けのリンクを作れます。1・8・24 時間、期限が来るまであなたの位置を見られます。'],
         },
         {
+          id: 'route', title: '電車・バスの乗換案内', img: 'route',
+          body: ['「**電車・バス**」タブの「**乗換案内**」は、首都圏 (東京・神奈川・埼玉・千葉など関東) の電車と都営バスの経路を探し、到着までひとつずつ案内します。'],
+          steps: ['行き先を押して駅名を入力するか (漢字・ひらがな・ローマ字)、地図で場所を選びます。出発地は現在地です。', '「**おすすめ**」は到着時刻・乗り換え・歩く距離のバランスで選び、よく選ぶ経路から好みを覚えます。', 'カードを開くと、乗る駅、行き先の方面、直通でそのまま乗っていてよい駅、降りる駅がわかります。', '「**この経路で行く**」を押すと、出発時刻をお知らせし、乗り換える駅と降りる駅の手前で振動します。画面が消えていても動きます。'],
+          tips: ['「**終電**」で、いちばん遅い帰り方がわかります。追加料金のかかる列車は「**有料列車**」をオンにしたときだけ表示します。', '「**みんなに公平な待ち合わせ駅**」は、グループの誰かだけが遠くならない駅を選びます。', '時刻は時刻表によるもので、遅延は反映されません。覚えた経路は端末の中だけに保存され、「**覚えた経路を消す**」で消せます。'],
+        },
+        {
           id: 'station', title: '駅アラーム', img: 'station',
-          body: ['「**駅アラーム**」タブは、画面が消えていても、降りる駅の前に知らせます。'],
+          body: ['「**電車・バス**」タブの「**降車アラーム**」は、どの国でも、画面が消えていても、降りる駅の前に知らせます。'],
           steps: ['国・地域を選び、駅名を漢字・ローマ字・ひらがなで検索します。', '知らせる距離を 1 つ以上選びます (例: 3 km・1 km・500 m)。', '「**アラームを開始**」を押すと、それぞれの距離で振動と通知でお知らせし、最後に自動で止まります。'],
           tips: ['バス停などは「**地図で選ぶ（バス停・任意の場所）**」から設定できます。'],
         },
@@ -179,7 +197,7 @@ module.exports = {
         },
         {
           id: 'sharing', title: '一時停止とステータス', img: 'sharing',
-          body: ['「**共有**」タブの上部で、すべてのグループとの共有を 15 分から「自分でオンにするまで」一時停止できます。一時停止中であることはメンバーに表示されます。', '「**ステータス**」(運転中、仕事中、睡眠中など) を設定すると、聞かれなくても伝わります。'],
+          body: ['「**設定**」タブの上部で、すべてのグループとの共有を 15 分から「自分でオンにするまで」一時停止できます。一時停止中であることはメンバーに表示されます。', '「**ステータス**」(運転中、仕事中、睡眠中など) を設定すると、聞かれなくても伝わります。'],
         },
         {
           id: 'visibility', title: 'あなたの位置が見える人', img: 'visibility',
@@ -194,7 +212,7 @@ module.exports = {
         {
           id: 'updates', title: '位置情報の更新と電池', img: 'updates',
           body: ['位置を更新する頻度を「**リアルタイム**」「**バランス**」「**省電力**」「**超省電力**」から選びます。', '「**アプリを閉じても共有**」をオンにすると、アプリを閉じていても到着・出発をお知らせできます。位置情報の「常に許可」が必要です。'],
-          tips: ['「**共有 → セキュリティ → アプリのロック**」をオンにすると、Nearly-Đ を開くときに指紋・顔認証・画面ロックを求めます。ロック中も位置情報の共有・駅アラーム・SOS は動きます。', 'アカウントとすべてのデータを削除するには「**共有 → アカウント → アカウントを削除**」。'],
+          tips: ['「**設定 → アプリ → セキュリティ → アプリのロック**」をオンにすると、Nearly-Đ を開くときに指紋・顔認証・画面ロックを求めます。ロック中も位置情報の共有・駅アラーム・SOS は動きます。', 'アカウントとすべてのデータを削除するには「**設定 → アプリ → アカウント → アカウントを削除**」。'],
         },
       ],
     },
