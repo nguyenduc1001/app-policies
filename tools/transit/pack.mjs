@@ -1,8 +1,10 @@
 // Packs timetables (GTFS) into one small file the app reads offline: every trip of a region, the
 // stations and poles, walking links between them, and what each line and train type is called.
 //
-//   node --max-old-space-size=4096 tools/transit/pack.mjs <rail dir> <bus dir> <out file> [exits.json]
+//   node --max-old-space-size=4096 tools/transit/pack.mjs <rail dir> <bus dir> <out file> [exits.json]     (Kantō)
+//   node --max-old-space-size=6000 tools/transit/pack.mjs --region <id> <dir with one folder per feed> <out file>
 //
+// Every region but Kantō is plain GTFS, described in regions.json (which the app reads as well, as transit/index.json).
 // Sources: Kantō rail, mkuran.pl/gtfs/tokyo (Mini Tokyo 3D, MIT); Toei Bus, ODPT (public data license).
 // The format is read by src/lib/transit/data.ts in nearly-d: change both together, and raise VERSION.
 import fs from 'node:fs';
@@ -10,7 +12,10 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 
 const VERSION = 1;
-const [railDir, busDir, outFile, exitFile] = process.argv.slice(2);
+const generic = process.argv[2] === '--region';
+const region = generic ? JSON.parse(fs.readFileSync(new URL('./regions.json', import.meta.url))).find((x) => x.id === process.argv[3]) : null;
+if (generic && !region) throw new Error(`no region ${process.argv[3]}`);
+const [railDir, busDir, outFile, exitFile] = generic ? [process.argv[4], '-', process.argv[5]] : process.argv.slice(2);
 
 // ---------- reading ----------
 
@@ -35,6 +40,7 @@ function split(line) {
 }
 
 function* rows(dir, file) {
+  if (generic && !fs.existsSync(path.join(dir, file))) return;
   const buffer = fs.readFileSync(path.join(dir, file));
   let start = buffer[0] === 0xef ? 3 : 0;
   let head = null;
@@ -256,8 +262,212 @@ function bus(dir) {
   console.log('bus trips', n);
 }
 
-rail(railDir);
-if (busDir && busDir !== '-') bus(busDir);
+// ---------- any other region: plain GTFS ----------
+
+/** The kind of a route_type, the extended ones included; undefined = not for this app (taxis, school runs) */
+function kindOf(type) {
+  const t = +type;
+  if (t === 0 || (t >= 900 && t < 1000) || t === 5 || t === 6 || t === 7 || (t >= 1300 && t < 1500)) return KIND.tram;
+  if (t === 1 || t === 12 || (t >= 400 && t < 700)) return KIND.subway;
+  if (t === 2 || t === 4 || (t >= 100 && t < 200) || t === 1000 || t === 1200) return KIND.rail;
+  if (t === 3 || t === 11 || (t >= 200 && t < 300) || (t >= 700 && t < 900 && t !== 712 && t !== 715)) return KIND.bus;
+}
+
+const DAY = 86_400_000;
+const dateOf = (n) => Date.UTC(Math.floor(n / 10000), (Math.floor(n / 100) % 100) - 1, n % 100);
+const numberOf = (ms) => { const d = new Date(ms); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
+/** Six weeks are looked at day by day; after that a service goes on as in a usual week (the file is renewed long before) */
+const WINDOW = 42;
+
+function usualServices(dir) {
+  const today = Math.floor(Date.now() / DAY) * DAY;
+  const runs = new Map(); // service → Uint8Array of the days ahead
+  const ahead = (id) => { if (!runs.has(id)) runs.set(id, new Uint8Array(WINDOW)); return runs.get(id); };
+  for (const r of rows(dir, 'calendar.txt')) {
+    const week = [r.sunday, r.monday, r.tuesday, r.wednesday, r.thursday, r.friday, r.saturday];
+    const on = ahead(r.service_id);
+    for (let i = 0; i < WINDOW; i++) {
+      const at = today + i * DAY;
+      const n = numberOf(at);
+      if (week[new Date(at).getUTCDay()] === '1' && n >= +r.start_date && n <= +r.end_date) on[i] = 1;
+    }
+  }
+  for (const r of rows(dir, 'calendar_dates.txt')) {
+    const i = Math.round((dateOf(+r.date) - today) / DAY);
+    if (i >= 0 && i < WINDOW) ahead(r.service_id)[i] = r.exception_type === '1' ? 1 : 0;
+  }
+  const of = new Map();
+  for (const [id, on] of runs) {
+    if (!on.includes(1)) continue;
+    const key = on.join('');
+    if (!known.has(key)) {
+      let days = 0;
+      const add = [];
+      const remove = [];
+      for (let w = 0; w < 7; w++) { // from Monday
+        const its = [];
+        for (let i = 0; i < WINDOW; i++) if ((new Date(today + i * DAY).getUTCDay() + 6) % 7 === w) its.push(i);
+        const usual = its.filter((i) => on[i]).length * 2 > its.length;
+        if (usual) days |= 1 << w;
+        for (const i of its) if (!!on[i] !== usual) (usual ? remove : add).push(numberOf(today + i * DAY));
+      }
+      known.set(key, services.length);
+      services.push({ id: key, days, from: numberOf(today - 2 * DAY), to: numberOf(today + 200 * DAY), add, remove });
+    }
+    of.set(id, known.get(key));
+  }
+  return of;
+}
+const known = new Map();
+
+const meter = (a, b) => Math.hypot((a.lat - b.lat) * 111_195, (a.lon - b.lon) * 111_195 * Math.cos((a.lat * Math.PI) / 180));
+/** Stations by name, over all feeds of the region: poles without a parent join one of the same name near by */
+const byName = new Map();
+function station(nameLocal, nameEn, lat, lon) {
+  const key = nameLocal.toLowerCase();
+  for (const i of byName.get(key) ?? []) if (meter(stations[i], { lat, lon }) < 350) return i;
+  if (!byName.has(key)) byName.set(key, []);
+  byName.get(key).push(stations.length);
+  stations.push({ name: text(nameLocal, nameEn), lat, lon, kind: 1 });
+  return stations.length - 1;
+}
+
+function feed(dir, f) {
+  const serviceOf = usualServices(dir);
+  const english = new Map();
+  for (const r of rows(dir, 'translations.txt')) {
+    if (r.language !== 'en' && !r.language?.startsWith('en-')) continue;
+    if (r.field_name && r.field_name !== 'stop_name' && r.field_name !== 'trip_headsign') continue;
+    english.set(r.record_id || r.field_value || r.trans_id, r.translation);
+  }
+  const change = (name, pairs) => (pairs ?? []).reduce((n, [from, to]) => n.replace(new RegExp(from, 'i'), to).trim(), name);
+  const clean = (name) => {
+    let n = name.replace(/\s+/g, ' ').trim();
+    // "BERRI-UQAM": names in capitals only
+    if (f.title && n === n.toUpperCase()) n = n.toLowerCase().replace(/(^|[\s\-/(.])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+    n = change(n, region.clean);
+    return n || name;
+  };
+  /** "สยาม;Siam" and the like: [local, English] */
+  const both = (id, raw) => {
+    const en = english.get(id) ?? english.get(raw);
+    const two = raw.split(/\s*;\s*/);
+    return two.length === 2 ? [clean(two[0]), clean(two[1])] : [clean(raw), en ? clean(en) : ''];
+  };
+
+  const agency = new Map();
+  for (const r of rows(dir, 'agency.txt')) agency.set(r.agency_id ?? '', r.agency_name);
+  const lineOf = new Map();
+  const same = new Map();
+  /** Routes with a fare of their own */
+  const fee = new Set();
+  for (const r of rows(dir, 'routes.txt')) {
+    let kind = kindOf(r.route_type);
+    // Some feeds call an elevated railway a tram
+    if (kind !== undefined && f.as?.[kind]) kind = KIND[f.as[kind]];
+    if (kind === undefined || !f.kinds.includes(['rail', 'subway', 'tram', 'bus'][kind])) continue;
+    if (f.skip && new RegExp(f.skip, 'i').test(`${r.route_short_name} ${r.route_long_name} ${agency.get(r.agency_id ?? '') ?? ''}`)) continue;
+    const short = (r.route_short_name ?? '').split(';').at(-1).trim();
+    const long = (r.route_long_name ?? '').split(';').at(-1).trim();
+    const prefix = f.prefix?.[['rail', 'subway', 'tram', 'bus'][kind]] ?? '';
+    let name = kind === KIND.bus ? short || long : !short ? long : long && long !== short && long.length <= 26 && !long.includes(short) && f.long !== false ? `${short} ${long}` : short;
+    if (prefix && !name.toLowerCase().startsWith(prefix.trim().toLowerCase())) name = prefix + name;
+    name = change(name, f.lines);
+    const color = /^[0-9a-f]{6}$/i.test(r.route_color ?? '') && !/^f{6}$/i.test(r.route_color) ? r.route_color.toUpperCase() : ({ 0: 'C2410C', 1: '2563EB', 2: '15803D', 3: '64748B' })[kind];
+    const key = `${kind}|${name}|${r.agency_id ?? ''}|${color}`;
+    if (!same.has(key)) { same.set(key, lines.length); lines.push({ name: text(name), code: short || name.slice(0, 6), color, kind }); }
+    lineOf.set(r.route_id, same.get(key));
+    if (f.paid === true || (f.paid && new RegExp(f.paid, 'i').test(`${r.route_short_name} ${r.route_long_name} ${agency.get(r.agency_id ?? '') ?? ''}`))) fee.add(r.route_id);
+  }
+
+  const type = types.length;
+  types.push({ name: text(''), paid: 0 }, { name: text(''), paid: 1 });
+  const raw = new Map();
+  for (const r of rows(dir, 'trips.txt')) {
+    const line = lineOf.get(r.route_id);
+    const service = serviceOf.get(r.service_id);
+    if (line === undefined || service === undefined) continue;
+    raw.set(r.trip_id, { line, service, type: type + (fee.has(r.route_id) ? 1 : 0), sign: r.trip_headsign ?? '', calls: [] });
+  }
+  for (const r of rows(dir, 'stop_times.txt')) {
+    const t = raw.get(r.trip_id);
+    if (!t || !(r.departure_time || r.arrival_time)) continue;
+    if (r.pickup_type === '1' && r.drop_off_type === '1') continue;
+    t.calls.push([+r.stop_sequence, r.stop_id, minutes(r.arrival_time || r.departure_time), minutes(r.departure_time || r.arrival_time)]);
+  }
+  const places = new Map();
+  for (const r of rows(dir, 'stops.txt')) places.set(r.stop_id, r);
+  const stopOf = new Map();
+  const stopAt = (id, line) => {
+    const bus = lines[line].kind === KIND.bus;
+    const known = `${id}|${bus ? '' : line}`;
+    let s = stopOf.get(known);
+    if (s !== undefined) return s;
+    const r = places.get(id);
+    if (!r || (f.drop && new RegExp(f.drop, 'i').test(r.stop_name))) return -1;
+    const top = (r.parent_station && places.get(r.parent_station)) || r;
+    // "Hbf" for what its platforms call "Stuttgart Hbf"
+    const [own, its] = [r.stop_name, top.stop_name].map((n) => n.replace('Hauptbahnhof', 'Hbf'));
+    const whole = own.length > its.length && own.endsWith(its);
+    const at = station(...(whole ? both(id, r.stop_name) : both(top.stop_id, top.stop_name || r.stop_name)), +top.stop_lat || +r.stop_lat, +top.stop_lon || +r.stop_lon);
+    if (!bus) stations[at].kind = 0;
+    // Trains: one stop for a line at a station, not one for each platform
+    const key = bus ? known : `${at}/${line}`;
+    s = stopOf.get(key);
+    if (s !== undefined) { stopOf.set(known, s); return s; }
+    s = stops.length;
+    stopOf.set(known, s);
+    stops.push({ station: at, line: bus ? 0xffff : line, lat: +r.stop_lat, lon: +r.stop_lon, code: bus ? (r.platform_code ?? '').slice(0, 6) : '' });
+    stopOf.set(key, s);
+    return s;
+  };
+  const often = new Map();
+  for (const r of rows(dir, 'frequencies.txt')) {
+    if (!often.has(r.trip_id)) often.set(r.trip_id, []);
+    often.get(r.trip_id).push([minutes(r.start_time), minutes(r.end_time), Math.max(1, +r.headway_secs / 60)]);
+  }
+  const seen = new Set();
+  let n = 0;
+  let dropped = 0;
+  for (const [id, t] of raw) {
+    t.calls.sort((a, b) => a[0] - b[0]);
+    const out = { service: t.service, stops: [], arr: [], dep: [], joints: [], segs: [] };
+    let clock = 0;
+    for (const [, stop, arr, dep] of t.calls) {
+      const s = stopAt(stop, t.line);
+      if (s < 0 || s === out.stops.at(-1)) continue;
+      out.stops.push(s);
+      out.arr.push(Math.max(clock, arr));
+      out.dep.push((clock = Math.max(clock, arr, dep)));
+    }
+    raw.set(id, null);
+    if (out.stops.length < 2) continue;
+    if (out.arr.some((a, i) => i && a - out.dep[i - 1] > 255) || out.dep.some((d, i) => d - out.arr[i] > 255)) { dropped++; continue; }
+    const last = stations[stops[out.stops.at(-1)].station];
+    // Codes that mean something to the railway only: the last stop says where it goes
+    const sign = t.sign && !(f.codes && new RegExp(f.codes).test(t.sign)) ? both(t.sign, t.sign).map((s) => change(s, f.signs)) : null;
+    out.segs.push([t.line, t.type, sign ? text(...sign) : last.name]);
+    const runs = often.get(id);
+    const starts = runs ? runs.flatMap(([from, to, gap]) => Array.from({ length: Math.ceil((to - from) / gap) }, (_, i) => Math.round(from + i * gap))) : [out.dep[0]];
+    for (const at of starts) {
+      const by = at - out.dep[0];
+      const trip = by ? { ...out, arr: out.arr.map((x) => x + by), dep: out.dep.map((x) => x + by) } : out;
+      // The same run listed twice (each operator's own copy)
+      const key = `${trip.service}|${t.line}|${at}|${trip.arr.at(-1)}|${trip.stops.join(',')}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      trips.push(trip);
+      n++;
+    }
+  }
+  console.log(f.id, 'trips', n, 'dropped', dropped);
+}
+
+if (generic) for (const f of region.feeds) feed(path.join(railDir, f.id), f);
+else {
+  rail(railDir);
+  if (busDir && busDir !== '-') bus(busDir);
+}
 
 // ---------- patterns: trips that call at the same stops of the same lines ----------
 
@@ -283,7 +493,7 @@ const segIndex = new Map();
 const segs = [];
 for (const p of patterns.values()) {
   patStops.push(stopList.length);
-  stopList.push(...p.stops);
+  for (const x of p.stops) stopList.push(x);
   jointOff.push(jointList.length);
   jointList.push(...p.joints);
   patTrips.push(tripStart.length);
@@ -379,7 +589,7 @@ if (exitFile) {
 const head = {
   version: VERSION,
   made: new Date().toISOString().slice(0, 10),
-  region: 'kanto',
+  region: region?.id ?? 'kanto',
   strings: table,
   lines: lines.map((l) => [l.name, l.code, l.color, l.kind]),
   types: types.map((t) => [t.name, t.paid]),
@@ -414,9 +624,9 @@ put('stopList', Uint16Array, stopList);
 put('jointList', Uint16Array, jointList);
 put('tripStart', Uint16Array, tripStart);
 put('tripProf', Uint16Array, tripProf);
-put('tripSegs', Uint16Array, tripSegs);
+put('tripSegs', segs.length > 65535 ? Uint32Array : Uint16Array, tripSegs);
 put('footTo', Uint16Array, footTo);
-put('tripService', Uint8Array, tripService);
+put('tripService', services.length > 255 ? Uint16Array : Uint8Array, tripService);
 put('prof', Uint8Array, prof);
 put('footMin', Uint8Array, footMin);
 

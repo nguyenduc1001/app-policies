@@ -12,3 +12,5 @@ The apps' code lives in their own private repositories; `renewly/privacy/` is co
 ## transit
 
 `transit/kanto-1.bin` is the timetable Nearly-Đ's route finder reads, rebuilt every Monday by `.github/workflows/transit.yml` (`tools/transit/update.sh`). Sources: Kantō rail from [Mini Tokyo 3D](https://github.com/nagix/mini-tokyo-3d) (MIT, © Akihiko Kusanagi) as GTFS by [Mikołaj Kuranowski](https://github.com/MKuranowski/TokyoGTFS); Toei Bus from the [Public Transportation Open Data Center](https://www.odpt.org/) (CC BY 4.0); station exits © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
+
+The other areas (`transit/<id>-1.bin`) are packed from the operators' GTFS files listed, with their licenses, in `tools/transit/regions.json`, and renewed every three weeks by `tools/transit/regions.mjs`. `transit/index.json` is the list the app reads.
