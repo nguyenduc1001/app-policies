@@ -66,7 +66,7 @@ module.exports = {
         },
         {
           id: 'settings', title: 'Country, language and appearance', img: 'settings',
-          body: ['In **Settings** choose the country you live in (for holidays and procedures), the app language, light or dark mode, the app color and what Home shows.', 'The app is free thanks to ads. In **Settings → Ads** you can remove them with a monthly subscription.'],
+          body: ['In **Settings** choose the country you live in (for holidays and procedures), the app language, light or dark mode, the app color and what Home shows.', '**Style** turns the whole app into a manga page, and **Bottom bar** lets the bar float or sit along the bottom edge. The header shows short facts that matter now, such as the weather, a bill that is due or the exchange rate; tap one to open it, or turn them off with **Facts on the header**.', 'The app is free thanks to ads. In **Settings → Ads** you can remove them with a monthly subscription.'],
         },
       ],
     },
@@ -127,7 +127,7 @@ module.exports = {
         },
         {
           id: 'settings', title: 'Quốc gia, ngôn ngữ và giao diện', img: 'settings',
-          body: ['Trong **Cài đặt**, chọn quốc gia đang sống (để có ngày lễ và thủ tục phù hợp), ngôn ngữ, giao diện sáng/tối, màu app và những gì hiện ở Trang chủ.', 'App miễn phí nhờ quảng cáo. Trong **Cài đặt → Quảng cáo** có thể bỏ quảng cáo bằng gói đăng ký hằng tháng.'],
+          body: ['Trong **Cài đặt**, chọn quốc gia đang sống (để có ngày lễ và thủ tục phù hợp), ngôn ngữ, giao diện sáng/tối, màu app và những gì hiện ở Trang chủ.', '**Kiểu giao diện** biến cả app thành trang truyện manga, **Thanh dock** chọn dock nổi hoặc liền đáy. Đầu trang hiện thông tin đang cần như thời tiết, hoá đơn tới hạn, tỷ giá: chạm để mở, hoặc tắt ở **Thông tin trên header**.', 'App miễn phí nhờ quảng cáo. Trong **Cài đặt → Quảng cáo** có thể bỏ quảng cáo bằng gói đăng ký hằng tháng.'],
         },
       ],
     },
@@ -188,7 +188,7 @@ module.exports = {
         },
         {
           id: 'settings', title: '国・言語・外観', img: 'settings',
-          body: ['「**設定**」では、住んでいる国 (祝日や手続きに使います)、表示言語、ライト／ダーク、アプリの色、ホームに表示する内容を選べます。', 'アプリは広告によって無料で提供しています。「**設定 → 広告**」から、月額プランで広告を非表示にできます。'],
+          body: ['「**設定**」では、住んでいる国 (祝日や手続きに使います)、表示言語、ライト／ダーク、アプリの色、ホームに表示する内容を選べます。', '「**スタイル**」でアプリ全体をマンガのページに、「**下のメニュー**」で浮かせるか下端にぴったりかを選べます。画面の上には、天気・支払い期限・為替など今知りたい情報が出ます。タップで開き、「**ヘッダーに情報を表示**」でオフにできます。', 'アプリは広告によって無料で提供しています。「**設定 → 広告**」から、月額プランで広告を非表示にできます。'],
         },
       ],
     },
