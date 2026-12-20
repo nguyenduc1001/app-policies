@@ -20,6 +20,12 @@ module.exports = {
           tips: ['Tap the tab you are on to fold or unfold the panel and see more of the map.'],
         },
         {
+          id: 'companion', title: 'Your companion on the map', badge: 'NEW',
+          body: ['A companion on the **Map** tab tells you what matters now: who is on the way, who has arrived, unread messages, a paused share, or the train to catch.'],
+          steps: ['Tap the character or the bubble for the next message, and the button below it to act on it, for example **See on the map**.', 'Tap the character’s name to choose between Mai, Sora, Takumi and Gen.', 'Prefer an empty map? Choose **Hide the characters** in the same window.'],
+          tips: ['Change the look in **Settings → App → Appearance**: light, dark or the same as the phone, and the **App color**.'],
+        },
+        {
           id: 'timer', title: 'Safety timer', img: 'timer',
           body: ['Walking home late or meeting someone new? Start a timer. If you do not tap **I’m OK** before it runs out, the group is alerted with your location.'],
         },
@@ -72,6 +78,12 @@ module.exports = {
           steps: ['Tap **Add a place where you are now**, or **Pick on the map**.', 'Choose a name, an icon and a radius (100 m to 500 m).'],
         },
         {
+          id: 'widget', title: 'Home screen widget', badge: 'NEW',
+          body: ['See where your group is without opening the app: up to three people, each with the place or the distance and the time of their last update.'],
+          steps: ['**iPhone**: touch and hold an empty part of the Home Screen, tap **Edit** (or **+**), search for Nearly-Đ and choose small or medium.', '**Android**: touch and hold the home screen, tap **Widgets** and drag Nearly-Đ (4×2) to the home screen.', 'Tap the widget to open the app.'],
+          tips: ['The widget shows the group you opened last, as it was when the app last updated.', 'Anyone who can see your screen can read the widget, also when App lock is on.'],
+        },
+        {
           id: 'updates', title: 'Location updates and battery', img: 'updates',
           body: ['Choose how often your location is updated: **Live**, **Balanced**, **Battery saver** or **Ultra saver**.', 'Turn on **Share while the app is closed** so arrivals and departures work in the background. The phone asks for location access “Allow all the time”.'],
           tips: ['**Settings → App → Security → App lock**: ask for your fingerprint, face or screen lock when Nearly-Đ opens. Sharing, station alarms and SOS keep working while it is locked.', 'To delete your account and all its data: **Settings → App → Account → Delete account**.'],
@@ -87,6 +99,12 @@ module.exports = {
           body: ['Tab **Bản đồ** hiện các thành viên trong nhóm, lời nhắn mới nhất và các lần đến/rời gần đây. Đổi nhóm bằng các bong bóng ở trên cùng.'],
           steps: ['**Đã đến nơi**: báo cho nhóm là bạn đã tới.', '**SOS**: gửi vị trí của bạn cho mọi người trong nhóm, kể cả khi đang tạm dừng chia sẻ.', 'Chạm vào một người trên bản đồ để xem đường đi hoặc mức pin.'],
           tips: ['Chạm lại vào tab đang mở để thu gọn hoặc mở bảng, xem bản đồ rộng hơn.'],
+        },
+        {
+          id: 'companion', title: 'Người đồng hành trên bản đồ', badge: 'MỚI',
+          body: ['Nhân vật ở tab **Bản đồ** nói điều cần biết lúc đó: ai đang trên đường, ai vừa tới, tin nhắn chưa đọc, đang tạm dừng chia sẻ, hay chuyến tàu cần bắt.'],
+          steps: ['Chạm vào nhân vật hoặc bong bóng để xem câu tiếp, bấm nút bên dưới để làm ngay, ví dụ **Xem trên bản đồ**.', 'Chạm vào tên nhân vật để chọn Mai, Sora, Takumi hoặc Ông Gen.', 'Muốn bản đồ trống: chọn **Không hiện nhân vật** trong cùng cửa sổ đó.'],
+          tips: ['Đổi giao diện ở **Cài đặt → Ứng dụng → Giao diện**: sáng, tối hoặc theo máy, và **Màu ứng dụng**.'],
         },
         {
           id: 'timer', title: 'Hẹn giờ an toàn', img: 'timer',
@@ -141,6 +159,12 @@ module.exports = {
           steps: ['Bấm **Thêm địa điểm tại vị trí hiện tại của bạn**, hoặc **Chọn trên bản đồ**.', 'Đặt tên, chọn biểu tượng và bán kính (100 m đến 500 m).'],
         },
         {
+          id: 'widget', title: 'Widget ở màn hình chính', badge: 'MỚI',
+          body: ['Xem cả nhóm đang ở đâu mà không cần mở app: tối đa ba người, kèm địa điểm hoặc khoảng cách và giờ cập nhật gần nhất.'],
+          steps: ['**iPhone**: nhấn giữ chỗ trống trên màn hình chính, bấm **Sửa** (hoặc **+**), tìm Nearly-Đ rồi chọn cỡ nhỏ hoặc vừa.', '**Android**: nhấn giữ màn hình chính, bấm **Tiện ích** rồi kéo Nearly-Đ (4×2) ra màn hình.', 'Chạm vào widget để mở app.'],
+          tips: ['Widget hiện nhóm bạn mở gần nhất, theo lần app cập nhật cuối.', 'Ai nhìn thấy màn hình cũng đọc được widget, kể cả khi đã bật Khóa ứng dụng.'],
+        },
+        {
           id: 'updates', title: 'Cập nhật vị trí và pin', img: 'updates',
           body: ['Chọn mức cập nhật vị trí: **Trực tiếp**, **Cân bằng**, **Tiết kiệm pin** hoặc **Siêu tiết kiệm**.', 'Bật **Chia sẻ cả khi đóng app** để báo đến/rời chạy cả khi app đóng. Điện thoại sẽ hỏi quyền vị trí “Luôn cho phép”.'],
           tips: ['**Cài đặt → Ứng dụng → Bảo mật → Khóa ứng dụng**: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Nearly-Đ. Chia sẻ vị trí, báo ga và SOS vẫn chạy khi khóa.', 'Xóa tài khoản và toàn bộ dữ liệu: **Cài đặt → Ứng dụng → Tài khoản → Xoá tài khoản**.'],
@@ -156,6 +180,12 @@ module.exports = {
           body: ['「**マップ**」タブには、グループのメンバー、最新のメッセージ、最近の到着・出発が表示されます。上の吹き出しでグループを切り替えます。'],
           steps: ['「**着いたよ**」: 到着したことをグループに知らせます。', '「**SOS**」: 共有を一時停止していても、あなたの位置をグループ全員に送ります。', '地図上の人を押すと、道順や電池残量を確認できます。'],
           tips: ['表示中のタブをもう一度押すと、パネルを畳んだり開いたりできます。'],
+        },
+        {
+          id: 'companion', title: '地図の上の見守り役', badge: 'NEW',
+          body: ['「**マップ**」タブのキャラクターが、移動中の人、到着した人、未読メッセージ、共有の一時停止、乗る電車など、いま大事なことを教えてくれます。'],
+          steps: ['キャラクターか吹き出しを押すと次のひとことへ。下のボタン (「**地図で見る**」など) ですぐ操作できます。', '名前を押すと、マイ・ソラ・タクミ・ゲンから選べます。', '地図だけにしたいときは、同じ画面で「**キャラクターを表示しない**」を選びます。'],
+          tips: ['「**設定 → アプリ → 外観**」で、ライト・ダーク・自動と「**アプリの色**」を変えられます。'],
         },
         {
           id: 'timer', title: '安全タイマー', img: 'timer',
@@ -208,6 +238,12 @@ module.exports = {
           id: 'places', title: '場所と到着のお知らせ', img: 'places',
           body: ['自宅・学校・職場など、グループの場所を登録します。誰かが着いたり出発したりすると、アプリを閉じていてもグループに知らせます。'],
           steps: ['「**今いる場所を追加**」または「**地図で選ぶ**」を押します。', '名前・アイコン・半径 (100 m〜500 m) を選びます。'],
+        },
+        {
+          id: 'widget', title: 'ホーム画面のウィジェット', badge: 'NEW',
+          body: ['アプリを開かなくても、グループのみんながどこにいるかわかります。3 人まで、場所または距離と、最後に更新した時刻を表示します。'],
+          steps: ['**iPhone**: ホーム画面の空いている所を長押しし、「**編集**」(または「**＋**」) から Nearly-Đ を探して、小か中を選びます。', '**Android**: ホーム画面を長押しして「**ウィジェット**」から Nearly-Đ (4×2) を置きます。', 'ウィジェットを押すとアプリが開きます。'],
+          tips: ['最後に開いたグループの、アプリが最後に更新したときの様子を表示します。', '「アプリのロック」をオンにしていても、ウィジェットは画面を見た人に見えます。'],
         },
         {
           id: 'updates', title: '位置情報の更新と電池', img: 'updates',

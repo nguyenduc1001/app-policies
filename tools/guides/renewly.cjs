@@ -32,7 +32,7 @@ module.exports = {
         {
           id: 'add', title: 'Adding an item', img: 'add',
           body: ['Tap the green **+** in the middle of the bottom bar and choose what to track: residence card, visa, passport, My Number card, driver’s license, insurance, car inspection (shaken), lease, health check-up, pets and more.'],
-          steps: ['**Scan a card to fill in**: photograph a residence card, passport or license. The type and expiry date are read on your phone; nothing is uploaded.', '**Add yearly deadlines in one tap**: add recurring dates such as tax and insurance payments at once.', 'Or pick a type and enter the expiry date yourself.'],
+          steps: ['**Scan a card to fill in**: photograph a residence card, passport or license, and also a car inspection certificate, insurance policy, lease, tax bill, signature certificate or payment card. The type and expiry date are read on your phone; nothing is uploaded. Compare the date with the photo before you save.', '**Add yearly deadlines in one tap**: add recurring dates such as tax and insurance payments at once.', 'Or pick a type and enter the expiry date yourself.'],
         },
         {
           id: 'detail', title: 'Renewal progress and checklist', img: 'detail',
@@ -52,6 +52,12 @@ module.exports = {
           id: 'notifications', title: 'Reminders, notifications and app lock', img: 'notify',
           body: ['Each item reminds you several times before it expires (for example 90, 30 and 7 days before). Change this in the item.'],
           steps: ['In **Settings → Notifications**, turn on notifications and choose the reminder time.', '**Morning summary every day** and **Weekly summary on Monday mornings** give a short overview.', '**Add to my calendar** puts expiry dates into your phone’s calendar.', '**Security → App lock**: ask for your fingerprint, face or screen lock when Renewly-Đ opens, to keep passport and residence card photos private.'],
+        },
+        {
+          id: 'widget', title: 'Home screen widgets', img: 'widget', wide: true, badge: 'NEW',
+          body: ['Your next deadline on the home screen, without opening the app. The companion says what matters now, and the widget also shows the weather, the next bin day and a bill that is due soon.'],
+          steps: ['**iPhone**: touch and hold an empty part of the Home Screen, tap **Edit** (or **+**), search for Renewly-Đ and choose small, medium or large.', '**Android**: touch and hold the home screen, tap **Widgets**, find Renewly-Đ and choose the small (2×2) or wide (4×2) one. Make it taller to list more items.', 'Tap the widget to open what it is about.'],
+          tips: ['The widget looks ahead by itself for about a week. Open the app now and then to keep it fresh.', 'Anyone who can see your screen can read the widget, also when App lock is on. Remove it if you prefer to keep your documents private.'],
         },
         {
           id: 'family', title: 'Family members', img: 'family',
@@ -93,7 +99,7 @@ module.exports = {
         {
           id: 'add', title: 'Thêm giấy tờ', img: 'add',
           body: ['Bấm nút **+** màu xanh ở giữa thanh dưới rồi chọn loại cần theo dõi: thẻ cư trú, visa, hộ chiếu, thẻ My Number, bằng lái, bảo hiểm, đăng kiểm xe (shaken), hợp đồng thuê nhà, khám sức khỏe, thú cưng…'],
-          steps: ['**Chụp thẻ để tự điền**: chụp thẻ cư trú, hộ chiếu hoặc bằng lái. Loại giấy tờ và ngày hết hạn được đọc ngay trên máy, không tải ảnh lên đâu cả.', '**Thêm nhanh các hạn hằng năm**: thêm một lần các hạn lặp lại như đóng thuế, bảo hiểm.', 'Hoặc chọn loại giấy tờ và tự nhập ngày hết hạn.'],
+          steps: ['**Chụp thẻ để tự điền**: chụp thẻ cư trú, hộ chiếu, bằng lái, và cả giấy đăng kiểm xe, hợp đồng bảo hiểm, hợp đồng thuê nhà, giấy báo thuế, chứng thư chữ ký số hay thẻ thanh toán. Loại giấy tờ và ngày hết hạn được đọc ngay trên máy, không tải ảnh lên đâu cả. Hãy so ngày với ảnh trước khi lưu.', '**Thêm nhanh các hạn hằng năm**: thêm một lần các hạn lặp lại như đóng thuế, bảo hiểm.', 'Hoặc chọn loại giấy tờ và tự nhập ngày hết hạn.'],
         },
         {
           id: 'detail', title: 'Tiến độ và checklist thủ tục', img: 'detail',
@@ -113,6 +119,12 @@ module.exports = {
           id: 'notifications', title: 'Nhắc hạn, thông báo và khóa ứng dụng', img: 'notify',
           body: ['Mỗi mục nhắc nhiều lần trước khi hết hạn (ví dụ trước 90, 30 và 7 ngày). Có thể đổi trong từng mục.'],
           steps: ['Trong **Cài đặt → Thông báo**, bật thông báo và chọn giờ nhắc.', '**Tóm tắt buổi sáng mỗi ngày** và **Tóm tắt tuần vào sáng thứ Hai** cho bạn cái nhìn nhanh.', '**Đồng bộ vào lịch** thêm ngày hết hạn vào lịch của điện thoại.', '**Bảo mật → Khóa ứng dụng**: yêu cầu vân tay, khuôn mặt hoặc mã khóa màn hình khi mở Renewly-Đ, để giữ riêng tư ảnh hộ chiếu và thẻ cư trú.'],
+        },
+        {
+          id: 'widget', title: 'Widget ở màn hình chính', img: 'widget', wide: true, badge: 'MỚI',
+          body: ['Xem hạn gần nhất ngay trên màn hình chính, không cần mở app. Nhân vật đồng hành nói điều quan trọng lúc đó; widget còn hiện thời tiết, lịch đổ rác và hóa đơn sắp đến hạn.'],
+          steps: ['**iPhone**: nhấn giữ chỗ trống trên màn hình chính, bấm **Sửa** (hoặc **+**), tìm Renewly-Đ rồi chọn cỡ nhỏ, vừa hoặc lớn.', '**Android**: nhấn giữ màn hình chính, bấm **Tiện ích**, tìm Renewly-Đ rồi chọn cỡ nhỏ (2×2) hoặc ngang (4×2). Kéo cao thêm để hiện nhiều mục hơn.', 'Chạm vào widget để mở đúng phần đang được nhắc.'],
+          tips: ['Widget tự tính trước cho khoảng một tuần. Thỉnh thoảng hãy mở app để cập nhật.', 'Ai nhìn thấy màn hình cũng đọc được widget, kể cả khi đã bật Khóa ứng dụng. Nếu muốn giữ kín, hãy gỡ widget.'],
         },
         {
           id: 'family', title: 'Thành viên gia đình', img: 'family',
@@ -154,7 +166,7 @@ module.exports = {
         {
           id: 'add', title: '書類を登録する', img: 'add',
           body: ['下のバーの真ん中にある緑の「**＋**」を押し、管理したいものを選びます。在留カード、ビザ、パスポート、マイナンバーカード、運転免許証、保険、車検、賃貸契約、健康診断、ペットなど。'],
-          steps: ['「**カードを撮影して自動入力**」: 在留カード・パスポート・免許証を撮影すると、種類と有効期限を端末内で読み取ります。画像はアップロードされません。', '「**毎年の期限をまとめて追加**」: 税金や保険の支払いなど、毎年の期限を一度に追加します。', '種類を選んで、期限を手で入力することもできます。'],
+          steps: ['「**カードを撮影して自動入力**」: 在留カード・パスポート・免許証のほか、車検証、保険証券、賃貸契約書、税金の納付書、電子証明書、支払い用カードを撮影すると、種類と有効期限を端末内で読み取ります。画像はアップロードされません。保存の前に、期限を写真と見比べてください。', '「**毎年の期限をまとめて追加**」: 税金や保険の支払いなど、毎年の期限を一度に追加します。', '種類を選んで、期限を手で入力することもできます。'],
         },
         {
           id: 'detail', title: '更新の進み具合とチェックリスト', img: 'detail',
@@ -174,6 +186,12 @@ module.exports = {
           id: 'notifications', title: '期限のお知らせ・アプリのロック', img: 'notify',
           body: ['書類ごとに、期限の前に何回かお知らせします (例: 90 日前・30 日前・7 日前)。書類の画面で変更できます。'],
           steps: ['「**設定 → 通知**」で通知をオンにし、通知時刻を選びます。', '「**毎朝のまとめ**」と「**月曜朝に今週のまとめ**」で、予定を短く確認できます。', '「**カレンダーに追加**」をオンにすると、期限をスマホのカレンダーに入れます。', '「**セキュリティ → アプリのロック**」をオンにすると、Renewly-Đ を開くときに指紋・顔認証・画面ロックを求め、パスポートや在留カードの写真を守ります。'],
+        },
+        {
+          id: 'widget', title: 'ホーム画面のウィジェット', img: 'widget', wide: true, badge: 'NEW',
+          body: ['アプリを開かなくても、いちばん近い期限がホーム画面でわかります。パートナーがいま大事なことを伝え、天気・次のごみの日・もうすぐの支払いも表示します。'],
+          steps: ['**iPhone**: ホーム画面の空いている所を長押しし、「**編集**」(または「**＋**」) から Renewly-Đ を探して、小・中・大を選びます。', '**Android**: ホーム画面を長押しして「**ウィジェット**」から Renewly-Đ を探し、小 (2×2) か横長 (4×2) を選びます。縦に伸ばすと、表示する件数が増えます。', 'ウィジェットを押すと、その内容の画面が開きます。'],
+          tips: ['ウィジェットは約 1 週間先まで自動で切り替わります。ときどきアプリを開くと、最新の内容になります。', '「アプリのロック」をオンにしていても、ウィジェットは画面を見た人に見えます。見せたくないときはウィジェットを外してください。'],
         },
         {
           id: 'family', title: '家族', img: 'family',

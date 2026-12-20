@@ -21,7 +21,8 @@ module.exports = {
           "steps": [
             "Tap **Taken** next to a dose when you take it.",
             "The chart at the bottom shows how many doses you took in the last 7 days.",
-            "The menu at the bottom of the screen switches between **Home**, **Medications**, **Timeline**, **Health** and **My page**."
+            "The menu at the bottom switches between **Home**, **Medications**, **Timeline** and **Health**. The button in the middle, **Menu**, opens every other feature, with a search box.",
+            "Want other buttons at the bottom? Open **Menu** and tap **Change what is in the dock**."
           ],
           "tips": [
             "Tap the round photo at the top right for your basic info, My page, Settings and to switch to a family member. The bell shows your notifications.",
@@ -29,11 +30,44 @@ module.exports = {
           ]
         },
         {
+          "id": "companion",
+          "title": "Your companion",
+          "img": "companion",
+          "badge": "NEW",
+          "body": [
+            "A companion watches over your day. From the records on your phone it says the most useful thing right now: a dose that is due, tomorrow’s appointment, an interaction to ask about, or an umbrella when rain is coming."
+          ],
+          "steps": [
+            "On **Home** the companion greets you in the card at the top. On the other screens it floats at the edge: tap it to open the bubble.",
+            "Use the arrows in the bubble for the next or previous message. The number shows how many are waiting, and **All notifications** opens the full list.",
+            "**Switch** changes to another companion: Yui, Kenji, Aoi or Haru. **Hide for 1 hour** gives you a free screen for a while.",
+            "To turn it off, choose **Off** in **Settings → Companion**."
+          ],
+          "tips": [
+            "What it says is decided on your device from your own records; nothing is sent."
+          ]
+        },
+        {
+          "id": "weather",
+          "title": "Weather and umbrella reminder",
+          "img": "weather",
+          "badge": "NEW",
+          "body": [
+            "Choose a place and the app shows the weather and temperature at the top, so you can see at a glance what a visit to the clinic will be like. Your companion reminds you to take an umbrella when rain is coming."
+          ],
+          "steps": [
+            "Open **Settings → Weather**.",
+            "Search for your town under **Choose a place**, or use **Current location**.",
+            "Tap the weather at the top of the screen to see more."
+          ],
+          "tips": [
+            "Only the place is sent to the forecast service (your current location is rounded to about 10 km). Choose **Off** to stop."
+          ]
+        },
+        {
           "id": "applock",
           "title": "App lock (Face ID / fingerprint)",
           "img": "applock",
-          "badge": "NEW",
-          "highlight": true,
           "body": [
             "Your medicines and health records are private. With **App lock** on, the app asks for **Face ID, Touch ID or your fingerprint** (or the device passcode / PIN) every time it opens, and again when you come back after more than 30 seconds in another app."
           ],
@@ -70,22 +104,24 @@ module.exports = {
           "title": "Scanning a prescription",
           "img": "scan",
           "body": [
-            "Most Japanese pharmacies print a QR code (JAHIS) on the drug information sheet. Scanning it records every medicine exactly."
+            "Most Japanese pharmacies print a QR code (JAHIS) on the drug information sheet. Scanning it records every medicine exactly.",
+            "No QR code is needed either: photograph a **prescription, notebook sticker, medicine sheet or medicine bag** and every medicine written on it is filled in at once."
           ],
           "steps": [
             "Tap **Scan QR code** and point the camera at the code, or pick a photo.",
-            "No QR code? Use **Read a medicine sticker**: the text is read on your device to fill in the name, dose, directions and days.",
+            "No QR code? Use **Read a medicine sticker**: the text is read on your device to fill in the name, dose, directions and days of all the medicines.",
+            "Each name is checked against the official list of prescription drugs. A name that is not in the list is marked, with suggestions you can tap.",
             "Compare each medicine with the photo, correct anything that is wrong, then save."
           ],
           "tips": [
-            "Use a bright place and hold the paper flat. Scan one sheet at a time."
-          ]
+            "Use a bright place, hold the paper flat and fill the screen with it. Photograph one sheet at a time, even when it lists several medicines."
+          ],
+          "badge": "NEW"
         },
         {
           "id": "otc",
           "title": "Photograph an OTC medicine box",
           "img": "otc",
-          "badge": "NEW",
           "body": [
             "When you record a medicine you bought at a drugstore (**Medications → OTC**), take a photo of the box: the app reads the **product name, maker and category** (e.g. 第1類医薬品) and fills them in."
           ],
@@ -102,7 +138,6 @@ module.exports = {
           "id": "photos",
           "title": "Photos kept with your records",
           "img": "photos",
-          "badge": "NEW",
           "body": [
             "The photo you used for scanning (prescription, drug information sheet, medicine sticker, the photo of a QR code, an OTC box) is saved with that record, so you can check the original later."
           ],
@@ -129,6 +164,26 @@ module.exports = {
           ]
         },
         {
+          "id": "widget",
+          "title": "Home screen widgets (iPhone and iPad)",
+          "img": "widget",
+          "badge": "NEW",
+          "wide": true,
+          "highlight": true,
+          "body": [
+            "See your next dose without opening the app. When it is time, tap **Took it** on the widget and the dose is recorded."
+          ],
+          "steps": [
+            "Touch and hold an empty part of the Home Screen, tap **Edit** (or **+**) and add a widget.",
+            "Search for お薬手帳 PHR and choose the small size (next dose) or the medium size (your companion’s message, latest blood pressure and weight, next appointment).",
+            "On the Lock Screen, touch and hold, tap **Customize** and add the small widget to see the next dose there."
+          ],
+          "tips": [
+            "The **Took it** button needs iOS 17 or later. On earlier versions, tap the widget to open the app.",
+            "Anyone who can see your screen can read the widget, also when App lock is on. Remove it if you prefer to keep your medicines private."
+          ]
+        },
+        {
           "id": "interactions",
           "title": "Interaction check",
           "img": "interactions",
@@ -152,7 +207,6 @@ module.exports = {
             "Filter by kind: **All**, **Visits & illness**, **Medicines**, **Tests**, **Vaccinations**, **Health notes**, **Health checkup**.",
             "Tap a record to open it in **Medical records** and edit it. The trash icon deletes it (you can restore it from the Trash)."
           ],
-          "badge": "NEW",
           "tips": [
             "Health notes are a quick way to write down how you feel and your symptoms on a given day. Showing them to your doctor makes it easier to explain how things have changed."
           ]
@@ -177,7 +231,6 @@ module.exports = {
           "id": "mypage",
           "title": "My page",
           "img": "profile",
-          "badge": "NEW",
           "body": [
             "**My page** shows your photo, name, age and blood type, with buttons for the rest of the app."
           ],
@@ -226,7 +279,6 @@ module.exports = {
           "id": "boshi",
           "title": "Maternal & child handbook",
           "img": "boshi",
-          "badge": "NEW",
           "body": [
             "Children who have not yet started school, and anyone who is pregnant, get a **Maternal & child handbook** (母子手帳) under **My page → Maternal & child handbook**. Keep the important parts of the paper handbook on your phone as well."
           ],
@@ -243,7 +295,6 @@ module.exports = {
           "id": "aids",
           "title": "Medical subsidy cards",
           "img": "aids",
-          "badge": "NEW",
           "body": [
             "Keep the numbers, validity and photos of **medical subsidy cards** (医療証・受給者証) for children’s medical costs, single parents, severe disabilities, designated intractable diseases and more, under **My page → Subsidy card**."
           ],
@@ -270,7 +321,8 @@ module.exports = {
           "img": "settings",
           "body": [
             "Open **Settings** from My page (or from the round photo at the top right). It is grouped into **Language & region**, **Appearance**, **Home & health items**, **Notifications & widgets**, **Security & backup** and **About this app**.",
-            "You can change the display language (日本語, English, Tiếng Việt), the **date format**, text size, light or dark mode and the app colour."
+            "You can change the display language (日本語, English, Tiếng Việt), the **date format**, text size, light or dark mode and the app colour.",
+            "You can also choose the shape of the **Bottom menu** (**Floating** or **Along the edge**). Looking for something? Type it in **Search settings** at the top."
           ],
           "steps": [
             "**Backup**: export a file and keep it somewhere safe (cloud storage or a computer). If sync is on, the app first brings in the records from iCloud / Google Drive, so the file always contains everything. Restore it on a new phone.",
@@ -278,14 +330,15 @@ module.exports = {
           ],
           "tips": [
             "Sync never overwrites the cloud: it always adds the records already there before saving. Restoring only adds records; nothing on the device is removed.",
-            "Use the same sync password on every device. If you forget it, set a new one: the old cloud file is kept, not deleted."
+            "Use the same sync password on every device. If you forget it, set a new one: the old cloud file is kept, not deleted.",
+            "To remove your synced records from iCloud or Google Drive, use **Delete all cloud data**. The records on this device stay.",
+            "Finished trying the sample data? **Remove sample data** takes out only the samples; your own records stay."
           ]
         },
         {
           "id": "trash",
           "title": "Trash: restore deleted records",
           "img": "trash",
-          "badge": "NEW",
           "body": [
             "Deleted records and family members are not erased right away: they go to the **Trash**. Records deleted on your other synced devices also land here, so nothing disappears without you knowing."
           ],
@@ -314,7 +367,6 @@ module.exports = {
           "id": "desktop",
           "title": "App on a Windows or Mac computer",
           "img": "desktop",
-          "badge": "NEW",
           "wide": true,
           "body": [
             "On a computer, open okusuri-phr.com in **Chrome or Edge** and install it: click the install icon at the right of the address bar, or **Settings → Use as an app → Install the app**. It opens in its own window from the Start menu, taskbar or Dock, also offline."
@@ -333,7 +385,6 @@ module.exports = {
           "id": "android",
           "title": "Android phones",
           "os": "android",
-          "badge": "NEW",
           "body": [
             "On Android, open okusuri-phr.com in **Chrome** and tap **Install app** (or menu ⋮ → **Add to Home screen**). The app opens full screen from its icon and works offline."
           ],
@@ -362,7 +413,8 @@ module.exports = {
           "steps": [
             "Uống xong thì bấm **Đã uống** cạnh lần uống đó.",
             "Biểu đồ phía dưới cho biết bạn đã uống được bao nhiêu trong 7 ngày qua.",
-            "Thanh menu dưới cùng chuyển giữa **Trang chủ**, **Sổ thuốc**, **Lịch sử**, **Sức khỏe** và **Cá nhân**."
+            "Thanh menu dưới cùng chuyển giữa **Trang chủ**, **Sổ thuốc**, **Lịch sử** và **Sức khỏe**. Nút **Menu** ở giữa mở mọi tính năng còn lại, có ô tìm kiếm.",
+            "Muốn đặt nút khác ở thanh dưới: mở **Menu** rồi bấm **Đổi các mục ở thanh dưới**."
           ],
           "tips": [
             "Chạm vào ảnh tròn ở góc trên bên phải để xem thông tin cơ bản, mở trang Cá nhân, Cài đặt và chuyển sang người khác trong gia đình. Biểu tượng chuông là thông báo.",
@@ -370,11 +422,44 @@ module.exports = {
           ]
         },
         {
+          "id": "companion",
+          "title": "Bạn đồng hành",
+          "img": "companion",
+          "badge": "MỚI",
+          "body": [
+            "Nhân vật đồng hành để ý giúp bạn cả ngày. Dựa vào dữ liệu trên máy, nhân vật nói điều hữu ích nhất lúc đó: đến giờ uống thuốc, ngày mai có lịch khám, tương tác thuốc nên hỏi, hoặc trời sắp mưa thì nhớ mang ô."
+          ],
+          "steps": [
+            "Ở **Trang chủ**, nhân vật chào bạn trong thẻ trên cùng. Ở các trang khác, nhân vật nổi ở mép màn hình: chạm vào để mở bong bóng.",
+            "Bấm mũi tên trong bong bóng để xem câu tiếp hoặc câu trước. Con số cho biết còn bao nhiêu thông báo, **Tất cả thông báo** mở danh sách đầy đủ.",
+            "**Đổi người** để chọn Yui, Kenji, Aoi hoặc Haru. **Ẩn 1 tiếng** khi cần màn hình trống.",
+            "Muốn tắt hẳn: **Cài đặt → Bạn đồng hành**, chọn **Không dùng**."
+          ],
+          "tips": [
+            "Lời nhắn được chọn ngay trên máy từ dữ liệu của bạn, không gửi đi đâu."
+          ]
+        },
+        {
+          "id": "weather",
+          "title": "Thời tiết và nhắc mang ô",
+          "img": "weather",
+          "badge": "MỚI",
+          "body": [
+            "Chọn một địa điểm, app sẽ hiện thời tiết và nhiệt độ ở đầu trang, nhìn là biết hôm nay đi khám có mưa hay không. Trời sắp mưa thì nhân vật đồng hành nhắc bạn mang ô."
+          ],
+          "steps": [
+            "Mở **Cài đặt → Thời tiết**.",
+            "Tìm thành phố ở **Chọn địa điểm**, hoặc dùng **Vị trí hiện tại**.",
+            "Chạm vào thời tiết ở đầu trang để xem thêm."
+          ],
+          "tips": [
+            "Chỉ địa điểm được gửi tới dịch vụ dự báo (vị trí hiện tại được làm tròn khoảng 10 km). Chọn **Không dùng** để tắt."
+          ]
+        },
+        {
           "id": "applock",
           "title": "Khóa ứng dụng (Face ID / vân tay)",
           "img": "applock",
-          "badge": "MỚI",
-          "highlight": true,
           "body": [
             "Thuốc và hồ sơ sức khỏe là thông tin riêng tư. Khi bật **Khóa ứng dụng**, mỗi lần mở app sẽ yêu cầu **Face ID, Touch ID hoặc vân tay** (hoặc mật mã / PIN của máy), và yêu cầu lại khi bạn quay về sau hơn 30 giây dùng app khác."
           ],
@@ -411,22 +496,24 @@ module.exports = {
           "title": "Quét đơn thuốc",
           "img": "scan",
           "body": [
-            "Phần lớn nhà thuốc ở Nhật in mã QR (JAHIS) trên tờ hướng dẫn thuốc. Quét mã này thì mọi thuốc được lưu chính xác."
+            "Phần lớn nhà thuốc ở Nhật in mã QR (JAHIS) trên tờ hướng dẫn thuốc. Quét mã này thì mọi thuốc được lưu chính xác.",
+            "Không có mã QR cũng được: chụp **đơn thuốc, tem dán sổ thuốc, tờ hướng dẫn hoặc túi thuốc**, app sẽ điền một lần tất cả các thuốc ghi trên đó."
           ],
           "steps": [
             "Bấm **Quét mã QR** rồi đưa camera vào mã, hoặc chọn ảnh có sẵn.",
-            "Không có mã QR: dùng **Đọc tem thuốc**. Chữ được đọc ngay trên máy để điền tên, liều, cách dùng và số ngày.",
+            "Không có mã QR: dùng **Đọc tem thuốc**. Chữ được đọc ngay trên máy để điền tên, liều, cách dùng và số ngày của tất cả các thuốc.",
+            "Từng tên thuốc được đối chiếu với danh mục thuốc kê đơn chính thức. Tên không có trong danh mục sẽ được đánh dấu, kèm gợi ý để bạn chạm chọn.",
             "So từng thuốc với ảnh, sửa chỗ sai rồi lưu."
           ],
           "tips": [
-            "Chụp ở chỗ sáng, để giấy phẳng. Mỗi lần quét một tờ."
-          ]
+            "Chụp ở chỗ sáng, để giấy phẳng và đầy khung hình. Mỗi lần chụp một tờ, dù tờ đó có nhiều thuốc."
+          ],
+          "badge": "MỚI"
         },
         {
           "id": "otc",
           "title": "Chụp hộp thuốc không kê đơn",
           "img": "otc",
-          "badge": "MỚI",
           "body": [
             "Khi ghi thuốc mua ở hiệu thuốc (**Sổ thuốc → Thuốc không kê đơn**), hãy chụp hộp thuốc: app đọc **tên sản phẩm, hãng sản xuất và phân loại** (ví dụ 第1類医薬品) rồi tự điền."
           ],
@@ -443,7 +530,6 @@ module.exports = {
           "id": "photos",
           "title": "Ảnh lưu kèm hồ sơ",
           "img": "photos",
-          "badge": "MỚI",
           "body": [
             "Ảnh dùng để quét (đơn thuốc, tờ hướng dẫn, nhãn thuốc, ảnh mã QR, hộp thuốc không kê đơn) được lưu kèm hồ sơ đó, để sau này xem lại bản gốc."
           ],
@@ -470,6 +556,26 @@ module.exports = {
           ]
         },
         {
+          "id": "widget",
+          "title": "Widget ở màn hình chính (iPhone và iPad)",
+          "img": "widget",
+          "badge": "MỚI",
+          "wide": true,
+          "highlight": true,
+          "body": [
+            "Xem lần uống thuốc tiếp theo mà không cần mở app. Đến giờ, bấm **Đã uống** ngay trên widget là được ghi lại."
+          ],
+          "steps": [
+            "Nhấn giữ chỗ trống trên màn hình chính, bấm **Sửa** (hoặc **+**) rồi thêm widget.",
+            "Tìm お薬手帳 PHR và chọn cỡ nhỏ (thuốc tiếp theo) hoặc cỡ vừa (thêm lời nhắn của nhân vật, huyết áp, cân nặng mới nhất và lịch khám sắp tới).",
+            "Ở màn hình khóa: nhấn giữ, bấm **Tùy chỉnh** rồi thêm widget nhỏ để xem lần uống tiếp theo."
+          ],
+          "tips": [
+            "Nút **Đã uống** cần iOS 17 trở lên. Ở bản cũ hơn, chạm vào widget để mở app.",
+            "Ai nhìn thấy màn hình cũng đọc được widget, kể cả khi đã bật Khóa ứng dụng. Nếu muốn giữ kín, hãy gỡ widget."
+          ]
+        },
+        {
           "id": "interactions",
           "title": "Kiểm tra tương tác",
           "img": "interactions",
@@ -493,7 +599,6 @@ module.exports = {
             "Lọc theo loại: **Tất cả**, **Khám & bệnh**, **Thuốc**, **Xét nghiệm**, **Tiêm chủng**, **Ghi chú sức khoẻ**, **Khám sức khỏe**.",
             "Chạm vào một hồ sơ để mở trong **Hồ sơ y tế** và sửa. Biểu tượng thùng rác để xóa (khôi phục được từ Thùng rác)."
           ],
-          "badge": "MỚI",
           "tips": [
             "Ghi chú sức khoẻ giúp ghi nhanh tình trạng và triệu chứng trong ngày. Đưa cho bác sĩ xem khi đi khám để kể diễn biến dễ hơn."
           ]
@@ -518,7 +623,6 @@ module.exports = {
           "id": "mypage",
           "title": "Trang Cá nhân",
           "img": "profile",
-          "badge": "MỚI",
           "body": [
             "Trang **Cá nhân** hiện ảnh, tên, tuổi, nhóm máu của bạn, kèm các nút mở những phần còn lại của app."
           ],
@@ -567,7 +671,6 @@ module.exports = {
           "id": "boshi",
           "title": "Sổ mẹ và bé",
           "img": "boshi",
-          "badge": "MỚI",
           "body": [
             "Trẻ chưa vào tiểu học và người đang mang thai có **Sổ mẹ và bé** (母子手帳) trong **Cá nhân → Sổ mẹ và bé**. Lưu những phần quan trọng của sổ giấy ngay trên điện thoại."
           ],
@@ -584,7 +687,6 @@ module.exports = {
           "id": "aids",
           "title": "Thẻ trợ cấp y tế",
           "img": "aids",
-          "badge": "MỚI",
           "body": [
             "Lưu số, thời hạn và ảnh của các **thẻ trợ cấp y tế** (医療証・受給者証): trợ cấp y tế trẻ em, gia đình đơn thân, khuyết tật nặng, bệnh hiểm nghèo được chỉ định… trong **Cá nhân → Thẻ trợ cấp**."
           ],
@@ -611,7 +713,8 @@ module.exports = {
           "img": "settings",
           "body": [
             "Mở **Cài đặt** từ trang Cá nhân (hoặc từ ảnh tròn ở góc trên bên phải). Các mục được chia thành **Ngôn ngữ & khu vực**, **Hiển thị**, **Trang chủ & chỉ số sức khỏe**, **Thông báo & tiện ích**, **Bảo mật & sao lưu** và **Về ứng dụng này**.",
-            "Có thể đổi ngôn ngữ hiển thị (日本語, English, Tiếng Việt), **định dạng ngày**, cỡ chữ, giao diện sáng/tối và màu ứng dụng."
+            "Có thể đổi ngôn ngữ hiển thị (日本語, English, Tiếng Việt), **định dạng ngày**, cỡ chữ, giao diện sáng/tối và màu ứng dụng.",
+            "Có thể chọn kiểu **Thanh menu dưới** (**Nổi** hoặc **Liền đáy**). Tìm nhanh một mục bằng ô **Tìm cài đặt** ở đầu trang."
           ],
           "steps": [
             "**Sao lưu**: xuất ra file và cất ở nơi an toàn (lưu trữ đám mây hoặc máy tính). Nếu đang bật đồng bộ, app sẽ lấy dữ liệu từ iCloud / Google Drive về trước, nên file luôn có đủ mọi dữ liệu. Khôi phục file đó trên máy mới.",
@@ -619,14 +722,15 @@ module.exports = {
           ],
           "tips": [
             "Đồng bộ không bao giờ ghi đè đám mây: luôn gộp dữ liệu đang có trên đó trước khi lưu. Khôi phục chỉ thêm dữ liệu, không xóa gì trên máy.",
-            "Dùng cùng một mật khẩu đồng bộ trên mọi máy. Nếu quên, hãy đặt mật khẩu mới: tệp cũ trên đám mây vẫn được giữ lại, không bị xóa."
+            "Dùng cùng một mật khẩu đồng bộ trên mọi máy. Nếu quên, hãy đặt mật khẩu mới: tệp cũ trên đám mây vẫn được giữ lại, không bị xóa.",
+            "Muốn xóa dữ liệu đã đồng bộ khỏi iCloud hoặc Google Drive, dùng **Xóa toàn bộ dữ liệu trên đám mây**. Dữ liệu trên máy này vẫn còn.",
+            "Dùng thử xong thì bấm **Xóa dữ liệu mẫu**: chỉ dữ liệu mẫu bị xóa, dữ liệu của bạn vẫn còn."
           ]
         },
         {
           "id": "trash",
           "title": "Thùng rác: khôi phục hồ sơ đã xóa",
           "img": "trash",
-          "badge": "MỚI",
           "body": [
             "Hồ sơ và thành viên gia đình đã xóa không mất ngay mà được chuyển vào **Thùng rác**. Mục bị xóa trên các thiết bị đồng bộ khác cũng nằm ở đây, nên không có gì biến mất mà bạn không biết."
           ],
@@ -655,7 +759,6 @@ module.exports = {
           "id": "desktop",
           "title": "App trên máy tính Windows / Mac",
           "img": "desktop",
-          "badge": "MỚI",
           "wide": true,
           "body": [
             "Trên máy tính, mở okusuri-phr.com bằng **Chrome hoặc Edge** rồi cài đặt: bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc **Cài đặt → Dùng như ứng dụng → Cài ứng dụng**. App mở trong cửa sổ riêng từ menu Start, thanh tác vụ hay Dock, kể cả khi không có mạng."
@@ -674,7 +777,6 @@ module.exports = {
           "id": "android",
           "title": "Điện thoại Android",
           "os": "android",
-          "badge": "MỚI",
           "body": [
             "Trên Android, mở okusuri-phr.com bằng **Chrome** rồi bấm **Cài đặt ứng dụng** (hoặc menu ⋮ → **Thêm vào màn hình chính**). App mở toàn màn hình từ biểu tượng và dùng được khi không có mạng."
           ],
@@ -703,7 +805,8 @@ module.exports = {
           "steps": [
             "お薬を飲んだら、その回の「**飲んだ**」を押します。",
             "下のグラフで、この 7 日間に飲めた割合を確認できます。",
-            "画面の下のメニューで「**ホーム**」「**お薬手帳**」「**経過**」「**健康記録**」「**マイページ**」を切り替えます。"
+            "画面の下のメニューで「**ホーム**」「**お薬手帳**」「**経過**」「**健康記録**」を切り替えます。真ん中の「**メニュー**」で、ほかのすべての機能を開いたり探したりできます。",
+            "下に置くボタンは、「**メニュー**」の「**ドックに置くものを変える**」で選べます。"
           ],
           "tips": [
             "右上の丸い写真を押すと、基本情報・マイページ・設定と、家族の記録への切り替えが出ます。ベルのアイコンはお知らせです。",
@@ -711,11 +814,44 @@ module.exports = {
           ]
         },
         {
+          "id": "companion",
+          "title": "見守る人",
+          "img": "companion",
+          "badge": "NEW",
+          "body": [
+            "「見守る人」が毎日をいっしょに見守ります。端末の中の記録から、飲む時間のお薬、明日の通院、確認したい飲み合わせ、雨の前の傘など、いま一番役に立つことを伝えます。"
+          ],
+          "steps": [
+            "「**ホーム**」では、いちばん上のカードであいさつします。ほかの画面では端に浮かんでいます。押すと吹き出しが開きます。",
+            "吹き出しの矢印で前後のひとことへ。数字は残っているお知らせの数で、「**すべての通知**」で一覧を開けます。",
+            "「**交代**」で、ユイ・ケンジ・アオイ・ハルから選べます。画面を広く使いたいときは「**1 時間隠れる**」を押します。",
+            "使わないときは「**設定 → 見守る人**」で「**出さない**」を選びます。"
+          ],
+          "tips": [
+            "ひとことは端末の中の記録だけで決まります。どこにも送りません。"
+          ]
+        },
+        {
+          "id": "weather",
+          "title": "天気と傘のお知らせ",
+          "img": "weather",
+          "badge": "NEW",
+          "body": [
+            "場所を決めると、画面の上に天気と気温が出ます。通院の日の天気もひと目でわかり、雨になりそうなときは見守る人が傘をお知らせします。"
+          ],
+          "steps": [
+            "「**設定 → 天気**」を開きます。",
+            "「**場所を選ぶ**」で町の名前を探すか、「**現在地**」を使います。",
+            "画面の上の天気を押すと、くわしく見られます。"
+          ],
+          "tips": [
+            "天気予報サービスに送るのは場所だけです (現在地は約 10 km に丸めます)。「**出さない**」でいつでも止められます。"
+          ]
+        },
+        {
           "id": "applock",
           "title": "アプリのロック (Face ID・指紋)",
           "img": "applock",
-          "badge": "NEW",
-          "highlight": true,
           "body": [
             "お薬や健康の記録は大切な個人情報です。「**アプリのロック**」をオンにすると、開くたびに **Face ID・Touch ID・指紋** (または端末のパスコード・PIN) で本人か確かめます。ほかのアプリを 30 秒以上使ってから戻ったときも確かめます。"
           ],
@@ -752,22 +888,24 @@ module.exports = {
           "title": "処方箋を読み取る",
           "img": "scan",
           "body": [
-            "多くの薬局では、お薬の説明書に QR コード (JAHIS) が印刷されています。読み取ると、すべてのお薬が正確に登録されます。"
+            "多くの薬局では、お薬の説明書に QR コード (JAHIS) が印刷されています。読み取ると、すべてのお薬が正確に登録されます。",
+            "QR コードがなくても大丈夫です。**処方箋・お薬手帳のシール・お薬の説明書・薬袋**を撮影すると、書かれているお薬を全部まとめて入力します。"
           ],
           "steps": [
             "「**QR コードを読み取る**」を押してカメラを向けるか、写真を選びます。",
-            "QR コードがないときは「**お薬のシールを読み取る**」。文字は端末の中で読み取り、名前・量・飲み方・日数を入力します。",
+            "QR コードがないときは「**お薬のシールを読み取る**」。文字は端末の中で読み取り、すべてのお薬の名前・量・飲み方・日数を入力します。",
+            "お薬の名前は、医療用医薬品の一覧と 1 つずつ照らし合わせます。一覧にない名前には印と候補が出るので、押すだけで直せます。",
             "写真と見比べて、違うところを直してから保存します。"
           ],
           "tips": [
-            "明るい場所で、紙を平らにして撮影してください。1 枚ずつ読み取ります。"
-          ]
+            "明るい場所で紙を平らにし、画面いっぱいに撮影してください。お薬がいくつ書かれていても、紙は 1 枚ずつ撮ります。"
+          ],
+          "badge": "NEW"
         },
         {
           "id": "otc",
           "title": "市販薬の箱を撮って記録",
           "img": "otc",
-          "badge": "NEW",
           "body": [
             "ドラッグストアで買ったお薬を記録するとき (「**お薬手帳 → 市販薬**」)、箱を撮影すると **商品名・メーカー・区分** (第1類医薬品など) を読み取って入力します。"
           ],
@@ -784,7 +922,6 @@ module.exports = {
           "id": "photos",
           "title": "写真を記録といっしょに保存",
           "img": "photos",
-          "badge": "NEW",
           "body": [
             "読み取りに使った写真 (処方箋・お薬の説明書・お薬のシール・QR コードの写真・市販薬の箱) は、その記録といっしょに保存されます。あとから元の紙を確かめられます。"
           ],
@@ -811,6 +948,26 @@ module.exports = {
           ]
         },
         {
+          "id": "widget",
+          "title": "ホーム画面のウィジェット (iPhone・iPad)",
+          "img": "widget",
+          "badge": "NEW",
+          "wide": true,
+          "highlight": true,
+          "body": [
+            "アプリを開かなくても、次に飲むお薬がわかります。時間になったら、ウィジェットの「**飲んだ**」を押すだけで記録できます。"
+          ],
+          "steps": [
+            "ホーム画面の空いている所を長押しし、「**編集**」(または「**＋**」) からウィジェットを追加します。",
+            "「お薬手帳 PHR」を探し、小 (次のお薬) か中 (見守る人のひとこと、最新の血圧・体重、次の通院) を選びます。",
+            "ロック画面は、長押しして「**カスタマイズ**」から小さいウィジェットを追加すると、次のお薬が出ます。"
+          ],
+          "tips": [
+            "「**飲んだ**」のボタンは iOS 17 以降で使えます。それより前では、ウィジェットを押すとアプリが開きます。",
+            "「アプリのロック」をオンにしていても、ウィジェットは画面を見た人に見えます。見せたくないときはウィジェットを外してください。"
+          ]
+        },
+        {
           "id": "interactions",
           "title": "飲み合わせチェック",
           "img": "interactions",
@@ -834,7 +991,6 @@ module.exports = {
             "「**すべて**」「**受診・病気**」「**お薬**」「**検査**」「**予防接種**」「**体調メモ**」「**健康診断**」で、種類ごとに絞り込めます。",
             "記録を押すと「**医療の記録**」で開き、内容を直せます。ゴミ箱のアイコンで削除します (ゴミ箱から元に戻せます)。"
           ],
-          "badge": "NEW",
           "tips": [
             "体調メモには、その日の体調・症状を気軽に残せます。受診のときに医師に見せると、経過を伝えやすくなります。"
           ]
@@ -859,7 +1015,6 @@ module.exports = {
           "id": "mypage",
           "title": "マイページ",
           "img": "profile",
-          "badge": "NEW",
           "body": [
             "「**マイページ**」には、ご本人の写真・お名前・年齢・血液型と、アプリのほかの機能へのボタンがまとまっています。"
           ],
@@ -908,7 +1063,6 @@ module.exports = {
           "id": "boshi",
           "title": "母子手帳",
           "img": "boshi",
-          "badge": "NEW",
           "body": [
             "小学校に入る前のお子さんと、妊娠中の方には「**母子手帳**」があります (「**マイページ → 母子手帳**」)。紙の母子手帳の大事なところを、スマホにも残せます。"
           ],
@@ -925,7 +1079,6 @@ module.exports = {
           "id": "aids",
           "title": "医療証・受給者証",
           "img": "aids",
-          "badge": "NEW",
           "body": [
             "子ども医療費・ひとり親・重度障害・指定難病などの **医療証・受給者証** の番号・有効期限・写真を残せます (「**マイページ → 医療証**」)。"
           ],
@@ -952,7 +1105,8 @@ module.exports = {
           "img": "settings",
           "body": [
             "「**設定**」は、マイページ (または右上の丸い写真) から開きます。項目は「**言語と地域**」「**見た目**」「**ホームと健康記録**」「**通知とウィジェット**」「**安全とバックアップ**」「**このアプリについて**」に分かれています。",
-            "表示言語 (日本語・English・Tiếng Việt)、**日付の表示形式**、文字の大きさ、ライト／ダーク、アプリの色を変更できます。"
+            "表示言語 (日本語・English・Tiếng Việt)、**日付の表示形式**、文字の大きさ、ライト／ダーク、アプリの色を変更できます。",
+            "「**下のメニューの形**」は「**浮かせる**」「**下端にぴったり**」から選べます。項目は、上の「**設定を探す**」に入力するとすぐ見つかります。"
           ],
           "steps": [
             "**バックアップ**: ファイルに書き出して、安全な場所 (クラウドやパソコン) に保存します。同期をオンにしているときは、先に iCloud・Google ドライブの記録を取り込んでから書き出すので、ファイルにはいつもすべての記録が入ります。新しいスマホで復元できます。",
@@ -960,14 +1114,15 @@ module.exports = {
           ],
           "tips": [
             "同期はクラウドの記録を上書きしません。いつもクラウドにある記録を取り込んでから保存します。復元も記録を足すだけで、端末の記録は消えません。",
-            "同期のパスワードはすべての端末で同じものを使います。忘れたときは新しく設定できます。前のクラウドのファイルは消さずに残します。"
+            "同期のパスワードはすべての端末で同じものを使います。忘れたときは新しく設定できます。前のクラウドのファイルは消さずに残します。",
+            "iCloud・Google ドライブに同期した記録を消すときは「**クラウドの記録をすべて削除**」。この端末の記録は残ります。",
+            "お試しが終わったら「**サンプルデータを消す**」。サンプルだけが消え、ご自分の記録は残ります。"
           ]
         },
         {
           "id": "trash",
           "title": "ゴミ箱: 削除した記録を元に戻す",
           "img": "trash",
-          "badge": "NEW",
           "body": [
             "削除した記録・家族はすぐには消えず、「**ゴミ箱**」に移ります。同期しているほかの端末で削除したものもここに入るので、知らないうちに記録が消えることはありません。"
           ],
@@ -996,7 +1151,6 @@ module.exports = {
           "id": "desktop",
           "title": "パソコン (Windows・Mac) のアプリ",
           "img": "desktop",
-          "badge": "NEW",
           "wide": true,
           "body": [
             "パソコンでは **Chrome・Edge** で okusuri-phr.com を開き、アドレスバーの右のインストールのアイコン、または「**設定 → アプリとして使う → アプリをインストール**」でインストールします。スタートメニュー・タスクバー・Dock から専用のウィンドウで開き、オフラインでも使えます。"
@@ -1015,7 +1169,6 @@ module.exports = {
           "id": "android",
           "title": "Android のスマホ",
           "os": "android",
-          "badge": "NEW",
           "body": [
             "Android では **Chrome** で okusuri-phr.com を開き、「**アプリをインストール**」(またはメニュー ⋮ →「**ホーム画面に追加**」) を押します。アイコンから全画面で開き、オフラインでも使えます。"
           ],
