@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearly-Đ</title>
+<link rel="icon" href="../../apps/img/nearly.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; font-family: system-ui, sans-serif; background: #f4f7fb; color: #1d2433; }
+  img { width: 104px; height: 104px; border-radius: 24px; }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 0 0 8px; max-width: 320px; line-height: 1.5; }
+  a { width: 260px; padding: 14px 0; border-radius: 999px; background: #1d2433; color: #fff; font-weight: 700; text-decoration: none; }
+  @media (prefers-color-scheme: dark) { body { background: #12161f; color: #eef2f8; } a { background: #eef2f8; color: #12161f; } }
+</style>
+</head>
+<body>
+<img src="../../apps/img/nearly.png" alt="">
+<h1>Nearly-Đ</h1>
+<p id="t">Share your location with family and friends, with consent on both sides.</p>
+<a id="ios" href="https://apps.apple.com/app/id6829638846">App Store</a>
+<a id="play" href="https://play.google.com/store/apps/details?id=com.andy.nearly.app">Google Play</a>
+<script>
+  // One link for posters and videos: phones go straight to their store, computers see both buttons.
+  var lang = (navigator.language || "en").slice(0, 2);
+  var T = { vi: "Chia sẻ vị trí với gia đình và bạn bè, hai bên cùng đồng ý.", ja: "家族や友人と、お互いの同意のもとで位置情報をシェア。" };
+  if (T[lang]) { document.documentElement.lang = lang; document.getElementById("t").textContent = T[lang]; }
+  var ua = navigator.userAgent;
+  var apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var pick = apple ? "ios" : /Android/.test(ua) ? "play" : "";
+  if (pick) location.replace(document.getElementById(pick).href);
+</script>
+</body>
+</html>
