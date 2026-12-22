@@ -23,7 +23,7 @@
 
 <section id="en" lang="en">
 <h1>Nearly-Đ Privacy Policy</h1>
-<p class="meta">Effective: December 20, 2026</p>
+<p class="meta">Effective: December 22, 2026</p>
 <p>Nearly-Đ lets family and friends see each other on a map, in groups they create and join. Your location is shown only to the groups you choose, and only while you agree to share it. We never sell your location or any other information.</p>
 
 <h2>Your account</h2>
@@ -40,6 +40,9 @@
 
 <h2>Groups, places, trips, statuses and chat</h2>
 <p>The groups you create or join, the places of a group (such as Home or School), alerts (arrivals, SOS, low battery, trips), the status you set and the chat messages of a group are stored in our database and are visible only to the members of that group. Chat messages, and photos sent in the chat, are deleted after 90 days, and you can delete your own messages at any time. Photos are shrunk on your phone before upload, stored privately and shown only to members of that group through short-lived links.</p>
+
+<h2>3D character on the map (optional)</h2>
+<p>You can choose a 3D character that stands beside your picture on your groups' map. If you pick one of the app's own characters, nothing is sent. If you choose “Your photo”, the photo you pick is shrunk on your phone and sent once, over an encrypted connection, to our server on Cloudflare, which has Cloudflare Workers AI draw a character from it. The photo is not stored by us or kept by Cloudflare after the drawing; only the drawn character is saved with your profile (in the avatars storage at Supabase) and shown to the members of your groups. You can draw up to 3 times a day; to do this the server counts your drawings for the day, and the count is deleted after 2 days. You can switch back to no character at any time, and the drawn character is deleted with your account.</p>
 
 <h2>Location links</h2>
 <p>You can create a link that shows your position to someone without the app, for 1 to 24 hours. Anyone holding the link can see your name, picture, position and battery level until the link expires or you revoke it. While sharing is paused, the link shows nothing.</p>
@@ -69,6 +72,7 @@
 <li><strong>Expo push service, Google Firebase Cloud Messaging, Apple Push Notification service</strong> — a push token and your app language, to deliver alerts and messages.</li>
 <li><strong>Google Maps (Android), Apple Maps (iOS); OpenStreetMap (location link page)</strong> — the map area being shown, to draw maps.</li>
 <li><strong>Google AdMob</strong> (Google LLC, USA) — advertising ID, IP address, device information and ad interactions, to show and measure ads. Not sent while the no-ads plan is active.</li>
+<li><strong>Cloudflare, Cloudflare Workers AI</strong> (Cloudflare, Inc., USA) — only if you choose “Your photo” for your 3D character: that photo and your sign-in token, to draw the character. The photo is not stored.</li>
 <li><strong>GitHub Pages</strong> (GitHub, Inc., USA) — your IP address, as with any download, to fetch the timetable file of an area. Nothing about your journey is sent.</li>
 <li><strong>Google Play / App Store</strong> — your purchase, to process payments and check the no-ads plan.</li>
 </ul>
@@ -91,7 +95,7 @@
 
 <section id="vi" lang="vi">
 <h1>Chính sách quyền riêng tư của Nearly-Đ</h1>
-<p class="meta">Hiệu lực: ngày 20 tháng 12 năm 2026</p>
+<p class="meta">Hiệu lực: ngày 22 tháng 12 năm 2026</p>
 <p>Nearly-Đ giúp gia đình và bạn bè thấy nhau trên bản đồ, trong các nhóm do chính bạn tạo và tham gia. Vị trí của bạn chỉ hiện với những nhóm bạn chọn, và chỉ khi bạn đồng ý chia sẻ. Chúng tôi không bao giờ bán vị trí hay bất kỳ thông tin nào của bạn.</p>
 
 <h2>Tài khoản</h2>
@@ -108,6 +112,9 @@
 
 <h2>Nhóm, địa điểm, chuyến đi, trạng thái và tin nhắn</h2>
 <p>Các nhóm bạn tạo hoặc tham gia, địa điểm của nhóm (như Nhà, Trường), cảnh báo (đến nơi, SOS, pin yếu, chuyến đi), trạng thái bạn đặt và tin nhắn trong nhóm được lưu trong cơ sở dữ liệu và chỉ thành viên nhóm đó thấy. Tin nhắn và ảnh gửi trong chat tự xoá sau 90 ngày, và bạn xoá được tin của mình bất cứ lúc nào. Ảnh được thu nhỏ trên điện thoại trước khi tải lên, lưu riêng tư và chỉ thành viên nhóm đó xem được qua link có hạn.</p>
+
+<h2>Nhân vật 3D trên bản đồ (tùy chọn)</h2>
+<p>Bạn có thể chọn một nhân vật 3D đứng cạnh ảnh của bạn trên bản đồ của nhóm. Nếu chọn nhân vật có sẵn trong app thì không gửi gì cả. Nếu chọn “Ảnh của bạn”, ảnh bạn chọn được thu nhỏ trên điện thoại rồi gửi một lần, qua kết nối mã hoá, tới máy chủ của chúng tôi trên Cloudflare để Cloudflare Workers AI vẽ thành nhân vật. Ảnh không được chúng tôi lưu và Cloudflare không giữ lại sau khi vẽ; chỉ nhân vật đã vẽ được lưu cùng hồ sơ của bạn (kho ảnh đại diện tại Supabase) và hiện cho thành viên các nhóm của bạn. Mỗi ngày vẽ được tối đa 3 lần; để làm vậy máy chủ đếm số lần vẽ trong ngày, và số đếm tự xoá sau 2 ngày. Bạn bỏ nhân vật được bất cứ lúc nào, và nhân vật đã vẽ bị xoá cùng tài khoản.</p>
 
 <h2>Link xem vị trí</h2>
 <p>Bạn có thể tạo link cho người không có app xem vị trí của bạn trong 1 đến 24 giờ. Ai có link đều thấy tên, ảnh, vị trí và mức pin của bạn cho đến khi link hết hạn hoặc bạn thu hồi. Khi bạn tạm dừng chia sẻ, link không hiện gì.</p>
@@ -137,6 +144,7 @@
 <li><strong>Dịch vụ push của Expo, Google Firebase Cloud Messaging, Apple Push Notification service</strong> — mã push và ngôn ngữ app, để gửi cảnh báo và tin nhắn.</li>
 <li><strong>Google Maps (Android), Apple Maps (iOS); OpenStreetMap (trang link vị trí)</strong> — vùng bản đồ đang xem, để vẽ bản đồ.</li>
 <li><strong>Google AdMob</strong> (Google LLC, Mỹ) — mã quảng cáo, địa chỉ IP, thông tin thiết bị và tương tác với quảng cáo, để hiện và đo quảng cáo. Không gửi khi gói bỏ quảng cáo đang hiệu lực.</li>
+<li><strong>Cloudflare, Cloudflare Workers AI</strong> (Cloudflare, Inc., Mỹ) — chỉ khi bạn chọn “Ảnh của bạn” cho nhân vật 3D: ảnh đó và mã đăng nhập, để vẽ nhân vật. Ảnh không được lưu.</li>
 <li><strong>GitHub Pages</strong> (GitHub, Inc., Mỹ) — địa chỉ IP, như mọi lượt tải xuống, để tải tệp bảng giờ tàu. Không gửi gì về chuyến đi của bạn.</li>
 <li><strong>Google Play / App Store</strong> — giao dịch mua, để thanh toán và kiểm tra gói bỏ quảng cáo.</li>
 </ul>
@@ -159,7 +167,7 @@
 
 <section id="ja" lang="ja">
 <h1>Nearly-Đ プライバシーポリシー</h1>
-<p class="meta">施行日: 2026年12月20日</p>
+<p class="meta">施行日: 2026年12月22日</p>
 <p>Nearly-Đ は、家族や友だちが自分たちで作ったグループの中で、お互いの位置を地図で確認できるアプリです。あなたの位置は、あなたが選んだグループにだけ、共有に同意している間だけ表示されます。位置情報やその他の情報を販売することは一切ありません。</p>
 
 <h2>アカウント</h2>
@@ -176,6 +184,9 @@
 
 <h2>グループ・場所・移動・ステータス・チャット</h2>
 <p>作成・参加したグループ、グループの場所 (自宅・学校など)、お知らせ (到着・SOS・電池残量・移動)、設定したステータス、グループのチャットはデータベースに保存され、そのグループのメンバーだけが見られます。チャットは90日後に削除され、自分のメッセージはいつでも削除できます。</p>
+
+<h2>地図の 3D キャラクター（任意）</h2>
+<p>グループの地図で、あなたの写真の横に立つ 3D キャラクターを選べます。アプリに用意されたキャラクターを選んだ場合、何も送信しません。「写真から」を選ぶと、選んだ写真を端末で縮小し、暗号化された通信で一度だけ Cloudflare 上の当方のサーバーに送り、Cloudflare Workers AI がキャラクターを描きます。写真は当方では保存せず、描いた後に Cloudflare に残ることもありません。描かれたキャラクターだけがプロフィールとともに保存され（Supabase のプロフィール写真用ストレージ）、グループのメンバーに表示されます。1日に描けるのは3回までで、そのためにサーバーがその日の回数を数え、回数の記録は2日後に消えます。キャラクターはいつでも「なし」に戻せ、アカウントの削除とともに消去されます。</p>
 
 <h2>位置のリンク</h2>
 <p>アプリを持っていない人に1〜24時間位置を見せるリンクを作成できます。リンクを持つ人は、期限が切れるか取り消すまで、あなたの名前・写真・位置・電池残量を見られます。共有を一時停止している間は何も表示されません。</p>
@@ -205,6 +216,7 @@
 <li><strong>Expo のプッシュ通知サービス、Google Firebase Cloud Messaging、Apple Push Notification service</strong> — プッシュ通知用のトークンとアプリの言語。お知らせとメッセージを届けるため。</li>
 <li><strong>Google マップ（Android）、Apple マップ（iOS）、OpenStreetMap（位置リンクのページ）</strong> — 表示している地図の範囲。地図の表示のため。</li>
 <li><strong>Google AdMob</strong>（Google LLC、米国）— 広告 ID、IP アドレス、端末の情報、広告の表示・タップの状況。広告の表示と効果測定のため。広告非表示プランが有効な間は送りません。</li>
+<li><strong>Cloudflare、Cloudflare Workers AI</strong>（Cloudflare, Inc.、米国）— 3D キャラクターで「写真から」を選んだ場合のみ、その写真とログイン用のトークン。キャラクターを描くため。写真は保存しません。</li>
 <li><strong>GitHub Pages</strong> (GitHub, Inc.、米国) — 通常のダウンロードと同じく IP アドレス。時刻表ファイルを取得するため。経路に関する情報は送りません。</li>
 <li><strong>Google Play／App Store</strong> — 購入の情報。決済と広告非表示プランの確認のため。</li>
 </ul>
