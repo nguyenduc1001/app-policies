@@ -79,6 +79,8 @@ function twoNames(s) {
 }
 
 const stations = []; // { name, lat, lon, kind }
+const stationOfId = new Map(); // a feed's stop id -> station
+const changeMin = new Map(); // station -> minutes to change lines inside it, when the feed says
 const stops = []; // { station, line, lat, lon, code }
 const lines = []; // { name, code, color, kind, agency }
 const types = []; // { name, paid }
@@ -413,6 +415,7 @@ function feed(dir, f) {
     const [own, its] = [r.stop_name, top.stop_name].map((n) => n.replace('Hauptbahnhof', 'Hbf'));
     const whole = own.length > its.length && own.endsWith(its);
     const at = station(...(whole ? both(id, r.stop_name) : both(top.stop_id, top.stop_name || r.stop_name)), +top.stop_lat || +r.stop_lat, +top.stop_lon || +r.stop_lon);
+    stationOfId.set(top.stop_id, at);
     if (!bus) stations[at].kind = 0;
     // Trains: one stop for a line at a station, not one for each platform
     const key = bus ? known : `${at}/${line}`;
@@ -462,6 +465,11 @@ function feed(dir, f) {
       trips.push(trip);
       n++;
     }
+  }
+  // transfers.txt: from_stop_id = to_stop_id with min_transfer_time = how long changing lines there takes
+  for (const r of rows(dir, 'transfers.txt')) {
+    const at = stationOfId.get(r.from_stop_id);
+    if (r.from_stop_id === r.to_stop_id && r.min_transfer_time && at !== undefined) changeMin.set(at, Math.ceil(+r.min_transfer_time / 60));
   }
   console.log(f.id, 'trips', n, 'dropped', dropped);
 }
@@ -562,7 +570,8 @@ stops.forEach((s, i) => {
     const size = linesAt.get(s.station) ?? 0;
     const extra = o.station !== s.station ? (buses < 2 ? 1 : 0) : i !== j && !buses ? (size >= 7 ? 2 : size >= 4 ? 1 : 0) : 0;
     footTo.push(j);
-    footMin.push(Math.min(30, base + extra + Math.round((d * 1.25) / 70)));
+    const own = o.station === s.station && i !== j ? changeMin.get(s.station) ?? 0 : 0;
+    footMin.push(Math.min(30, Math.max(own, base + extra + Math.round((d * 1.25) / 70))));
   }
 });
 footOff.push(footTo.length);
