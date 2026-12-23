@@ -334,6 +334,33 @@ function station(nameLocal, nameEn, lat, lon) {
   return stations.length - 1;
 }
 
+/** Hepburn romaji for a hiragana or katakana reading: "とやまえきまえ" → "Toyamaekimae" (Japanese feeds without English names) */
+const KANA = (() => {
+  const rows = 'あ a い i う u え e お o か ka き ki く ku け ke こ ko さ sa し shi す su せ se そ so た ta ち chi つ tsu て te と to な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho ま ma み mi む mu め me も mo や ya ゆ yu よ yo ら ra り ri る ru れ re ろ ro わ wa を o ん n が ga ぎ gi ぐ gu げ ge ご go ざ za じ ji ず zu ぜ ze ぞ zo だ da ぢ ji づ zu で de ど do ば ba び bi ぶ bu べ be ぼ bo ぱ pa ぴ pi ぷ pu ぺ pe ぽ po ゔ vu ぁ a ぃ i ぅ u ぇ e ぉ o'.split(' ');
+  const m = new Map();
+  for (let i = 0; i < rows.length; i += 2) m.set(rows[i], rows[i + 1]);
+  return m;
+})();
+function romaji(reading) {
+  const h = reading.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, ' ');
+  let out = '';
+  for (let i = 0; i < h.length; i++) {
+    const c = h[i];
+    const small = { ゃ: 'a', ゅ: 'u', ょ: 'o' }[h[i + 1]];
+    let r = KANA.get(c);
+    if (r && small && r.endsWith('i')) {
+      r = /^(shi|chi|ji)$/.test(r) ? r.slice(0, -1) + small : r.slice(0, -1) + 'y' + small;
+      i++;
+    }
+    if (c === 'っ') { const next = KANA.get(h[i + 1]) ?? ''; out += next.startsWith('ch') ? 't' : next[0] ?? ''; continue; }
+    if (c === 'ー') continue;
+    if (c === 'ん' && /^[aiueoy]/.test(KANA.get(h[i + 1]) ?? '')) r = "n'";
+    out += r ?? c;
+  }
+  // Long vowels as station signs write them: "じょうほくちょう" → "Johokucho"
+  return out.replace(/ou/g, 'o').replace(/uu/g, 'u').replace(/oo/g, 'o').replace(/(^|[\s\-(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+}
+
 function feed(dir, f) {
   const serviceOf = usualServices(dir);
   const english = new Map();
@@ -342,6 +369,9 @@ function feed(dir, f) {
     if (r.field_name && r.field_name !== 'stop_name' && r.field_name !== 'trip_headsign') continue;
     english.set(r.record_id || r.field_value || r.trans_id, r.translation);
   }
+  // Readings, for English names where a Japanese feed has none
+  const reading = new Map();
+  if (region.country === 'jp') for (const r of rows(dir, 'translations.txt')) if (r.language === 'ja-Hrkt' && (!r.field_name || r.field_name === 'stop_name' || r.field_name === 'trip_headsign')) reading.set(r.record_id || r.field_value || r.trans_id, r.translation);
   const change = (name, pairs) => (pairs ?? []).reduce((n, [from, to]) => n.replace(new RegExp(from, 'i'), to).trim(), name);
   const clean = (name) => {
     let n = name.replace(/\s+/g, ' ').trim();
@@ -352,7 +382,16 @@ function feed(dir, f) {
   };
   /** "สยาม;Siam" and the like: [local, English] */
   const both = (id, raw) => {
-    const en = english.get(id) ?? english.get(raw);
+    const kana = reading.get(id) ?? reading.get(raw);
+    let en = english.get(id) ?? english.get(raw) ?? (kana ? romaji(kana) : undefined);
+    if (!en && region.country === 'jp') {
+      // A sign the feed left untranslated: "岩瀬浜（富山駅 経由）" by its station's name, "ごめん" by its sound
+      const base = raw.replace(/\s*[（(].*$/, '').trim();
+      // "高知駅" for the stop "高知駅前"
+      const near = english.has(base) || reading.has(base) ? base : `${base}前`;
+      const baseKana = reading.get(near);
+      en = english.get(near) ?? (baseKana ? romaji(baseKana) : /^[\u3041-\u30ff\s]+$/.test(base) ? romaji(base) : undefined);
+    }
     const two = raw.split(/\s*;\s*/);
     return two.length === 2 ? [clean(two[0]), clean(two[1])] : [clean(raw), en ? clean(en) : ''];
   };
@@ -378,9 +417,12 @@ function feed(dir, f) {
     let name = kind === KIND.bus ? short || long : !short ? long : long && long !== short && long.length <= 26 && !long.includes(short) && f.long !== false ? `${short} ${long}` : short;
     if (prefix && !name.toLowerCase().startsWith(prefix.trim().toLowerCase())) name = prefix + name;
     name = change(name, f.lines);
-    const color = /^[0-9a-f]{6}$/i.test(r.route_color ?? '') && !/^f{6}$/i.test(r.route_color) ? r.route_color.toUpperCase() : ({ 0: 'C2410C', 1: '2563EB', 2: '15803D', 3: '64748B' })[kind];
+    // A rule may give the English name too: "富山港線;Toyamako Line"
+    const [ownName, ownEn] = name.split(';');
+    name = ownName;
+    const color = f.color ?? (/^[0-9a-f]{6}$/i.test(r.route_color ?? '') && !/^f{6}$/i.test(r.route_color) ? r.route_color.toUpperCase() : ({ 0: 'C2410C', 1: '2563EB', 2: '15803D', 3: '64748B' })[kind]);
     const key = `${kind}|${name}|${r.agency_id ?? ''}|${color}`;
-    if (!same.has(key)) { same.set(key, lines.length); lines.push({ name: text(name, lineEn.get(r.route_id) ?? ''), code: short || name.slice(0, 6), color, kind }); }
+    if (!same.has(key)) { same.set(key, lines.length); lines.push({ name: text(name, ownEn ?? lineEn.get(r.route_id) ?? ''), code: short || name.slice(0, 6), color, kind }); }
     lineOf.set(r.route_id, same.get(key));
     if (f.paid === true || (f.paid && new RegExp(f.paid, 'i').test(`${r.route_short_name} ${r.route_long_name} ${agency.get(r.agency_id ?? '') ?? ''}`))) fee.add(r.route_id);
   }
