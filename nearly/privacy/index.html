@@ -61,7 +61,7 @@
 <p>The app is free and shows banner ads from Google AdMob. We request non-personalized ads only: ads are chosen from context, not from a profile of you, and the app does not ask to track you across other apps. To serve and measure ads, the Google Mobile Ads SDK collects device information such as your advertising ID, IP address and interactions with ads, as described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. Your location, messages and groups are never shared with advertisers. Where the law requires it, you are asked for consent first.</p>
 
 <h2>No-ads plan and support payments (optional)</h2>
-<p>You can buy the optional no-ads plan (a monthly subscription) or make an optional support payment. Payments go through Google Play on Android and the App Store on iPhone and iPad; the store handles them under its own privacy policy, and we never receive your card number, name or other payment details. To turn ads off, the app asks the store on your device whether the plan is active; that answer stays on your device and is not sent to us. Every feature works the same whether or not you buy anything.</p>
+<p>You can buy the optional no-ads plan (a monthly subscription) or make an optional support payment. Payments go through Google Play on Android and the App Store on iPhone and iPad; the store handles them under its own privacy policy, and we never receive your card number, name or other payment details. To turn ads off, the app asks the store on your device whether the plan is active; that answer stays on your device. Only when a subscriber draws a 3D character from a photo does the app send the store’s proof of the subscription (the Google Play purchase token or the App Store signed transaction) to our drawing server, which asks the store whether it is active, to allow more drawings a day; the server keeps only the date the subscription is paid until, and which account used that proof. Apart from the number of drawings a day, every feature works the same whether or not you buy anything.</p>
 <h2>Where your data is kept</h2>
 <p>Your account and the data above are stored with Supabase (our database and sign-in provider). Access is limited by database rules so that each person can read only what their groups share with them.</p>
 
@@ -72,7 +72,7 @@
 <li><strong>Expo push service, Google Firebase Cloud Messaging, Apple Push Notification service</strong> — a push token and your app language, to deliver alerts and messages.</li>
 <li><strong>Google Maps (Android), Apple Maps (iOS); OpenStreetMap (location link page)</strong> — the map area being shown, to draw maps.</li>
 <li><strong>Google AdMob</strong> (Google LLC, USA) — advertising ID, IP address, device information and ad interactions, to show and measure ads. Not sent while the no-ads plan is active.</li>
-<li><strong>Cloudflare, Cloudflare Workers AI</strong> (Cloudflare, Inc., USA) — only if you choose “Your photo” for your 3D character: that photo and your sign-in token, to draw the character. The photo is not stored.</li>
+<li><strong>Cloudflare, Cloudflare Workers AI</strong> (Cloudflare, Inc., USA) — only if you choose “Your photo” for your 3D character: that photo and your sign-in token (and, for subscribers, the store’s proof of the subscription), to draw the character. The photo is not stored.</li>
 <li><strong>GitHub Pages</strong> (GitHub, Inc., USA) — your IP address, as with any download, to fetch the timetable file of an area. Nothing about your journey is sent.</li>
 <li><strong>Google Play / App Store</strong> — your purchase, to process payments and check the no-ads plan.</li>
 </ul>
@@ -133,7 +133,7 @@
 <p>App miễn phí và hiện quảng cáo banner của Google AdMob. Chúng tôi chỉ yêu cầu quảng cáo không cá nhân hoá: quảng cáo được chọn theo ngữ cảnh, không theo hồ sơ về bạn, và app không xin theo dõi bạn trên các app khác. Để hiển thị và đo lường quảng cáo, Google Mobile Ads SDK thu thập thông tin thiết bị như mã quảng cáo, địa chỉ IP và tương tác với quảng cáo, như mô tả tại <a href="https://policies.google.com/technologies/partner-sites">cách Google sử dụng thông tin</a>. Vị trí, tin nhắn và nhóm của bạn không bao giờ được chia sẻ với nhà quảng cáo. Ở nơi luật yêu cầu, bạn sẽ được hỏi đồng ý trước.</p>
 
 <h2>Gói bỏ quảng cáo và ủng hộ (tùy chọn)</h2>
-<p>Bạn có thể mua gói bỏ quảng cáo (thuê bao hằng tháng, tùy chọn) hoặc ủng hộ (tùy chọn). Việc thanh toán đi qua Google Play trên Android và App Store trên iPhone, iPad; cửa hàng xử lý giao dịch theo chính sách quyền riêng tư của họ, chúng tôi không nhận số thẻ, tên hay thông tin thanh toán của bạn. Để tắt quảng cáo, app hỏi cửa hàng ngay trên thiết bị xem gói còn hiệu lực không; kết quả chỉ nằm trên thiết bị, không gửi cho chúng tôi. Mua hay không, mọi tính năng đều như nhau.</p>
+<p>Bạn có thể mua gói bỏ quảng cáo (thuê bao hằng tháng, tùy chọn) hoặc ủng hộ (tùy chọn). Việc thanh toán đi qua Google Play trên Android và App Store trên iPhone, iPad; cửa hàng xử lý giao dịch theo chính sách quyền riêng tư của họ, chúng tôi không nhận số thẻ, tên hay thông tin thanh toán của bạn. Để tắt quảng cáo, app hỏi cửa hàng ngay trên thiết bị xem gói còn hiệu lực không; kết quả nằm trên thiết bị. Chỉ khi người thuê bao vẽ nhân vật 3D từ ảnh, app mới gửi bằng chứng thuê bao do cửa hàng cấp (mã mua hàng của Google Play hoặc giao dịch đã ký của App Store) tới máy chủ vẽ của chúng tôi; máy chủ hỏi cửa hàng xem gói còn hiệu lực không để cho vẽ nhiều lượt hơn mỗi ngày, và chỉ lưu ngày gói hết hạn cùng tài khoản đã dùng bằng chứng đó. Ngoài số lượt vẽ mỗi ngày, mua hay không mọi tính năng đều như nhau.</p>
 <h2>Nơi lưu dữ liệu</h2>
 <p>Tài khoản và dữ liệu nêu trên được lưu tại Supabase (nhà cung cấp cơ sở dữ liệu và đăng nhập). Quyền truy cập được giới hạn bằng quy tắc của cơ sở dữ liệu, để mỗi người chỉ đọc được những gì nhóm của họ chia sẻ.</p>
 
@@ -144,7 +144,7 @@
 <li><strong>Dịch vụ push của Expo, Google Firebase Cloud Messaging, Apple Push Notification service</strong> — mã push và ngôn ngữ app, để gửi cảnh báo và tin nhắn.</li>
 <li><strong>Google Maps (Android), Apple Maps (iOS); OpenStreetMap (trang link vị trí)</strong> — vùng bản đồ đang xem, để vẽ bản đồ.</li>
 <li><strong>Google AdMob</strong> (Google LLC, Mỹ) — mã quảng cáo, địa chỉ IP, thông tin thiết bị và tương tác với quảng cáo, để hiện và đo quảng cáo. Không gửi khi gói bỏ quảng cáo đang hiệu lực.</li>
-<li><strong>Cloudflare, Cloudflare Workers AI</strong> (Cloudflare, Inc., Mỹ) — chỉ khi bạn chọn “Ảnh của bạn” cho nhân vật 3D: ảnh đó và mã đăng nhập, để vẽ nhân vật. Ảnh không được lưu.</li>
+<li><strong>Cloudflare, Cloudflare Workers AI</strong> (Cloudflare, Inc., Mỹ) — chỉ khi bạn chọn “Ảnh của bạn” cho nhân vật 3D: ảnh đó và mã đăng nhập (với người thuê bao: thêm bằng chứng thuê bao của cửa hàng), để vẽ nhân vật. Ảnh không được lưu.</li>
 <li><strong>GitHub Pages</strong> (GitHub, Inc., Mỹ) — địa chỉ IP, như mọi lượt tải xuống, để tải tệp bảng giờ tàu. Không gửi gì về chuyến đi của bạn.</li>
 <li><strong>Google Play / App Store</strong> — giao dịch mua, để thanh toán và kiểm tra gói bỏ quảng cáo.</li>
 </ul>
@@ -205,7 +205,7 @@
 <p>本アプリは無料で、Google AdMob のバナー広告を表示します。パーソナライズされない広告のみをリクエストしており、広告はあなたのプロフィールではなく内容に基づいて選ばれ、他のアプリをまたいだトラッキングの許可も求めません。広告の配信と測定のため、Google Mobile Ads SDK は広告 ID・IP アドレス・広告への操作などの端末情報を収集します (<a href="https://policies.google.com/technologies/partner-sites">Google によるデータの使用</a>)。位置・メッセージ・グループの情報が広告主に共有されることはありません。法律で必要な地域では、事前に同意を求めます。</p>
 
 <h2>広告非表示プランと応援（任意）</h2>
-<p>任意で、広告非表示プラン（月額のサブスクリプション）の購入や応援ができます。支払いは Android では Google Play、iPhone・iPad では App Store の決済を使い、各ストアがそれぞれのプライバシーポリシーに基づいて処理します。当方がカード番号・氏名などの支払い情報を受け取ることはありません。広告を止めるため、アプリは端末上でストアにプランが有効かを確認しますが、その結果は端末の中だけにあり、当方には送られません。購入してもしなくても、使える機能は同じです。</p>
+<p>任意で、広告非表示プラン（月額のサブスクリプション）の購入や応援ができます。支払いは Android では Google Play、iPhone・iPad では App Store の決済を使い、各ストアがそれぞれのプライバシーポリシーに基づいて処理します。当方がカード番号・氏名などの支払い情報を受け取ることはありません。広告を止めるため、アプリは端末上でストアにプランが有効かを確認しますが、その結果は端末の中にあります。ただし、購入者が写真から 3D キャラクターを描くときだけ、ストアが発行した購入の証明（Google Play の購入トークン、または App Store の署名付き取引情報）を当方の描画サーバーに送り、サーバーがストアにプランが有効かを確認して、1日に描ける回数を増やします。サーバーが保存するのは、プランの有効期限と、その証明を使ったアカウントだけです。1日に描ける回数を除き、購入してもしなくても使える機能は同じです。</p>
 <h2>データの保存先</h2>
 <p>アカウントと上記のデータは Supabase (データベース・ログイン事業者) に保存されます。データベースのルールにより、各利用者は自分のグループが共有した情報だけを読めます。</p>
 
@@ -216,7 +216,7 @@
 <li><strong>Expo のプッシュ通知サービス、Google Firebase Cloud Messaging、Apple Push Notification service</strong> — プッシュ通知用のトークンとアプリの言語。お知らせとメッセージを届けるため。</li>
 <li><strong>Google マップ（Android）、Apple マップ（iOS）、OpenStreetMap（位置リンクのページ）</strong> — 表示している地図の範囲。地図の表示のため。</li>
 <li><strong>Google AdMob</strong>（Google LLC、米国）— 広告 ID、IP アドレス、端末の情報、広告の表示・タップの状況。広告の表示と効果測定のため。広告非表示プランが有効な間は送りません。</li>
-<li><strong>Cloudflare、Cloudflare Workers AI</strong>（Cloudflare, Inc.、米国）— 3D キャラクターで「写真から」を選んだ場合のみ、その写真とログイン用のトークン。キャラクターを描くため。写真は保存しません。</li>
+<li><strong>Cloudflare、Cloudflare Workers AI</strong>（Cloudflare, Inc.、米国）— 3D キャラクターで「写真から」を選んだ場合のみ、その写真とログイン用のトークン（購入者はストアの購入の証明も）。キャラクターを描くため。写真は保存しません。</li>
 <li><strong>GitHub Pages</strong> (GitHub, Inc.、米国) — 通常のダウンロードと同じく IP アドレス。時刻表ファイルを取得するため。経路に関する情報は送りません。</li>
 <li><strong>Google Play／App Store</strong> — 購入の情報。決済と広告非表示プランの確認のため。</li>
 </ul>
