@@ -13,9 +13,21 @@ import zlib from 'node:zlib';
 
 const VERSION = 1;
 const generic = process.argv[2] === '--region';
-const region = generic ? JSON.parse(fs.readFileSync(new URL('./regions.json', import.meta.url))).find((x) => x.id === process.argv[3]) : null;
+const regions = JSON.parse(fs.readFileSync(new URL('./regions.json', import.meta.url)));
+const region = generic ? regions.find((x) => x.id === process.argv[3]) : null;
 if (generic && !region) throw new Error(`no region ${process.argv[3]}`);
 const [railDir, busDir, outFile, exitFile] = generic ? [process.argv[4], '-', process.argv[5]] : process.argv.slice(2);
+
+// Japan's holidays: for feeds that leave them out ("holidays": true in regions.json) and those that have run out
+const holidays = new Set();
+if (region?.country === 'jp') {
+  try {
+    const res = await fetch('https://holidays-jp.github.io/api/v1/date.json', { signal: AbortSignal.timeout(30_000) });
+    for (const day of Object.keys(await res.json())) holidays.add(+day.replaceAll('-', ''));
+  } catch (e) {
+    console.warn('no holidays:', e.message);
+  }
+}
 
 // ---------- reading ----------
 
@@ -89,24 +101,49 @@ const trips = []; // { service, stops, arr, dep, joints: [position], segs: [[lin
 
 const KIND = { rail: 0, subway: 1, tram: 2, bus: 3 };
 
-function readServices(dir) {
+function readServices(dir, like = {}) {
   const map = new Map();
   for (const r of rows(dir, 'calendar.txt')) {
     const days = [r.monday, r.tuesday, r.wednesday, r.thursday, r.friday, r.saturday, r.sunday].reduce((m, v, i) => m | (+v << i), 0);
     map.set(r.service_id, services.length);
     services.push({ id: r.service_id, days, from: +r.start_date, to: +r.end_date, add: [], remove: [] });
   }
+  const special = new Set();
   for (const r of rows(dir, 'calendar_dates.txt')) {
     if (!map.has(r.service_id)) { map.set(r.service_id, services.length); services.push({ id: r.service_id, days: 0, from: 0, to: 0, add: [], remove: [] }); }
     services[map.get(r.service_id)][r.exception_type === '1' ? 'add' : 'remove'].push(+r.date);
+    special.add(+r.date);
+  }
+  // A day that runs as another kind of day (the new year), unless the feed itself sets it apart
+  for (const [n, w] of likeDays(like)) {
+    if (special.has(n)) continue;
+    const bit = (day) => 1 << ((day + 6) % 7); // days: Monday is the lowest bit
+    for (const i of map.values()) {
+      const s = services[i];
+      const inside = n >= s.from && n <= s.to;
+      const usual = inside && (s.days & bit(new Date(dateOf(n)).getUTCDay())) !== 0;
+      const wanted = inside && (s.days & bit(w)) !== 0;
+      if (wanted && !usual) s.add.push(n);
+      if (usual && !wanted) s.remove.push(n);
+    }
   }
   return map;
+}
+
+const WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+/** regions.json's "like": { "2026-12-30": "sunday" } → [[20261230, 0]] */
+function likeDays(like) {
+  return Object.entries(like ?? {}).map(([day, as]) => {
+    if (!WEEK.includes(as) || !/^\d{4}-?\d\d-?\d\d$/.test(day)) throw new Error(`like: ${day} → ${as}`);
+    return [+day.replaceAll('-', ''), WEEK.indexOf(as)];
+  });
 }
 
 // ---------- rail ----------
 
 function rail(dir) {
-  const serviceOf = readServices(dir);
+  // The new year and the like, from regions.json (the bus feed sets its own)
+  const serviceOf = readServices(dir, regions.find((x) => x.id === 'kanto')?.rail?.like);
   const translated = new Map(); // stop id → { en, ko, zh, kana }
   const headWords = new Map();
   for (const r of rows(dir, 'translations.txt')) {
@@ -281,22 +318,50 @@ const numberOf = (ms) => { const d = new Date(ms); return d.getUTCFullYear() * 1
 /** Six weeks are looked at day by day; after that a service goes on as in a usual week (the file is renewed long before) */
 const WINDOW = 42;
 
-function usualServices(dir) {
+function usualServices(dir, f = {}) {
   const today = Math.floor(Date.now() / DAY) * DAY;
-  const runs = new Map(); // service → Uint8Array of the days ahead
-  const ahead = (id) => { if (!runs.has(id)) runs.set(id, new Uint8Array(WINDOW)); return runs.get(id); };
+  const cal = new Map(); // service → { week (from Sunday), from, to, on, off }
+  const entry = (id) => { if (!cal.has(id)) cal.set(id, { week: [], from: 0, to: 0, on: new Set(), off: new Set() }); return cal.get(id); };
   for (const r of rows(dir, 'calendar.txt')) {
-    const week = [r.sunday, r.monday, r.tuesday, r.wednesday, r.thursday, r.friday, r.saturday];
-    const on = ahead(r.service_id);
-    for (let i = 0; i < WINDOW; i++) {
-      const at = today + i * DAY;
-      const n = numberOf(at);
-      if (week[new Date(at).getUTCDay()] === '1' && n >= +r.start_date && n <= +r.end_date) on[i] = 1;
-    }
+    Object.assign(entry(r.service_id), { week: WEEK.map((w) => r[w] === '1'), from: +r.start_date, to: +r.end_date });
   }
+  const special = new Set(); // days the feed itself sets apart
   for (const r of rows(dir, 'calendar_dates.txt')) {
-    const i = Math.round((dateOf(+r.date) - today) / DAY);
-    if (i >= 0 && i < WINDOW) ahead(r.service_id)[i] = r.exception_type === '1' ? 1 : 0;
+    entry(r.service_id)[r.exception_type === '1' ? 'on' : 'off'].add(+r.date);
+    special.add(+r.date);
+  }
+  const runsAt = (c, at) => {
+    const n = numberOf(at);
+    return c.on.has(n) || (!c.off.has(n) && !!c.week[new Date(at).getUTCDay()] && n >= c.from && n <= c.to);
+  };
+  // The last day any train runs: a feed that was not renewed in time goes on after it as in its usual weeks
+  let last = 0;
+  for (const c of cal.values()) {
+    if (c.week.includes(true)) last = Math.max(last, dateOf(c.to));
+    for (const n of c.on) last = Math.max(last, dateOf(n));
+  }
+  const like = new Map(likeDays(f.like));
+  const holiday = (n) => region?.country === 'jp' && holidays.has(n);
+  const covered = new Map();
+  const runsAny = (at) => { if (!covered.has(at)) covered.set(at, [...cal.values()].some((c) => runsAt(c, at))); return covered.get(at); };
+  /** The day whose trains run on this one: itself, or the nearest usual day of the kind it runs as */
+  const source = (at) => {
+    const n = numberOf(at);
+    let w = new Date(at).getUTCDay();
+    if (like.has(n) && !special.has(n)) w = like.get(n);
+    // Holidays run as Sundays where the feed leaves them out ("holidays": true), and once it has run out
+    else if (holiday(n) && w !== 0 && ((f.holidays && !special.has(n)) || at > last)) w = 0;
+    else if (at <= last) return at;
+    const near = [];
+    for (let k = 1; k <= 56; k++) for (const d of [at - k * DAY, at + k * DAY]) if (d <= last && new Date(d).getUTCDay() === w) near.push(d);
+    const usual = (d) => { const m = numberOf(d); return !special.has(m) && !like.has(m) && !holiday(m) && runsAny(d); };
+    return near.find(usual) ?? near.find(runsAny) ?? at;
+  };
+  const runs = new Map(); // service → Uint8Array of the days ahead
+  for (const id of cal.keys()) runs.set(id, new Uint8Array(WINDOW));
+  for (let i = 0; i < WINDOW; i++) {
+    const at = source(today + i * DAY);
+    for (const [id, c] of cal) if (runsAt(c, at)) runs.get(id)[i] = 1;
   }
   const of = new Map();
   for (const [id, on] of runs) {
@@ -362,7 +427,7 @@ function romaji(reading) {
 }
 
 function feed(dir, f) {
-  const serviceOf = usualServices(dir);
+  const serviceOf = usualServices(dir, f);
   const english = new Map();
   for (const r of rows(dir, 'translations.txt')) {
     // GTFS-JP version 1 names the column "lang"
