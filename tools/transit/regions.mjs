@@ -29,6 +29,11 @@ for (const r of regions) {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'transit-'));
     try {
       for (const f of r.feeds) {
+        // Made here from what the operator publishes (not GTFS): a script writes the feed's folder
+        if (f.make) {
+          run(process.env.PYTHON ?? 'python3', [path.join(here, f.make), path.join(work, f.id)]);
+          continue;
+        }
         const zip = path.join(work, `${f.id}.zip`);
         run('curl', ['-fsSL', '--retry', '3', '-m', '900', '-A', 'Mozilla/5.0 (compatible; timetable-fetch)', '-o', zip, f.url]);
         run('unzip', ['-qo', zip, '-x', 'shapes.txt', '-d', path.join(work, f.id)]);

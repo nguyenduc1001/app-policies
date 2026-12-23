@@ -355,6 +355,9 @@ function feed(dir, f) {
     return two.length === 2 ? [clean(two[0]), clean(two[1])] : [clean(raw), en ? clean(en) : ''];
   };
 
+  /** English line names, where the feed has them */
+  const lineEn = new Map();
+  for (const r of rows(dir, 'translations.txt')) if (r.table_name === 'routes' && r.language === 'en' && r.record_id) lineEn.set(r.record_id, r.translation);
   const agency = new Map();
   for (const r of rows(dir, 'agency.txt')) agency.set(r.agency_id ?? '', r.agency_name);
   const lineOf = new Map();
@@ -375,7 +378,7 @@ function feed(dir, f) {
     name = change(name, f.lines);
     const color = /^[0-9a-f]{6}$/i.test(r.route_color ?? '') && !/^f{6}$/i.test(r.route_color) ? r.route_color.toUpperCase() : ({ 0: 'C2410C', 1: '2563EB', 2: '15803D', 3: '64748B' })[kind];
     const key = `${kind}|${name}|${r.agency_id ?? ''}|${color}`;
-    if (!same.has(key)) { same.set(key, lines.length); lines.push({ name: text(name), code: short || name.slice(0, 6), color, kind }); }
+    if (!same.has(key)) { same.set(key, lines.length); lines.push({ name: text(name, lineEn.get(r.route_id) ?? ''), code: short || name.slice(0, 6), color, kind }); }
     lineOf.set(r.route_id, same.get(key));
     if (f.paid === true || (f.paid && new RegExp(f.paid, 'i').test(`${r.route_short_name} ${r.route_long_name} ${agency.get(r.agency_id ?? '') ?? ''}`))) fee.add(r.route_id);
   }
@@ -590,6 +593,7 @@ const head = {
   version: VERSION,
   made: new Date().toISOString().slice(0, 10),
   region: region?.id ?? 'kanto',
+  country: region?.country ?? 'jp',
   strings: table,
   lines: lines.map((l) => [l.name, l.code, l.color, l.kind]),
   types: types.map((t) => [t.name, t.paid]),
