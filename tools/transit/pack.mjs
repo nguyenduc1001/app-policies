@@ -365,13 +365,21 @@ function feed(dir, f) {
   const serviceOf = usualServices(dir);
   const english = new Map();
   for (const r of rows(dir, 'translations.txt')) {
-    if (r.language !== 'en' && !r.language?.startsWith('en-')) continue;
+    // GTFS-JP version 1 names the column "lang"
+    const lang = r.language ?? r.lang;
+    if (lang !== 'en' && !lang?.startsWith('en-')) continue;
     if (r.field_name && r.field_name !== 'stop_name' && r.field_name !== 'trip_headsign') continue;
     english.set(r.record_id || r.field_value || r.trans_id, r.translation);
   }
   // Readings, for English names where a Japanese feed has none
   const reading = new Map();
-  if (region.country === 'jp') for (const r of rows(dir, 'translations.txt')) if (r.language === 'ja-Hrkt' && (!r.field_name || r.field_name === 'stop_name' || r.field_name === 'trip_headsign')) reading.set(r.record_id || r.field_value || r.trans_id, r.translation);
+  if (region.country === 'jp') for (const r of rows(dir, 'translations.txt')) if ((r.language ?? r.lang) === 'ja-Hrkt' && (!r.field_name || r.field_name === 'stop_name' || r.field_name === 'trip_headsign')) reading.set(r.record_id || r.field_value || r.trans_id, r.translation);
+  // A name given to one platform (record_id "10_01") serves its station too, found by name
+  if (region.country === 'jp') {
+    const nameOf = new Map();
+    for (const r of rows(dir, 'stops.txt')) nameOf.set(r.stop_id, r.stop_name);
+    for (const map of [english, reading]) for (const [id, value] of [...map]) { const n = nameOf.get(id); if (n && !map.has(n)) map.set(n, value); }
+  }
   const change = (name, pairs) => (pairs ?? []).reduce((n, [from, to]) => n.replace(new RegExp(from, 'i'), to).trim(), name);
   const clean = (name) => {
     let n = name.replace(/\s+/g, ' ').trim();
@@ -394,6 +402,13 @@ function feed(dir, f) {
     }
     const two = raw.split(/\s*;\s*/);
     return two.length === 2 ? [clean(two[0]), clean(two[1])] : [clean(raw), en ? clean(en) : ''];
+  };
+
+  /** A train's sign, [local, English]: a rule may give both, "四日市;Yokkaichi" */
+  const signOf = (raw) => {
+    const [local, en] = both(raw, raw);
+    const own = change(local, f.signs);
+    return own.includes(';') && !local.includes(';') ? own.split(';').map((x) => x.trim()) : [own, change(en, f.signs)];
   };
 
   /** English line names, where the feed has them */
@@ -493,7 +508,7 @@ function feed(dir, f) {
     if (out.arr.some((a, i) => i && a - out.dep[i - 1] > 255) || out.dep.some((d, i) => d - out.arr[i] > 255)) { dropped++; continue; }
     const last = stations[stops[out.stops.at(-1)].station];
     // Codes that mean something to the railway only: the last stop says where it goes
-    const sign = t.sign && !(f.codes && new RegExp(f.codes).test(t.sign)) ? both(t.sign, t.sign).map((s) => change(s, f.signs)) : null;
+    const sign = t.sign && !(f.codes && new RegExp(f.codes).test(t.sign)) ? signOf(t.sign) : null;
     out.segs.push([t.line, t.type, sign ? text(...sign) : last.name]);
     const runs = often.get(id);
     const starts = runs ? runs.flatMap(([from, to, gap]) => Array.from({ length: Math.ceil((to - from) / gap) }, (_, i) => Math.round(from + i * gap))) : [out.dep[0]];
@@ -509,7 +524,8 @@ function feed(dir, f) {
     }
   }
   // transfers.txt: from_stop_id = to_stop_id with min_transfer_time = how long changing lines there takes
-  for (const r of rows(dir, 'transfers.txt')) {
+  // (Japan only: the feeds elsewhere list transfers per platform, which the walks between stops already cover)
+  if (region.country === 'jp') for (const r of rows(dir, 'transfers.txt')) {
     const at = stationOfId.get(r.from_stop_id);
     if (r.from_stop_id === r.to_stop_id && r.min_transfer_time && at !== undefined) changeMin.set(at, Math.ceil(+r.min_transfer_time / 60));
   }

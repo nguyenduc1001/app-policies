@@ -112,6 +112,7 @@ def legend(ws):
 
 # ---- reading every station's sheets ----
 deps = {}   # (code, dir) → {service: [(t, dest)]}
+all_marks = {}  # (line, mark) → destination, from every sheet's legend: a sheet may use a mark its own legend leaves out
 names = {}  # code → station name
 for line, url in latest_files().items():
     z = zipfile.ZipFile(io.BytesIO(get(url)))
@@ -129,8 +130,28 @@ for line, url in latest_files().items():
             names[code] = title.split('駅')[0].strip() or names.get(code, '')
             direction = 'up' if ws.title == '上り' else 'down'
             marks = legend(ws)
+            for k, v in marks.items():
+                all_marks.setdefault((code[0], k), v)
             for service, times in departures(ws).items():
                 deps.setdefault((code, direction), {})[service] = [(t, marks.get(mark, mark)) for t, mark in times]
+# Marks the legend does not spell out: "*岩" is "岩" with a footnote star, "浄" is the one station named so (浄心)
+
+
+def resolve(d, line):
+    if not d or d in STATIONS or d in OTHER:
+        return d
+    bare = d.lstrip('*＊')
+    if (line, bare) in all_marks:
+        return all_marks[(line, bare)]
+    if bare in STATIONS or bare in OTHER:
+        return bare
+    like = [n for n in STATIONS if n.startswith(bare)]
+    return like[0] if len(like) == 1 else d
+
+
+for (code, _), by in deps.items():
+    for service, times in by.items():
+        by[service] = [(t, resolve(d, code[0])) for t, d in times]
 names['E01'] = names.get('M01', '金山')
 missing = [n for n in names.values() if n not in STATIONS]
 if missing:
