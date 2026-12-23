@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our apps</title>
-<meta name="description" content="iOS and Android apps by DUC NGUYEN: HomeTaste Japan, Nearly-Đ, Renewly-Đ.">
+<meta name="description" content="iOS and Android apps by DUC NGUYEN: HomeTaste Japan, Nearly-Đ, お薬手帳 PHR, Renewly-Đ.">
 <style>
-  :root { --text: #0f172a; --muted: #64748b; --accent: #4f46e5; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; --qr-bg: #ffffff; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --text: #e2e8f0; --muted: #94a3b8; --accent: #a5b4fc; --bg: #0f172a; --card: #1e293b; --line: #334155; --qr-bg: #e2e8f0; } }
-  :root[data-theme="dark"] { --text: #e2e8f0; --muted: #94a3b8; --accent: #a5b4fc; --bg: #0f172a; --card: #1e293b; --line: #334155; --qr-bg: #e2e8f0; }
+  :root { --text: #0f172a; --muted: #64748b; --accent: #4f46e5; --on-accent: #ffffff; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --text: #e2e8f0; --muted: #94a3b8; --accent: #a5b4fc; --on-accent: #0f172a; --bg: #0f172a; --card: #1e293b; --line: #334155; } }
+  :root[data-theme="dark"] { --text: #e2e8f0; --muted: #94a3b8; --accent: #a5b4fc; --on-accent: #0f172a; --bg: #0f172a; --card: #1e293b; --line: #334155; }
   /* Trang tự báo sáng/tối cho trình duyệt: khi nhúng nền trong suốt, iframe chỉ trong suốt nếu cùng chế độ với trang ngoài */
   :root { color-scheme: light; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
   :root[data-theme="dark"] { color-scheme: dark; }
-  /* Nhúng với bg=transparent: không tô nền, để thấy màu card của app bên ngoài (ô cửa hàng cũng trong suốt) */
+  /* Nhúng với bg=transparent: không tô nền, để thấy màu card của app bên ngoài (nút cửa hàng cũng trong suốt) */
   :root.clear { --bg: transparent; }
   @media (prefers-color-scheme: dark) { :root.clear:not([data-theme="light"]) { --card: rgb(255 255 255 / 0.05); } }
   :root.clear[data-theme="dark"] { --card: rgb(255 255 255 / 0.05); }
@@ -35,20 +35,26 @@
   .head img { width: 64px; height: 64px; border-radius: 15px; border: 1px solid var(--line); }
   .head h2 { font-size: 19px; margin: 0; line-height: 1.3; }
   .tagline { color: var(--muted); font-size: 14px; margin: 2px 0 0; line-height: 1.5; }
-  /* Mỗi cửa hàng là một hàng: QR bên trái, tên + nút chép link bên phải (hợp màn hình dọc điện thoại) */
-  .stores { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
-  @media (min-width: 560px) { .stores { grid-template-columns: 1fr 1fr; } }
-  .store { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--bg); }
+  /* Mỗi app một mã QR: điện thoại nào quét cũng mở đúng cửa hàng (?go=<id>). QR bên trái, nút cửa hàng bên phải;
+     chạm QR thì phóng to ngay trong khung (không dùng lớp phủ: trang nhúng cao bằng nội dung nên lớp phủ có thể nằm ngoài màn hình) */
+  .get { display: flex; align-items: flex-start; gap: 16px; margin-top: 14px; }
+  .qrbox { flex: 0 0 auto; width: 116px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .qrbox img { width: 116px; height: 116px; display: block; box-sizing: border-box; padding: 6px; border-radius: 12px; border: 1px solid var(--line); background: #ffffff; }
+  .qrbox span { font-size: 11px; line-height: 1.4; text-align: center; }
+  .links { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .store { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; box-sizing: border-box; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; text-align: center; }
+  /* Nút đúng với máy đang mở trang (iPhone: App Store, Android: Google Play): tô đậm để bấm luôn, không cần quét */
+  .store.mine { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .store.soon { opacity: .5; }
-  .store a.qr { display: block; flex: 0 0 auto; line-height: 0; }
-  .store img.qr { width: 84px; height: 84px; border-radius: 8px; background: var(--qr-bg); padding: 4px; box-sizing: border-box; }
-  .store .body { min-width: 0; flex: 1; }
-  .store .name { display: block; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
-  .store .soonTag { display: block; font-size: 11px; color: var(--muted); }
-  .copy { margin-top: 7px; font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+  .store small { font-size: 11px; font-weight: 600; }
+  .app.big .get { flex-direction: column; align-items: center; }
+  .app.big .qrbox { width: 100%; cursor: zoom-out; }
+  .app.big .qrbox img { width: min(100%, 320px); height: auto; aspect-ratio: 1; padding: 14px; }
+  .app.big .qrbox span { font-size: 14px; }
+  .app.big .links { width: 100%; max-width: 360px; }
+  .copy { font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
   .copy:active { opacity: .6; }
-  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  .actions .copy { margin-top: 0; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
   /* Hướng dẫn sử dụng: thẻ của chính app đang mở (ở đầu trang nhúng) và link nhỏ dưới mỗi app khác */
   .guide { display: flex; align-items: center; gap: 14px; margin: 12px 16px 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); text-decoration: none; }
   .guide .gi { font-size: 26px; line-height: 1; }
@@ -86,19 +92,27 @@
     guide: { vi: "Hướng dẫn sử dụng", en: "User guide", ja: "使い方ガイド" },
     guideSub: { vi: "Cách dùng từng màn hình, có ảnh minh họa", en: "How to use each screen, with pictures", ja: "画面ごとの使い方を画像つきで紹介" },
     guideShort: { vi: "📖 Hướng dẫn", en: "📖 User guide", ja: "📖 使い方" },
+    scan: { vi: "Quét bằng camera", en: "Scan with camera", ja: "カメラで読み取り" },
+    zoom: { vi: "Chạm để phóng to", en: "Tap to enlarge", ja: "タップで拡大" },
+    unzoom: { vi: "Chạm để thu nhỏ", en: "Tap to shrink", ja: "タップで縮小" },
+    opening: { vi: "Đang mở", en: "Opening", ja: "開いています" },
   };
+  // Mỗi app một mã QR (qr/<id>.svg) chứa link thông minh SELF?go=<id>: iPhone mở App Store, Android mở Google Play,
+  // máy khác (hoặc cửa hàng chưa có) mở trang web. Đổi link cửa hàng ở đây thì mã QR đã in vẫn dùng được, không cần làm lại.
+  var SELF = "https://nguyenduc1001.github.io/app-policies/apps/";
+  var goUrl = function (id) { return SELF + "?go=" + id; };
   var APPS = [
     {
       id: "hometaste", icon: "img/hometaste.png", name: "HomeTaste Japan",
       tagline: {
-        vi: "Rau quê nhà và món Á tại Nhật: rau củ, công thức, cửa hàng gần bạn.",
-        en: "Asian home cooking in Japan: vegetables, recipes and stores near you.",
-        ja: "日本でアジアの家庭料理を。野菜・レシピ・近くのお店探し。",
+        vi: "Rau quê nhà và món Á tại Nhật: rau củ, công thức, cửa hàng gần bạn. Thêm game nông trại và cắm trại online để giải trí, thư giãn.",
+        en: "Asian home cooking in Japan: vegetables, recipes and stores near you. Plus online farm and camping games to relax and have fun.",
+        ja: "日本でアジアの家庭料理を。野菜・レシピ・近くのお店探し。農園やキャンプのオンラインゲームで、のんびり息抜きも。",
       },
       stores: [
-        { key: "ios", name: "App Store", qr: "qr/ht-ios.svg", url: "https://apps.apple.com/app/id6832458510" },
-        { key: "play", name: "Google Play", qr: "qr/ht-play.svg", url: "https://play.google.com/store/apps/details?id=com.hometaste.japan", soon: true },
-        { key: "web", name: UI.web[lang], qr: "qr/ht-web.svg", url: "https://hometastejapan.com" },
+        { key: "ios", name: "App Store", url: "https://apps.apple.com/app/id6832458510" },
+        { key: "play", name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.hometaste.japan", soon: true },
+        { key: "web", name: UI.web[lang], url: "https://hometastejapan.com" },
       ],
     },
     {
@@ -109,8 +123,9 @@
         ja: "家族や友人と、お互いの同意のもとで位置情報をシェア。電車の経路検索と降車アラームも。",
       },
       stores: [
-        { key: "ios", name: "App Store", qr: "qr/ne-ios.svg", url: "https://apps.apple.com/app/id6829638846" },
-        { key: "play", name: "Google Play", qr: "qr/ne-play.svg", url: "https://play.google.com/store/apps/details?id=com.andy.nearly.app" },
+        { key: "ios", name: "App Store", url: "https://apps.apple.com/app/id6829638846" },
+        { key: "play", name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.andy.nearly.app" },
+        { key: "web", name: UI.web[lang], url: "https://nearly.hometastejapan.com" },
       ],
     },
     {
@@ -121,8 +136,8 @@
         ja: "お薬手帳アプリ。処方・服用スケジュール・健康記録をひとつに。",
       },
       stores: [
-        { key: "ios", name: "App Store", qr: "qr/ph-ios.svg", url: "https://apps.apple.com/app/id6829089127" },
-        { key: "web", name: UI.web[lang], qr: "qr/ph-web.svg", url: "https://okusuri-phr.com" },
+        { key: "ios", name: "App Store", url: "https://apps.apple.com/app/id6829089127" },
+        { key: "web", name: UI.web[lang], url: "https://okusuri-phr.com" },
       ],
     },
     {
@@ -133,8 +148,9 @@
         ja: "在留カード・免許・車検など、日本での更新期限をリマインド。",
       },
       stores: [
-        { key: "ios", name: "App Store", qr: "qr/re-ios.svg", url: "https://apps.apple.com/app/id6827803688" },
-        { key: "play", name: "Google Play", qr: "qr/re-play.svg", url: "https://play.google.com/store/apps/details?id=com.andy.renewly.app" },
+        { key: "ios", name: "App Store", url: "https://apps.apple.com/app/id6827803688" },
+        { key: "play", name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.andy.renewly.app" },
+        { key: "web", name: UI.web[lang], url: "https://renewly.hometastejapan.com" },
       ],
     },
   ];
@@ -185,10 +201,30 @@
   // hiện nền tảng khác. ?os=ios|android ép kiểu khi cần thử.
   var osParam = qs.get("os");
   var apple = osParam ? osParam === "ios" : (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  var android = osParam ? osParam === "android" : /Android/.test(navigator.userAgent);
   if (apple) {
     APPS.forEach(function (app) { app.stores = app.stores.filter(function (st) { return st.key !== "play"; }); });
     var meta = document.querySelector(".meta");
     if (meta) meta.innerHTML = meta.innerHTML.replace("iOS · Android · ", "");
+  }
+
+  // Cửa hàng đúng với máy đang mở trang (không tính cửa hàng "sắp có"); không có thì null
+  function storeOf(app, key) {
+    for (var i = 0; i < app.stores.length; i++) if (app.stores[i].key === key && !app.stores[i].soon) return app.stores[i];
+    return null;
+  }
+  function mine(app) { return (apple && storeOf(app, "ios")) || (android && storeOf(app, "play")) || null; }
+
+  // ?go=<id>: link trong mã QR. Mở ngay cửa hàng hợp với máy; máy tính (hoặc chưa có trên cửa hàng đó) thì mở trang web.
+  // Vẫn hiện thẻ của app bên dưới, phòng khi trình duyệt chặn tự chuyển trang.
+  var goApp = APPS.filter(function (app) { return app.id === qs.get("go"); })[0];
+  if (goApp) {
+    var to = mine(goApp) || storeOf(goApp, "web");
+    document.getElementById("t-title").textContent = to ? UI.opening[lang] + " " + to.name + "…" : goApp.name;
+    document.title = goApp.name;
+    var m0 = document.querySelector(".meta");
+    if (m0) m0.style.display = "none";
+    if (to) setTimeout(function () { location.replace(to.url); }, 60);
   }
 
   // ?hide=<id>: trang nhúng trong app nào thì giấu chính app đó đi
@@ -199,7 +235,7 @@
   function guideUrl(id) {
     return "https://nguyenduc1001.github.io/app-policies/" + id + "/guide/" + (lang === "vi" || lang === "ja" ? lang + "/" : "");
   }
-  APPS.filter(function (app) { return app.guide && hide.indexOf(app.id) >= 0; }).forEach(function (app) {
+  if (!goApp) APPS.filter(function (app) { return app.guide && hide.indexOf(app.id) >= 0; }).forEach(function (app) {
     var g = document.createElement("a");
     g.className = "guide"; g.href = guideUrl(app.id); g.target = "_blank"; g.rel = "noreferrer";
     g.innerHTML = '<span class="gi" aria-hidden="true">📖</span><span class="gt"><strong>' + UI.guide[lang] + " · " + app.name +
@@ -207,7 +243,7 @@
     wireOpen(g, g.href);
     list.appendChild(g);
   });
-  APPS.filter(function (app) { return hide.indexOf(app.id) < 0; }).forEach(function (app) {
+  APPS.filter(function (app) { return goApp ? app === goApp : hide.indexOf(app.id) < 0; }).forEach(function (app) {
     var card = document.createElement("section");
     card.className = "app";
     var head = document.createElement("div");
@@ -222,47 +258,55 @@
       wireOpen(gl, gl.href);
       head.querySelector("div").appendChild(gl);
     }
-    var stores = document.createElement("div");
-    stores.className = "stores";
-    app.stores.forEach(function (st) {
-      var box = document.createElement("div");
-      box.className = "store" + (st.soon ? " soon" : "");
-      var a = document.createElement("a");
-      a.className = "qr"; a.href = st.url; a.target = "_blank"; a.rel = "noreferrer";
-      a.innerHTML = '<img class="qr" src="' + st.qr + '" alt="QR: ' + st.name + '" loading="lazy">';
-      wireOpen(a, st.url);
-      var body = document.createElement("div");
-      body.className = "body";
-      var nm = document.createElement("a");
-      nm.className = "name"; nm.href = st.url; nm.target = "_blank"; nm.rel = "noreferrer";
-      nm.textContent = st.name;
-      wireOpen(nm, st.url);
-      body.appendChild(nm);
-      if (st.soon) {
-        var tag = document.createElement("span");
-        tag.className = "soonTag"; tag.textContent = UI.soon[lang];
-        body.appendChild(tag);
-      }
-      var actions = document.createElement("div");
-      actions.className = "actions";
-      var btn = document.createElement("button");
-      btn.className = "copy"; btn.type = "button"; btn.textContent = UI.copy[lang];
-      btn.addEventListener("click", function () { copyText(st.url, btn); });
-      var sh = document.createElement("button");
-      sh.className = "copy"; sh.type = "button"; sh.textContent = UI.share[lang];
-      sh.addEventListener("click", function () { shareLink(app.name + " — " + app.tagline[lang], st.url, sh); });
-      actions.appendChild(sh); actions.appendChild(btn);
-      body.appendChild(actions);
-      box.appendChild(a); box.appendChild(body);
-      stores.appendChild(box);
+    var get = document.createElement("div");
+    get.className = "get";
+    // Mã QR thông minh: chạm để phóng to / thu nhỏ ngay tại chỗ
+    var qb = document.createElement("button");
+    qb.type = "button"; qb.className = "qrbox"; qb.setAttribute("aria-expanded", "false");
+    var caption = function (big) { return UI.scan[lang] + "<br>" + (big ? UI.unzoom[lang] : UI.zoom[lang]); };
+    qb.innerHTML = '<img src="qr/' + app.id + '.svg" alt="QR: ' + app.name + '" width="116" height="116" loading="lazy"><span>' + caption(false) + "</span>";
+    qb.addEventListener("click", function () {
+      var big = card.classList.toggle("big");
+      qb.setAttribute("aria-expanded", big ? "true" : "false");
+      qb.querySelector("span").innerHTML = caption(big);
     });
-    card.appendChild(stores);
+    get.appendChild(qb);
+    // Nút cửa hàng: nút hợp với máy đang mở trang thì tô đậm
+    var links = document.createElement("div");
+    links.className = "links";
+    var my = mine(app);
+    app.stores.forEach(function (st) {
+      var a = document.createElement("a");
+      a.className = "store" + (st === my ? " mine" : "") + (st.soon ? " soon" : "");
+      a.href = st.url; a.target = "_blank"; a.rel = "noreferrer";
+      a.textContent = st.name;
+      if (st.soon) {
+        var tag = document.createElement("small");
+        tag.textContent = "· " + UI.soon[lang];
+        a.appendChild(tag);
+      }
+      wireOpen(a, st.url);
+      links.appendChild(a);
+    });
+    // Chia sẻ / chép: gửi link thông minh, bạn bè dùng máy nào cũng mở đúng cửa hàng
+    var actions = document.createElement("div");
+    actions.className = "actions";
+    var sh = document.createElement("button");
+    sh.className = "copy"; sh.type = "button"; sh.textContent = UI.share[lang];
+    sh.addEventListener("click", function () { shareLink(app.name + " — " + app.tagline[lang], goUrl(app.id), sh); });
+    var btn = document.createElement("button");
+    btn.className = "copy"; btn.type = "button"; btn.textContent = UI.copy[lang];
+    btn.addEventListener("click", function () { copyText(goUrl(app.id), btn); });
+    actions.appendChild(sh); actions.appendChild(btn);
+    links.appendChild(actions);
+    get.appendChild(links);
+    card.appendChild(get);
     list.appendChild(card);
   });
 
   // Nhúng: báo chiều cao cho trang mẹ (iframe) hoặc app native (React Native WebView) để khung tự co giãn
   if (qs.get("embed") === "1") {
-    // Báo cả khi nội dung đổi cao sau đó (ảnh, phông chữ tải xong), để khung luôn hiện hết danh sách, không phải cuộn
+    // Báo cả khi nội dung đổi cao sau đó (ảnh, phông chữ tải xong, phóng to mã QR), để khung luôn hiện hết danh sách, không phải cuộn
     var lastH = 0;
     var sendH = function () {
       // Chiều cao của chính nội dung (main), không đo cả trang: trang không bao giờ thấp hơn khung chứa nó,
