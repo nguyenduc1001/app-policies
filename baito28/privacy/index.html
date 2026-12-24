@@ -23,16 +23,30 @@
 
 <section id="en" lang="en">
 <h1>Baito28 Privacy Policy</h1>
-<p class="meta">Effective: December 23, 2026 (revised the same day: Google Drive and iCloud backup)</p>
-<p>Baito28 helps students in Japan log part-time shifts and stay within the work-hour limits of their residence status. It is designed to keep your information on your device.</p>
+<p class="meta">Effective: December 23, 2026 (revised the same day: Google Drive and iCloud backup). Revised December 24, 2026: job board and chat, more reminders, dock icons.</p>
+<p>Baito28 helps students in Japan log part-time shifts and stay within the work-hour limits of their residence status. It is designed to keep your information on your device. The one exception is the job board: if you use it, what you post and write there is kept on our server (see “Job board and chat”).</p>
 <h2>Information stored on your device</h2>
-<p>Your jobs (name, hourly wage, travel money, color), shifts (day, start, end, break), school holiday dates and settings are stored only in the app's storage on your device. There are no accounts, and we do not upload this information to any server.</p>
+<p>Your jobs (name, hourly wage, travel money, color), shifts (day, start, end, break), school holiday dates and settings (including the dock icons you choose) are stored only in the app's storage on your device. They need no account, and we do not upload them to any server; the job board never receives them.</p>
 <h2>Weather and exchange rates</h2>
 <p>To show the weather on your shift days, the app sends the coordinates of the city you chose (Tokyo by default) to Open-Meteo. To show the yen rate, it downloads public rate tables (currency-api via jsDelivr or Cloudflare Pages). Nothing about you or your shifts is sent with these requests.</p>
 <h2>Google Drive and iCloud backup (optional)</h2>
 <p>If you turn on Settings → “Backup &amp; sync”, the app keeps one file with your jobs, shifts, school holidays and a few settings (helper, city, currency, yearly goal, language) in <em>your own</em> cloud: the hidden app folder of your Google Drive (the app asks Google only for access to that folder, and the file does not show in your Drive), or the app's own folder in your iCloud Drive on an iPhone. Phones that use the same account bring their data together through this file. We never receive it. Turning it off keeps the file; “Delete cloud copy” deletes it.</p>
+<h2>Job board and chat (optional)</h2>
+<p>The Jobs tab is the one part of Baito28 that uses our server. It runs on Supabase (Supabase Inc.), with the data kept in Tokyo, Japan.</p>
+<ul>
+<li><strong>Reading posts</strong> needs no account. The app downloads the open posts for the prefecture you look at.</li>
+<li><strong>Joining</strong> (to post or chat) creates an anonymous account kept in the app on your phone: no email, phone number or password. You pick a name, which other people on the board see.</li>
+<li><strong>What we keep:</strong> your name; your posts (shop, title, kind of work, prefecture, city, station, wage, travel money, days and hours, Japanese level, whether students are welcome, contract, insurance and description); your conversations and messages; the people you block; and the reports you make (reason and note). Your shifts, income and other records on the phone are never sent.</li>
+<li><strong>Who sees what:</strong> open posts can be read by anyone using the app; your name by people who have joined the board; a conversation only by its two people. Our team checks a person's first post, and posts with certain words, before they appear. When something is reported, the team may read the reported post or person, the report, and the messages the reported person sent to the one who reported.</li>
+<li><strong>Why:</strong> to show posts, deliver messages and keep the board safe (limits on how fast people post and write, blocks, reports, and suspending people who break the <a href="../terms/">job board terms</a>). Nothing from the board is used for ads, and we never sell it.</li>
+<li><strong>Chat notifications:</strong> if you allow notifications, the app saves a notification token with your account, so new messages can reach your phone through Expo's push service (650 Industries, Inc., USA), which delivers them through Google Firebase Cloud Messaging or Apple's push service. A notification shows the sender's name, the post title and the start of the message.</li>
+<li><strong>How long:</strong> a post ends after 14 days unless you renew it, and is deleted 60 days after it ends. Messages are deleted after one year. Supabase may also keep technical logs, such as IP addresses, for a short time to keep the service working and safe.</li>
+<li><strong>Deleting:</strong> Jobs → My posts → “Delete my board account” deletes your account, name, posts, conversations, messages, blocks and reports at once. Do this before you uninstall the app. If the app is already gone, your posts and messages are still deleted on the schedule above; to have the rest deleted, write to us with your board name.</li>
+</ul>
 <h2>Notifications</h2>
-<p>Reminders (the evening before a shift, after a shift, Sunday evening, school holidays) are planned on your device. You can turn each of them off in Settings.</p>
+<p>Reminders (before a shift starts, the evening before, after a shift, pay day, Sunday evening, school holidays) are planned on your device, and you can turn them off in Settings. On Android the app may ask to use exact alarms, only so that reminders come on time. Chat notifications from the job board are described above.</p>
+<h2>Dock icons</h2>
+<p>If you choose a Fluent 3D picture for a button in the bottom bar, the app downloads that picture from jsDelivr (an ordinary request, like opening a web page) and saves it on your phone. Fluent Emoji are made by Microsoft and shared under the MIT license.</p>
 <h2>Hours report</h2>
 <p>If you make a PDF of your hours, it is created on your device and handed to the app you choose to share it with. We never receive it.</p>
 <h2>Advertising</h2>
@@ -41,34 +55,50 @@
 <ul>
 <li><strong>Google AdMob</strong> (Google LLC, USA) — advertising ID, IP address, device information and ad interactions, to show and measure ads.</li>
 <li><strong>Open-Meteo</strong> — city coordinates, for the weather.</li>
-<li><strong>currency-api (jsDelivr / Cloudflare Pages)</strong> — an ordinary request, for exchange rates.</li>
+<li><strong>jsDelivr / Cloudflare Pages</strong> — an ordinary request, for exchange rates (currency-api), and for a Fluent 3D icon when you choose one.</li>
+<li><strong>Supabase</strong> (Supabase Inc., USA; data kept in Tokyo, Japan) — only if you use the Jobs tab: the posts you read, and once you join, your name, posts, messages, blocks and reports.</li>
+<li><strong>Expo push service</strong> (650 Industries, Inc., USA), with Google Firebase Cloud Messaging or Apple Push Notification service — only if you join the board and allow notifications: a notification token, and the sender's name, post title and start of each new message.</li>
 <li><strong>Google Drive</strong> (Google LLC) — only if you turn on backup: the sync file, in your own account.</li>
 <li><strong>iCloud</strong> (Apple Inc.) — only if you turn on iCloud backup on an iPhone: the sync file, in your own account.</li>
 </ul>
 <h2>What we do not do</h2>
-<p>No accounts of our own, no analytics SDKs, no location tracking, and we never sell your data.</p>
+<p>No accounts other than the optional anonymous job board account, no analytics SDKs, no location tracking (a post shows only the place its poster types), and we never sell your data.</p>
 <h2>Not legal advice</h2>
 <p>Baito28 counts the hours you enter. It is not legal advice; for your own situation, ask your school or the Immigration Services Agency of Japan.</p>
 <h2>Deleting your data</h2>
-<p>Use Settings → “Delete all data”, or uninstall the app, to remove everything stored on your device. A backup in Google Drive or iCloud is deleted with “Delete cloud copy” under “Backup &amp; sync”.</p>
+<p>Use Settings → “Delete all data”, or uninstall the app, to remove everything stored on your device. A backup in Google Drive or iCloud is deleted with “Delete cloud copy” under “Backup &amp; sync”. Your job board account and everything in it are deleted with Jobs → My posts → “Delete my board account”.</p>
 <h2>Children</h2>
-<p>Baito28 is not directed to children under 13.</p>
+<p>Baito28 is not directed to children under 13. The job board is for people aged 16 and over; people under 18 need a parent's or guardian's consent.</p>
 <h2>Changes and contact</h2>
 <p>We will update this page if this policy changes. Questions: <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
 </section>
 
 <section id="vi" lang="vi">
 <h1>Chính sách quyền riêng tư của Baito28</h1>
-<p class="meta">Hiệu lực: ngày 23 tháng 12 năm 2026 (sửa cùng ngày: sao lưu Google Drive và iCloud)</p>
-<p>Baito28 giúp du học sinh ở Nhật ghi ca làm thêm và giữ giờ làm trong giới hạn của tư cách lưu trú. Ứng dụng được thiết kế để giữ thông tin của bạn ngay trên thiết bị.</p>
+<p class="meta">Hiệu lực: ngày 23 tháng 12 năm 2026 (sửa cùng ngày: sao lưu Google Drive và iCloud). Sửa ngày 24 tháng 12 năm 2026: bảng tin việc làm và chat, thêm lời nhắc, icon ở thanh dưới cùng.</p>
+<p>Baito28 giúp du học sinh ở Nhật ghi ca làm thêm và giữ giờ làm trong giới hạn của tư cách lưu trú. Ứng dụng được thiết kế để giữ thông tin của bạn ngay trên thiết bị. Ngoại lệ duy nhất là bảng tin việc làm: nếu bạn dùng, những gì bạn đăng và viết ở đó được lưu trên máy chủ của chúng tôi (xem “Bảng tin việc làm và chat”).</p>
 <h2>Thông tin lưu trên thiết bị</h2>
-<p>Chỗ làm (tên, lương giờ, tiền tàu, màu), ca làm (ngày, giờ bắt đầu, kết thúc, giờ nghỉ), ngày nghỉ dài của trường và cài đặt chỉ được lưu trong bộ nhớ của ứng dụng trên thiết bị. Không có tài khoản, và chúng tôi không tải thông tin này lên máy chủ nào.</p>
+<p>Chỗ làm (tên, lương giờ, tiền tàu, màu), ca làm (ngày, giờ bắt đầu, kết thúc, giờ nghỉ), ngày nghỉ dài của trường và cài đặt (kể cả icon bạn chọn cho thanh dưới cùng) chỉ được lưu trong bộ nhớ của ứng dụng trên thiết bị. Những thông tin này không cần tài khoản, chúng tôi không tải chúng lên máy chủ nào, và bảng tin việc làm cũng không nhận được chúng.</p>
 <h2>Thời tiết và tỷ giá</h2>
 <p>Để hiện thời tiết vào ngày làm, ứng dụng gửi tọa độ của thành phố bạn chọn (mặc định Tokyo) tới Open-Meteo. Để hiện tỷ giá yên, ứng dụng tải bảng tỷ giá công khai (currency-api qua jsDelivr hoặc Cloudflare Pages). Không có thông tin nào về bạn hay ca làm được gửi kèm.</p>
 <h2>Sao lưu Google Drive và iCloud (tuỳ chọn)</h2>
 <p>Nếu bạn bật Cài đặt → “Sao lưu &amp; đồng bộ”, ứng dụng giữ một file gồm chỗ làm, ca làm, kỳ nghỉ của trường và vài cài đặt (nhân vật, thành phố, tiền tệ, mục tiêu năm, ngôn ngữ) trong đám mây <em>của chính bạn</em>: thư mục ẩn của ứng dụng trong Google Drive (ứng dụng chỉ xin quyền vào thư mục đó, file không hiện trong Drive của bạn), hoặc thư mục riêng của ứng dụng trong iCloud Drive trên iPhone. Các máy dùng cùng tài khoản gộp dữ liệu qua file này. Chúng tôi không nhận được file. Tắt đồng bộ thì file vẫn còn; “Xoá bản trên mây” sẽ xoá file.</p>
+<h2>Bảng tin việc làm và chat (tuỳ chọn)</h2>
+<p>Tab Việc làm là phần duy nhất của Baito28 dùng máy chủ của chúng tôi. Máy chủ chạy trên Supabase (Supabase Inc.), dữ liệu lưu tại Tokyo, Nhật Bản.</p>
+<ul>
+<li><strong>Xem tin</strong> không cần tài khoản. Ứng dụng tải các tin đang mở của tỉnh bạn đang xem.</li>
+<li><strong>Tham gia</strong> (để đăng tin hoặc chat) sẽ tạo một tài khoản ẩn danh nằm trong ứng dụng trên điện thoại: không email, không số điện thoại, không mật khẩu. Bạn chọn một cái tên, người khác trên bảng tin sẽ thấy tên này.</li>
+<li><strong>Những gì chúng tôi lưu:</strong> tên của bạn; tin bạn đăng (cửa hàng, tiêu đề, loại việc, tỉnh, thành phố, ga, lương giờ, tiền tàu, ngày và giờ làm, trình độ tiếng Nhật, có nhận du học sinh không, hợp đồng, bảo hiểm và mô tả); cuộc trò chuyện và tin nhắn; những người bạn chặn; và các báo cáo bạn gửi (lý do và ghi chú). Ca làm, thu nhập và các ghi chép khác trên điện thoại không bao giờ được gửi đi.</li>
+<li><strong>Ai thấy gì:</strong> tin đang mở thì ai dùng ứng dụng cũng đọc được; tên của bạn thì người đã tham gia bảng tin thấy; cuộc trò chuyện thì chỉ hai người trong đó thấy. Đội ngũ của chúng tôi xem tin đầu tiên của mỗi người, và các tin có một số từ nhất định, trước khi tin hiện lên. Khi có báo cáo, đội ngũ có thể đọc tin hoặc người bị báo cáo, nội dung báo cáo, và các tin nhắn người bị báo cáo đã gửi cho người báo cáo.</li>
+<li><strong>Để làm gì:</strong> hiện tin, chuyển tin nhắn và giữ an toàn cho bảng tin (giới hạn tốc độ đăng và nhắn, chặn, báo cáo, khoá người vi phạm <a href="../terms/">điều khoản bảng tin</a>). Dữ liệu bảng tin không dùng cho quảng cáo và không bao giờ bị bán.</li>
+<li><strong>Thông báo chat:</strong> nếu bạn cho phép thông báo, ứng dụng lưu một mã thông báo vào tài khoản để tin nhắn mới tới được điện thoại qua dịch vụ đẩy của Expo (650 Industries, Inc., Mỹ), đi qua Google Firebase Cloud Messaging hoặc dịch vụ thông báo của Apple. Thông báo hiện tên người gửi, tiêu đề tin và phần đầu tin nhắn.</li>
+<li><strong>Lưu bao lâu:</strong> tin kết thúc sau 14 ngày nếu không gia hạn, và bị xoá 60 ngày sau khi kết thúc. Tin nhắn bị xoá sau một năm. Supabase cũng có thể giữ nhật ký kỹ thuật như địa chỉ IP trong thời gian ngắn để dịch vụ chạy ổn định và an toàn.</li>
+<li><strong>Xoá:</strong> Việc làm → Tin của tôi → “Xoá tài khoản bảng tin” xoá ngay tài khoản, tên, tin đăng, cuộc trò chuyện, tin nhắn, danh sách chặn và báo cáo. Hãy làm việc này trước khi gỡ ứng dụng. Nếu đã gỡ ứng dụng, tin đăng và tin nhắn vẫn bị xoá theo thời hạn ở trên; để xoá phần còn lại, hãy gửi email cho chúng tôi kèm tên bạn dùng trên bảng tin.</li>
+</ul>
 <h2>Thông báo</h2>
-<p>Lời nhắc (tối hôm trước ca, sau ca, tối Chủ nhật, kỳ nghỉ của trường) được lên lịch ngay trên thiết bị. Bạn có thể tắt từng loại trong Cài đặt.</p>
+<p>Lời nhắc (trước giờ vào ca, tối hôm trước ca, sau ca, ngày nhận lương, tối Chủ nhật, kỳ nghỉ của trường) được lên lịch ngay trên thiết bị, và bạn có thể tắt chúng trong Cài đặt. Trên Android, ứng dụng có thể xin dùng báo thức chính xác, chỉ để lời nhắc đến đúng giờ. Thông báo chat của bảng tin được nói ở phần trên.</p>
+<h2>Icon ở thanh dưới cùng</h2>
+<p>Nếu bạn chọn một hình Fluent 3D cho nút ở thanh dưới cùng, ứng dụng tải hình đó từ jsDelivr (một yêu cầu thông thường, như khi mở trang web) rồi lưu trên điện thoại. Fluent Emoji do Microsoft làm và chia sẻ theo giấy phép MIT.</p>
 <h2>Bảng giờ làm</h2>
 <p>File PDF giờ làm được tạo trên thiết bị và chuyển tới ứng dụng bạn chọn để chia sẻ. Chúng tôi không nhận được file này.</p>
 <h2>Quảng cáo</h2>
@@ -77,34 +107,50 @@
 <ul>
 <li><strong>Google AdMob</strong> (Google LLC, Mỹ) — ID quảng cáo, địa chỉ IP, thông tin thiết bị và tương tác quảng cáo, để hiển thị và đo lường quảng cáo.</li>
 <li><strong>Open-Meteo</strong> — tọa độ thành phố, để xem thời tiết.</li>
-<li><strong>currency-api (jsDelivr / Cloudflare Pages)</strong> — yêu cầu thông thường, để lấy tỷ giá.</li>
+<li><strong>jsDelivr / Cloudflare Pages</strong> — yêu cầu thông thường, để lấy tỷ giá (currency-api), và để tải hình Fluent 3D khi bạn chọn.</li>
+<li><strong>Supabase</strong> (Supabase Inc., Mỹ; dữ liệu lưu tại Tokyo, Nhật Bản) — chỉ khi bạn dùng tab Việc làm: các tin bạn xem, và khi đã tham gia thì tên, tin đăng, tin nhắn, danh sách chặn và báo cáo của bạn.</li>
+<li><strong>Dịch vụ đẩy của Expo</strong> (650 Industries, Inc., Mỹ), cùng Google Firebase Cloud Messaging hoặc dịch vụ thông báo của Apple — chỉ khi bạn tham gia bảng tin và cho phép thông báo: mã thông báo, cùng tên người gửi, tiêu đề tin và phần đầu mỗi tin nhắn mới.</li>
 <li><strong>Google Drive</strong> (Google LLC) — chỉ khi bạn bật sao lưu: file đồng bộ, trong tài khoản của bạn.</li>
 <li><strong>iCloud</strong> (Apple Inc.) — chỉ khi bạn bật sao lưu iCloud trên iPhone: file đồng bộ, trong tài khoản của bạn.</li>
 </ul>
 <h2>Những điều chúng tôi không làm</h2>
-<p>Không tài khoản, không SDK phân tích, không theo dõi vị trí, và không bao giờ bán dữ liệu của bạn.</p>
+<p>Không có tài khoản nào ngoài tài khoản ẩn danh tuỳ chọn của bảng tin, không SDK phân tích, không theo dõi vị trí (tin đăng chỉ hiện địa điểm do người đăng tự gõ), và không bao giờ bán dữ liệu của bạn.</p>
 <h2>Không phải tư vấn pháp lý</h2>
 <p>Baito28 đếm số giờ bạn nhập. Đây không phải tư vấn pháp lý; với trường hợp của bạn, hãy hỏi trường hoặc Cục Quản lý Xuất nhập cảnh Nhật Bản.</p>
 <h2>Xóa dữ liệu</h2>
-<p>Dùng Cài đặt → “Xoá toàn bộ dữ liệu”, hoặc gỡ ứng dụng, để xóa mọi thứ lưu trên thiết bị. Bản sao lưu trên Google Drive hoặc iCloud được xoá bằng “Xoá bản trên mây” trong “Sao lưu &amp; đồng bộ”.</p>
+<p>Dùng Cài đặt → “Xoá toàn bộ dữ liệu”, hoặc gỡ ứng dụng, để xóa mọi thứ lưu trên thiết bị. Bản sao lưu trên Google Drive hoặc iCloud được xoá bằng “Xoá bản trên mây” trong “Sao lưu &amp; đồng bộ”. Tài khoản bảng tin và mọi thứ trong đó được xoá bằng Việc làm → Tin của tôi → “Xoá tài khoản bảng tin”.</p>
 <h2>Trẻ em</h2>
-<p>Baito28 không dành cho trẻ em dưới 13 tuổi.</p>
+<p>Baito28 không dành cho trẻ em dưới 13 tuổi. Bảng tin việc làm dành cho người từ 16 tuổi; người dưới 18 tuổi cần cha mẹ hoặc người giám hộ đồng ý.</p>
 <h2>Thay đổi và liên hệ</h2>
 <p>Chúng tôi sẽ cập nhật trang này nếu chính sách thay đổi. Câu hỏi: <a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
 </section>
 
 <section id="ja" lang="ja">
 <h1>Baito28 プライバシーポリシー</h1>
-<p class="meta">施行日：2026年12月23日（同日改定：Google DriveとiCloudへのバックアップ）</p>
-<p>Baito28は、日本の留学生がアルバイトのシフトを記録し、在留資格の就労時間の上限を守れるようにするアプリです。情報は端末の中に保存する設計です。</p>
+<p class="meta">施行日：2026年12月23日（同日改定：Google DriveとiCloudへのバックアップ）。2026年12月24日改定：掲示板とチャット、通知の追加、下のメニューのアイコン。</p>
+<p>Baito28は、日本の留学生がアルバイトのシフトを記録し、在留資格の就労時間の上限を守れるようにするアプリです。情報は端末の中に保存する設計です。唯一の例外は掲示板で、ご利用の場合は掲載やメッセージが当方のサーバーに保存されます（「掲示板とチャット」をご覧ください）。</p>
 <h2>端末に保存される情報</h2>
-<p>バイト先（名前・時給・交通費・色）、シフト（日付・開始・終了・休憩）、学校の長期休業の日程と設定は、端末内のアプリの保存領域にのみ保存されます。アカウントはなく、これらの情報をサーバーに送信することはありません。</p>
+<p>バイト先（名前・時給・交通費・色）、シフト（日付・開始・終了・休憩）、学校の長期休業の日程と設定（選んだ下のメニューのアイコンを含む）は、端末内のアプリの保存領域にのみ保存されます。これらにアカウントは不要で、サーバーに送信することはなく、掲示板にも送られません。</p>
 <h2>天気と為替</h2>
 <p>シフトの日の天気を表示するため、選んだ市（初期設定は東京）の位置をOpen-Meteoに送信します。為替レートを表示するため、公開されているレート表（jsDelivrまたはCloudflare Pages経由のcurrency-api）をダウンロードします。これらの通信に、あなたやシフトの情報は含まれません。</p>
 <h2>Google DriveとiCloudへのバックアップ（任意）</h2>
 <p>設定 →「バックアップと同期」をオンにすると、バイト先・シフト・学校の休業・一部の設定（キャラ・市・通貨・年間目標・言語）を1つのファイルにして、<em>ご自身の</em>クラウドに保存します。保存先はGoogle Driveのアプリ専用の非表示フォルダ（アプリが求める権限はこのフォルダだけで、ファイルはDriveに表示されません）、またはiPhoneのiCloud Driveのアプリ専用フォルダです。同じアカウントの端末どうしは、このファイルでデータをまとめます。当方がファイルを受け取ることはありません。オフにしてもファイルは残り、「クラウドのデータを削除」で削除できます。</p>
+<h2>掲示板とチャット（任意）</h2>
+<p>「バイト探し」タブは、Baito28で唯一当方のサーバーを使う機能です。サーバーはSupabase（Supabase Inc.）を使い、データは日本（東京）に保存されます。</p>
+<ul>
+<li><strong>掲載を見る</strong>だけならアカウントは不要です。アプリは、見ている都道府県の掲載中の求人をダウンロードします。</li>
+<li><strong>参加</strong>（掲載やチャットのため）すると、スマホのアプリの中に匿名のアカウントが作られます。メールアドレス・電話番号・パスワードは使いません。ほかの利用者に表示される名前を決めていただきます。</li>
+<li><strong>保存する情報：</strong>名前、掲載（店名・タイトル・職種・都道府県・市区町村・駅・時給・交通費・曜日と時間・日本語レベル・留学生歓迎かどうか・契約・保険・説明）、会話とメッセージ、ブロックした相手、通報（理由とメモ）。スマホのシフトや収入などの記録は送信しません。</li>
+<li><strong>見える範囲：</strong>掲載中の求人はアプリの利用者なら誰でも見られます。名前は掲示板に参加した人に、会話はその2人だけに表示されます。最初の掲載と特定の言葉を含む掲載は、表示前に当方のチームが確認します。通報があった場合、チームは通報された掲載や人、通報の内容、通報された人が通報した人に送ったメッセージを確認することがあります。</li>
+<li><strong>利用目的：</strong>掲載の表示、メッセージの配信、掲示板の安全（投稿や送信の回数制限、ブロック、通報、<a href="../terms/">掲示板の利用規約</a>に違反した人の利用停止）のため。掲示板の情報を広告に使ったり、販売したりすることはありません。</li>
+<li><strong>チャットの通知：</strong>通知を許可すると、アカウントに通知用のトークンを保存し、新しいメッセージをExpoのプッシュサービス（650 Industries, Inc.、米国）から、Google Firebase Cloud MessagingまたはAppleのプッシュ通知サービスを通してスマホに届けます。通知には送信者の名前、掲載のタイトル、メッセージの冒頭が表示されます。</li>
+<li><strong>保存期間：</strong>掲載は更新しなければ14日で終了し、終了から60日後に削除されます。メッセージは1年後に削除されます。Supabaseは、サービスの運用と安全のため、IPアドレスなどの技術的なログを短期間保存することがあります。</li>
+<li><strong>削除：</strong>バイト探し →「自分の掲載」→「掲示板のアカウントを削除」で、アカウント・名前・掲載・会話・メッセージ・ブロック・通報がすぐに削除されます。アプリを削除する前に行ってください。先にアプリを削除した場合も、掲載とメッセージは上の期間で削除されます。それ以外の削除は、掲示板の名前を添えてご連絡ください。</li>
+</ul>
 <h2>通知</h2>
-<p>通知（シフト前日の夜、シフト後、日曜の夜、学校の休業）は端末内で予約されます。設定でそれぞれオフにできます。</p>
+<p>通知（シフト開始前、シフト前日の夜、シフト後、給料日、日曜の夜、学校の休業）は端末内で予約され、設定でオフにできます。Androidでは、通知を時間どおりに届けるためだけに、正確なアラームの使用を求めることがあります。掲示板のチャットの通知は上記のとおりです。</p>
+<h2>下のメニューのアイコン</h2>
+<p>下のメニューのボタンにFluent 3Dの画像を選ぶと、アプリはその画像をjsDelivrからダウンロードし（ウェブページを開くのと同じ通常のリクエスト）、スマホに保存します。Fluent EmojiはMicrosoftが作成し、MITライセンスで公開しているものです。</p>
 <h2>勤務時間レポート</h2>
 <p>勤務時間のPDFは端末内で作成され、共有先として選んだアプリに渡されます。当方がそのファイルを受け取ることはありません。</p>
 <h2>広告</h2>
@@ -113,18 +159,20 @@
 <ul>
 <li><strong>Google AdMob</strong>（Google LLC、米国）— 広告ID、IPアドレス、端末情報、広告の操作。広告の表示と測定のため。</li>
 <li><strong>Open-Meteo</strong> — 市の位置。天気予報のため。</li>
-<li><strong>currency-api（jsDelivr / Cloudflare Pages）</strong> — 通常のリクエスト。為替レートのため。</li>
+<li><strong>jsDelivr / Cloudflare Pages</strong> — 通常のリクエスト。為替レート（currency-api）のため、またFluent 3Dのアイコンを選んだときの画像のため。</li>
+<li><strong>Supabase</strong>（Supabase Inc.、米国。データは日本・東京に保存）— バイト探しタブを使う場合のみ：閲覧する掲載。参加後は名前・掲載・メッセージ・ブロック・通報。掲示板の運営のため。</li>
+<li><strong>Expoのプッシュサービス</strong>（650 Industries, Inc.、米国）とGoogle Firebase Cloud MessagingまたはApple Push Notification service — 掲示板に参加し通知を許可した場合のみ：通知用トークン、新しいメッセージの送信者名・掲載のタイトル・冒頭。チャットの通知のため。</li>
 <li><strong>Google Drive</strong>（Google LLC）— バックアップをオンにした場合のみ：同期ファイルをご自身のアカウントに保存。</li>
 <li><strong>iCloud</strong>（Apple Inc.）— iPhoneでiCloudバックアップをオンにした場合のみ：同期ファイルをご自身のアカウントに保存。</li>
 </ul>
 <h2>行わないこと</h2>
-<p>アカウント、分析SDK、位置情報の追跡はなく、データを販売することもありません。</p>
+<p>任意の匿名の掲示板アカウントのほかにアカウントはなく、分析SDKや位置情報の追跡もありません（掲載に表示される場所は掲載者が入力したものだけです）。データを販売することもありません。</p>
 <h2>法的助言ではありません</h2>
 <p>Baito28は入力された時間を数えるものです。法的な助言ではありません。ご自身のケースは学校または出入国在留管理庁にご確認ください。</p>
 <h2>データの削除</h2>
-<p>設定 →「すべてのデータを削除」またはアプリの削除で、端末内のすべてのデータが消えます。Google DriveやiCloudのバックアップは「バックアップと同期」の「クラウドのデータを削除」で削除できます。</p>
+<p>設定 →「すべてのデータを削除」またはアプリの削除で、端末内のすべてのデータが消えます。Google DriveやiCloudのバックアップは「バックアップと同期」の「クラウドのデータを削除」で削除できます。掲示板のアカウントとその中のすべては、バイト探し →「自分の掲載」→「掲示板のアカウントを削除」で削除できます。</p>
 <h2>子ども</h2>
-<p>Baito28は13歳未満の子どもを対象としていません。</p>
+<p>Baito28は13歳未満の子どもを対象としていません。掲示板は16歳以上の方が対象で、18歳未満の方は保護者の同意が必要です。</p>
 <h2>変更と連絡先</h2>
 <p>本ポリシーを変更する場合はこのページを更新します。お問い合わせ：<a href="mailto:nguyenduc1001@gmail.com">nguyenduc1001@gmail.com</a></p>
 </section>
