@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our apps</title>
-<meta name="description" content="iOS and Android apps by DUC NGUYEN: HomeTaste Japan, Nearly-Đ, お薬手帳 PHR, Renewly-Đ.">
+<meta name="description" content="iOS and Android apps by DUC NGUYEN: HomeTaste Japan, Nearly-Đ, お薬手帳 PHR, Renewly-Đ, Baito28.">
 <style>
   :root { --text: #0f172a; --muted: #64748b; --accent: #4f46e5; --on-accent: #ffffff; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --text: #e2e8f0; --muted: #94a3b8; --accent: #a5b4fc; --on-accent: #0f172a; --bg: #0f172a; --card: #1e293b; --line: #334155; } }
@@ -153,6 +153,17 @@
         { key: "web", name: UI.web[lang], url: "https://renewly.hometastejapan.com" },
       ],
     },
+    {
+      id: "baito28", icon: "img/baito28.png", name: "Baito28",
+      tagline: {
+        vi: "Ghi giờ làm thêm cho du học sinh và visa gia đình: không vượt 28 giờ/tuần, ước lương và theo dõi mốc thu nhập năm.",
+        en: "Part-time hours for international students and family-visa holders: stay under 28 hours a week, estimate pay and watch the yearly income limits.",
+        ja: "留学生・家族滞在の方のバイト時間管理。週28時間を超えないように、給料の見込みと年収の壁もチェック。",
+      },
+      stores: [
+        { key: "play", name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.andy.baito28.app", soon: true },
+      ],
+    },
   ];
 
   document.title = UI.title[lang];
@@ -204,6 +215,8 @@
   var android = osParam ? osParam === "android" : /Android/.test(navigator.userAgent);
   if (apple) {
     APPS.forEach(function (app) { app.stores = app.stores.filter(function (st) { return st.key !== "play"; }); });
+    // App chỉ có trên Android (như Baito28) thì không còn nút nào trên iPhone: giấu luôn thẻ đó
+    APPS = APPS.filter(function (app) { return app.stores.length > 0; });
     var meta = document.querySelector(".meta");
     if (meta) meta.innerHTML = meta.innerHTML.replace("iOS · Android · ", "");
   }
