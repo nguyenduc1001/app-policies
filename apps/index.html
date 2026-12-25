@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our apps</title>
-<meta name="description" content="iOS and Android apps by DUC NGUYEN: HomeTaste Japan, Nearly-Đ, お薬手帳 PHR, Renewly-Đ, Baito28.">
+<meta name="description" content="iOS and Android apps by DUC NGUYEN: HomeTaste Japan, Nearly-Đ, お薬手帳 PHR, Renewly-Đ, Baito28, KidsLearn.">
 <style>
   :root { --text: #0f172a; --muted: #64748b; --accent: #4f46e5; --on-accent: #ffffff; --bg: #ffffff; --card: #f8fafc; --line: #e2e8f0; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --text: #e2e8f0; --muted: #94a3b8; --accent: #a5b4fc; --on-accent: #0f172a; --bg: #0f172a; --card: #1e293b; --line: #334155; } }
@@ -163,6 +163,17 @@
       stores: [
         { key: "play", name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.andy.baito28.app", soon: true },
         { key: "web", name: UI.web[lang], url: "https://baito28.hometastejapan.com" + (lang === "en" ? "/" : "/" + lang + "/") },
+      ],
+    },
+    {
+      id: "kidslearn", icon: "img/kidslearn.png", name: "KidsLearn · Bé Học Chữ",
+      tagline: {
+        vi: "Bé 3–6 tuổi vừa chơi vừa học đọc, tập viết tiếng Việt, tiếng Nhật, tiếng Anh.",
+        en: "Kids aged 3–6 play while learning to read and write Vietnamese, Japanese and English.",
+        ja: "3〜6歳の子どもが遊びながら、ベトナム語・日本語・英語の読み書きを学べます。",
+      },
+      stores: [
+        { key: "web", name: UI.web[lang], url: "https://kidslearn.hometastejapan.com" },
       ],
     },
   ];
