@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baito28 — Part-time hours tracker for international students in Japan</title>
+<meta name="description" content="International students in Japan may work up to 28 hours in any 7 days in a row, with all jobs added together. Baito28 counts it for you and tells you early, kindly, before it becomes a problem.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://baito28.hometastejapan.com/">
+<meta property="og:title" content="Baito28 — Part-time hours tracker for international students in Japan">
+<meta property="og:description" content="International students in Japan may work up to 28 hours in any 7 days in a row, with all jobs added together. Baito28 counts it for you and tells you early, kindly, before it becomes a problem.">
+<meta property="og:image" content="https://baito28.hometastejapan.com/img/en/01-home.webp">
+<link rel="alternate" hreflang="en" href="https://baito28.hometastejapan.com/">
+<link rel="alternate" hreflang="vi" href="https://baito28.hometastejapan.com/vi/">
+<link rel="alternate" hreflang="ja" href="https://baito28.hometastejapan.com/ja/">
+<style>
+  :root { --brand: #4a4ad8; --brand2: #7b7bff; --text: #1f2937; --muted: #6b7280; --bg: #fff; --card: #eef0ff; --line: #d5d8ff; }
+  @media (prefers-color-scheme: dark) { :root { --text: #f3f4f6; --muted: #9ca3af; --bg: #111827; --card: #1f2937; --line: #374151; --link: #a5b4fc; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif; }
+  a { color: var(--link, var(--brand)); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .langs { display: flex; gap: 16px; justify-content: flex-end; padding: 14px 0; font-size: 14px; }
+  .hero { background: linear-gradient(150deg, var(--brand2), var(--brand)); color: #fff; padding: 20px 0 56px; }
+  .hero .langs a, .hero .langs b { color: #fff; }
+  .hero-in { display: flex; gap: 24px; align-items: center; margin-top: 18px; }
+  .hero img.icon { width: 108px; height: 108px; border-radius: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.25); background: #fff; flex: none; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 0; }
+  .tag { font-size: 20px; opacity: .95; margin: 6px 0 0; font-weight: 600; }
+  .lead { font-size: 20px; max-width: 760px; margin: 26px 0 8px; }
+  .free { opacity: .9; margin: 0 0 24px; }
+  .stores { display: flex; gap: 14px; flex-wrap: wrap; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: #111; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 14px; font-weight: 700; font-size: 17px; }
+  .store small { display: block; font-weight: 500; font-size: 12px; opacity: .8; line-height: 1.2; }
+  .store span { line-height: 1.25; }
+  .store.soon { opacity: .75; cursor: default; }
+  .shots { display: flex; gap: 18px; overflow-x: auto; padding: 36px 20px 20px; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .row { position: relative; max-width: 1080px; margin: 0 auto; }
+  .row button { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #111; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); z-index: 1; }
+  .row button[hidden] { display: none; }
+  .row .p { left: 8px; } .row .n { right: 8px; }
+  .shots img { width: 240px; height: auto; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.15); scroll-snap-align: start; flex: none; }
+  h2 { font-size: 30px; margin: 40px 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .f { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .f .e { font-size: 30px; }
+  .f h3 { margin: 6px 0 4px; font-size: 19px; }
+  .f p { margin: 0; color: var(--muted); font-size: 16px; }
+  .langs-note { color: var(--muted); margin: 24px 0 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 48px; color: var(--muted); font-size: 15px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+  @media (max-width: 640px) { h1 { font-size: 36px; } .hero-in { align-items: flex-start; } .hero img.icon { width: 84px; height: 84px; border-radius: 20px; } .shots img { width: 200px; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="langs"><b>English</b><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="ja/" hreflang="ja" lang="ja">日本語</a></div>
+<div class="hero-in"><img class="icon" src="img/icon.png" alt="" width="108" height="108"><div><h1>Baito28</h1><p class="tag">Part-time 28h tracker</p></div></div>
+<p class="lead">International students in Japan may work up to 28 hours in any 7 days in a row, with all jobs added together. Baito28 counts it for you and tells you early, kindly, before it becomes a problem.</p>
+<p class="free">Free · No ads · No account needed · Your shifts stay on your phone</p>
+<div class="stores">
+<span class="store soon"><span aria-hidden="true">▶</span><span><small>Google Play</small>Coming soon</span></span>
+</div>
+</div></header>
+<div class="row"><button class="p" type="button" aria-label="Previous pictures" hidden>‹</button><button class="n" type="button" aria-label="Next pictures" hidden>›</button><div class="shots"><img src="img/en/01-home.webp" alt="Baito28 screenshot" width="240" height="480" loading="lazy"><img src="img/en/02-calendar.webp" alt="Baito28 screenshot" width="240" height="480" loading="lazy"><img src="img/en/03-pay.webp" alt="Baito28 screenshot" width="240" height="480" loading="lazy"><img src="img/en/05-visa.webp" alt="Baito28 screenshot" width="240" height="480" loading="lazy"><img src="img/en/06-look.webp" alt="Baito28 screenshot" width="240" height="480" loading="lazy"></div></div>
+<main class="wrap">
+<h2>What it does</h2>
+<div class="grid"><div class="f"><div class="e" aria-hidden="true">⏱️</div><h3>The 28-hour gauge</h3><p>How many hours you can still work in the 7 days around today. Every 7-day window is checked, and two or three jobs are added up.</p></div><div class="f"><div class="e" aria-hidden="true">🏖️</div><h3>School holidays</h3><p>During summer, winter and spring breaks the limit is 8 hours a day: Baito28 switches by itself.</p></div><div class="f"><div class="e" aria-hidden="true">👆</div><h3>Shifts in two taps</h3><p>Each job’s usual times, weekly repeats and “copy last week”. A shift that would go over shows the end time that still fits.</p></div><div class="f"><div class="e" aria-hidden="true">💴</div><h3>Pay and money</h3><p>Pay estimates per job with the 25% night extra and travel money, monthly and yearly totals, and today’s yen rate.</p></div><div class="f"><div class="e" aria-hidden="true">🛂</div><h3>Visa and yearly income</h3><p>Student or family visa: Baito28 follows the yearly income lines for tax and insurance and tells you how many hours a week are left.</p></div><div class="f"><div class="e" aria-hidden="true">💬</div><h3>A manga helper</h3><p>A friendly character tells you what matters today. Notes before a shift (with rain or snow), after it, and on payday.</p></div><div class="f"><div class="e" aria-hidden="true">📄</div><h3>Hours report (PDF)</h3><p>A clean table of every shift and each week’s total, for your school or your visa renewal.</p></div><div class="f"><div class="e" aria-hidden="true">🔒</div><h3>Private by design</h3><p>No account. Your shifts stay on your phone, with optional backup to your own Google Drive.</p></div></div>
+<p class="langs-note">12 languages: Tiếng Việt, 简体中文, 繁體中文, 한국어, Filipino, नेपाली, Bahasa Indonesia, Português, မြန်မာ, සිංහල, English, 日本語.</p>
+<footer>
+<nav><a href="privacy/#en">Privacy policy</a><a href="terms/#en">Terms of use</a><a href="https://nguyenduc1001.github.io/app-policies/apps/">Our apps</a><a href="privacy/#en">Contact</a></nav>
+<p>Baito28 helps you keep track; it is not legal advice. For your own case, ask your school or the Immigration Services Agency of Japan.</p>
+<p>© 2026 DUC NGUYEN</p>
+</footer>
+</main>
+<script>
+  var s = document.querySelector('.shots'), p = document.querySelector('.p'), n = document.querySelector('.n');
+  function arrows() { p.hidden = s.scrollLeft < 8; n.hidden = s.scrollLeft > s.scrollWidth - s.clientWidth - 8; }
+  function move(d) { s.scrollBy({ left: d * Math.max(220, s.clientWidth * 0.7), behavior: 'smooth' }); }
+  p.onclick = function () { move(-1); }; n.onclick = function () { move(1); };
+  s.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows); addEventListener('load', arrows); arrows();
+</script>
+</body>
+</html>
